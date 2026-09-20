@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function ReportPage() {
+  return <main className="mx-auto min-h-screen max-w-3xl px-6 py-16 text-zinc-900"><Link href="/" className="font-black">photobid<span className="text-fuchsia-500">.space</span></Link><h1 className="mt-12 text-4xl font-black">Report Content</h1><div className="mt-8 space-y-5 text-sm leading-7 text-zinc-600"><p>Use the Report this post control beside a post to send a confidential report to the manual review queue. Choose the closest reason and provide only relevant details.</p><p>Report illegal content, sexual content involving minors, non-consensual intimate imagery, incorrectly labeled explicit content, harassment or abuse, copyright infringement, spam or scams, or another policy violation.</p><p>One report does not automatically remove a post. Reports are rate-limited, duplicate reports are prevented, and reviewers may dismiss, action, hide, reject, or restore content after review. Reporter identity is kept private except where disclosure is required by law.</p></div></main>;
+}
