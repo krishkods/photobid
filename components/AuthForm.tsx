@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function AuthForm({
   mode,
@@ -357,16 +358,16 @@ export default function AuthForm({
               href="/"
               className="mb-10 flex items-center justify-center gap-2 text-xl font-black tracking-[-0.06em] lg:hidden"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-sm text-white shadow-lg">
-                s
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm text-white shadow-lg">
+                <Image src="/photobid.png" alt="Logo" width={40} height={40} />
               </span>
-              social.
+              photobid<span className="text-fuchsia-500">.space</span>
             </Link>
 
             <div className="rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_25px_80px_rgba(24,24,27,0.08)] backdrop-blur-2xl sm:p-9">
               <div className="mb-8">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-                  Welcome to social.
+                  Welcome to photobid.space
                 </p>
 
                 <h2 className="text-3xl font-semibold tracking-[-0.05em] text-zinc-950">
@@ -535,7 +536,7 @@ export default function AuthForm({
             </div>
 
             <p className="mt-6 text-center text-xs leading-5 text-zinc-400">
-              By continuing, you agree to use social. responsibly and
+              By continuing, you agree to use photobid.space responsibly and
               respectfully.
             </p>
           </div>
