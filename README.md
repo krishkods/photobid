@@ -59,3 +59,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 
 Make sure acid protocol and give receipt to user profile page after payment and all so if something fails user can refund or email
+
+check admin control
+
+apply for dodo 
+
+launch at 50 platforms
