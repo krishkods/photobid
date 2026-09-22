@@ -12,7 +12,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
     if (!rateLimit.allowed) return NextResponse.json({ error: "Too many profile clicks." }, { status: 429 });
     await connectDb();
     const post = await Post.findOneAndUpdate(
-      { _id: id, visibility: "public", reviewStatus: { $ne: "rejected" }, moderationStatus: "active", socialUrl: { $ne: "" } },
+      { _id: id, visibility: "public", status: "published", reviewStatus: { $ne: "rejected" }, moderationStatus: "active", socialUrl: { $ne: "" } },
       { $inc: { profileClickCount: 1 } },
       { new: true, projection: "profileClickCount" },
     ).lean();

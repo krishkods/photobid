@@ -1,4 +1,6 @@
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+export const MINIMUM_BID_CENTS = 101;
+export const MAXIMUM_BID_CENTS = 10_000_000;
 
 export const ACCEPTED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 export const CONTENT_RATINGS = new Set(["general", "nsfw"]);
@@ -50,9 +52,15 @@ export function normalizeSocialUrl(value: unknown) {
 }
 
 export function bidToCents(value: unknown) {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || !Number.isInteger(value)) return null;
-  const cents = value * 100;
-  return cents <= 10_000_000 ? cents : null;
+  if ((typeof value !== "number" && typeof value !== "string") || (typeof value === "string" && !/^\d+(?:\.\d{1,2})?$/.test(value.trim()))) return null;
+  const numericValue = typeof value === "number" ? value : Number(value.trim());
+  if (!Number.isFinite(numericValue) || numericValue < 0) return null;
+  const cents = Math.round(numericValue * 100);
+  return Math.abs(numericValue * 100 - cents) < Number.EPSILON && cents <= MAXIMUM_BID_CENTS ? cents : null;
+}
+
+export function isValidPublishBid(bidCents: number | null) {
+  return bidCents !== null && bidCents >= MINIMUM_BID_CENTS;
 }
 
 export function isValidImageUpload(contentType: unknown, size: unknown) {

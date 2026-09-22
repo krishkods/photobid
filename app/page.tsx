@@ -8,6 +8,7 @@ import VisitorCount from "@/components/VisitorCount";
 import Image from "next/image";
 import RankingShowcase from "@/components/RankingShowcase";
 import AccountNav from "@/components/AccountNav";
+import ProductTutorial from "@/components/ProductTutorial";
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
@@ -180,7 +181,7 @@ export default function Home() {
 
               <VisitorCount />
 
-              <div>
+              {/* <div>
                 <p className="text-2xl font-black tracking-tight">
                   01
                 </p>
@@ -188,7 +189,7 @@ export default function Home() {
                 <p className="mt-1 text-xs text-zinc-500">
                   Highest rank
                 </p>
-              </div>
+              </div> */}
 
             </div>
 
@@ -269,6 +270,7 @@ export default function Home() {
 
       {/* How It Works */}
 
+
     <section
   id="how-it-works"
   className="relative z-10 mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-10"
@@ -278,6 +280,7 @@ export default function Home() {
       Simple by design
     </p>
 
+  <ProductTutorial />
     <h2 className="mt-3 text-4xl font-black tracking-[-0.06em] text-zinc-950 sm:text-5xl">
       From upload to
       <span className="block bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">
@@ -497,6 +500,201 @@ export default function Home() {
               strokeLinecap="round"
             />
           </svg>
+        ),
+      },
+      {
+        number: "04",
+   title: "Share",
+  description:
+    "Capture your favorite post and share it on social media to show your friends what you discovered.",
+  accent: "from-orange-500 to-pink-400",
+  glow: "bg-orange-400/20",
+        illustration: (
+            <svg
+      viewBox="0 0 320 220"
+      className="h-full w-full"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Background Screenshot Frame */}
+      <rect
+        x="48"
+        y="24"
+        width="224"
+        height="172"
+        rx="22"
+        fill="white"
+        stroke="#E4E4E7"
+        strokeWidth="1.5"
+      />
+
+      {/* Browser/Header Bar */}
+      <rect
+        x="64"
+        y="40"
+        width="192"
+        height="24"
+        rx="8"
+        fill="#F4F4F5"
+      />
+
+      <circle cx="76" cy="52" r="3" fill="#FCA5A5" />
+      <circle cx="86" cy="52" r="3" fill="#FCD34D" />
+      <circle cx="96" cy="52" r="3" fill="#86EFAC" />
+
+      <rect
+        x="130"
+        y="48"
+        width="96"
+        height="8"
+        rx="4"
+        fill="#D4D4D8"
+      />
+
+      {/* Post Image */}
+      <rect
+        x="64"
+        y="74"
+        width="192"
+        height="78"
+        rx="12"
+        fill="url(#shareGradient)"
+      />
+
+      <circle cx="105" cy="96" r="12" fill="#FDE68A" />
+
+      <path
+        d="M65 137L105 108L137 128L170 101L255 152H65V137Z"
+        fill="white"
+        fillOpacity="0.85"
+      />
+
+      {/* Caption Lines */}
+      <rect
+        x="64"
+        y="164"
+        width="92"
+        height="6"
+        rx="3"
+        fill="#D4D4D8"
+      />
+
+      <rect
+        x="64"
+        y="176"
+        width="58"
+        height="5"
+        rx="2.5"
+        fill="#E4E4E7"
+      />
+
+      {/* Screenshot Corner Brackets */}
+      <path
+        d="M36 62V43C36 37 40 33 46 33H65"
+        stroke="#F97316"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M284 158V177C284 183 280 187 274 187H255"
+        stroke="#F97316"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      {/* Camera Button */}
+      <circle
+        cx="242"
+        cy="174"
+        r="18"
+        fill="#18181B"
+      />
+
+      <rect
+        x="232"
+        y="168"
+        width="20"
+        height="13"
+        rx="4"
+        stroke="white"
+        strokeWidth="1.8"
+      />
+
+      <circle
+        cx="242"
+        cy="174.5"
+        r="4"
+        stroke="white"
+        strokeWidth="1.8"
+      />
+
+      <path
+        d="M237 168L239 165H245L247 168"
+        stroke="white"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+
+      {/* Share Arrow */}
+      <path
+        d="M252 28L270 10M270 10H257M270 10V23"
+        stroke="#F97316"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Social Share Nodes */}
+      <circle cx="275" cy="72" r="13" fill="#FCE7F3" />
+      <circle cx="286" cy="103" r="13" fill="#DBEAFE" />
+      <circle cx="275" cy="134" r="13" fill="#EDE9FE" />
+
+      <path
+        d="M275 72L286 103L275 134"
+        stroke="#A1A1AA"
+        strokeWidth="1.5"
+        strokeDasharray="3 4"
+      />
+
+      {/* Share Icons */}
+      <path
+        d="M270 72L276 68L281 72L276 76L270 72Z"
+        stroke="#DB2777"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+
+      <path
+        d="M281 103L291 103M286 98L291 103L286 108"
+        stroke="#2563EB"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      <path
+        d="M269 134L275 128L281 134L275 140L269 134Z"
+        stroke="#7C3AED"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+
+      <defs>
+        <linearGradient
+          id="shareGradient"
+          x1="64"
+          y1="74"
+          x2="256"
+          y2="152"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#FDBA74" />
+          <stop offset="0.5" stopColor="#F9A8D4" />
+          <stop offset="1" stopColor="#C4B5FD" />
+        </linearGradient>
+      </defs>
+    </svg>
         ),
       },
     ].map((item) => (

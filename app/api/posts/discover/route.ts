@@ -14,8 +14,8 @@ export async function GET() {
     await connectDb();
     const now = new Date();
     const startOfToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-    const filter = { visibility: "public", reviewStatus: { $ne: "rejected" }, moderationStatus: "active", createdAt: { $gte: startOfToday } };
-    const rankings = await Post.find(filter).sort({ bid: -1, createdAt: -1 }).limit(10).lean();
+    const filter = { visibility: "public", status: "published", reviewStatus: { $ne: "rejected" }, moderationStatus: "active", createdAt: { $gte: startOfToday } };
+    const rankings = await Post.find(filter).sort({ bid: -1, createdAt: -1 }).limit(3).lean();
     return NextResponse.json({ rankings: rankings.map(serialize) });
   } catch { return NextResponse.json({ error: "Could not load discovery posts." }, { status: 500 }); }
 }

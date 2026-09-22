@@ -1,22 +1,25 @@
 import Link from "next/link";
 
 const allowed = [
-  "Original photos or images you have permission to share",
+  "Original photos or images you created or have permission to share",
   "Creative, funny, artistic, and personal content",
-  "Captions that are respectful and relevant",
+  "Respectful and relevant captions",
   "Your own social-media handle or a handle you are authorized to publish",
-  "Constructive participation in the ranking experience",
+  "Mature or disturbing themes that are accurately labeled NSFW and comply with this policy",
+  "Constructive and honest participation in the ranking experience",
 ];
 
 const prohibited = [
+  "Uploading another person’s photo without permission or another valid legal basis",
   "Harassment, bullying, threats, or targeted abuse",
   "Hate speech or attacks against protected groups",
-  "Sexually explicit content or sexual exploitation",
-  "Content involving child sexual abuse or exploitation",
+  "Real nudity, pornography, or sexually explicit content",
+  "Sexual exploitation or content involving child sexual abuse",
+  "Non-consensual intimate imagery, leaked private photos, or revenge pornography",
   "Private information, doxxing, or non-consensual personal exposure",
   "Impersonation, scams, misleading identity claims, or fraud",
   "Copyrighted content you do not have permission to use",
-  "Graphic violence, encouragement of self-harm, or dangerous instructions",
+  "Graphic gore, glorification of violence, or dangerous instructions",
   "Spam, bots, fake engagement, or ranking manipulation",
   "Malware, phishing, illegal activity, or malicious links",
 ];
@@ -40,12 +43,18 @@ export default function GuidelinesPage() {
             <Link className="transition hover:text-zinc-950" href="/">
               Home
             </Link>
+
             <Link className="transition hover:text-zinc-950" href="/terms">
               Terms
             </Link>
-            <Link className="transition hover:text-zinc-950" href="/privacy">
+
+            <Link
+              className="transition hover:text-zinc-950"
+              href="/privacy"
+            >
               Privacy
             </Link>
+
             <Link
               className="font-semibold text-zinc-950"
               href="/guidelines"
@@ -78,9 +87,10 @@ export default function GuidelinesPage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-zinc-500">
-            Handle works best when people can share their personality without
-            being harassed, exposed, deceived, or harmed. These guidelines help
-            keep the platform enjoyable and safe.
+            Photobid.space works best when people can share their personality
+            without being harassed, exposed, deceived, or harmed. These
+            guidelines help keep the platform creative, enjoyable, and
+            responsible.
           </p>
         </div>
 
@@ -95,8 +105,8 @@ export default function GuidelinesPage() {
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-zinc-500">
-              Share content that is authentic, creative, and considerate of
-              other people.
+              Share content that is authentic, creative, lawful, and
+              considerate of other people.
             </p>
 
             <ul className="mt-7 space-y-4">
@@ -108,6 +118,7 @@ export default function GuidelinesPage() {
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
                     ✓
                   </span>
+
                   {item}
                 </li>
               ))}
@@ -125,7 +136,7 @@ export default function GuidelinesPage() {
 
             <p className="mt-3 text-sm leading-6 text-zinc-500">
               The following content or behavior may be removed and may lead to
-              account restrictions.
+              account restrictions or termination.
             </p>
 
             <ul className="mt-7 space-y-4">
@@ -137,6 +148,7 @@ export default function GuidelinesPage() {
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-700">
                     ×
                   </span>
+
                   {item}
                 </li>
               ))}
@@ -158,8 +170,8 @@ export default function GuidelinesPage() {
 
             <div className="space-y-5">
               {[
-                "Do I have permission to share this image?",
-                "Would I be comfortable with this being public?",
+                "Do I own this image or have permission to share it?",
+                "Would I be comfortable with this image being public?",
                 "Does this respect the people shown or mentioned?",
               ].map((question, index) => (
                 <div key={question} className="flex gap-4">
@@ -178,6 +190,32 @@ export default function GuidelinesPage() {
 
         <section className="mt-6 rounded-[2rem] border border-violet-200 bg-violet-50/80 p-7 sm:p-9">
           <h2 className="text-xl font-black tracking-tight text-violet-950">
+            Mature and NSFW content
+          </h2>
+
+          <div className="mt-4 space-y-4 text-sm leading-7 text-violet-900/75">
+            <p>
+              Mature, violent, disturbing, or sensitive themes may be
+              permitted when they comply with applicable law and Photobid.space
+              policies. Content that may not be suitable for everyone must be
+              accurately labeled <strong>NSFW</strong>.
+            </p>
+
+            <p>
+              NSFW labeling does not permit real nudity, pornography, explicit
+              sexual activity, sexual exploitation, or other prohibited
+              material. Such content may be removed without notice.
+            </p>
+
+            <p>
+              Users must not use an NSFW label to disguise, bypass, or
+              intentionally misrepresent prohibited content.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-6 rounded-[2rem] border border-violet-200 bg-violet-50/80 p-7 sm:p-9">
+          <h2 className="text-xl font-black tracking-tight text-violet-950">
             See something that breaks the rules?
           </h2>
 
@@ -187,56 +225,60 @@ export default function GuidelinesPage() {
             please report it to our moderation team.
           </p>
 
-          <a
-            href="mailto:report@handle.example"
+          <Link
+            href="/report"
             className="mt-5 inline-flex rounded-full bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-700"
           >
             Report a concern →
-          </a>
+          </Link>
         </section>
 
         <section className="mt-6 rounded-[2rem] border border-red-200 bg-red-50/80 p-7 sm:p-9">
-  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 text-2xl">
-    🛡️
-  </div>
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 text-2xl">
+            🛡️
+          </div>
 
-  <h2 className="text-2xl font-black tracking-tight text-red-950">
-    Content may be removed without notice
-  </h2>
+          <h2 className="text-2xl font-black tracking-tight text-red-950">
+            Content may be removed without notice
+          </h2>
 
-  <div className="mt-4 space-y-4 text-sm leading-7 text-red-950/75">
-    <p>
-      Handle is a public platform, and we reserve the right to remove,
-      restrict, hide, or disable access to any post that violates our Terms of
-      Service, Community Guidelines, or applicable law.
-    </p>
+          <div className="mt-4 space-y-4 text-sm leading-7 text-red-950/75">
+            <p>
+              Photobid.space is a public platform, and we reserve the right to
+              remove, restrict, hide, or disable access to any post that
+              violates our Terms of Service, Community Guidelines, Content
+              Policy, or applicable law.
+            </p>
 
-    <p>
-      This includes, but is not limited to, content containing:
-    </p>
+            <p>This includes, but is not limited to, content containing:</p>
 
-    <ul className="ml-5 list-disc space-y-2">
-      <li>Sexually explicit or pornographic material.</li>
-      <li>Nudity presented in a sexually explicit or exploitative manner.</li>
-      <li>Sexual exploitation or non-consensual intimate imagery.</li>
-      <li>Graphic violence, gore, or glorification of violent acts.</li>
-      <li>Content that promotes abuse, exploitation, or dangerous activities.</li>
-      <li>Harassment, hate speech, threats, or targeted abuse.</li>
-      <li>Illegal, fraudulent, or rights-infringing material.</li>
-    </ul>
+            <ul className="ml-5 list-disc space-y-2">
+              <li>Real nudity, sexually explicit, or pornographic material.</li>
+              <li>Sexual exploitation or non-consensual intimate imagery.</li>
+              <li>Content involving child sexual abuse or exploitation.</li>
+              <li>Graphic violence, gore, or glorification of violent acts.</li>
+              <li>
+                Content that promotes abuse, exploitation, or dangerous
+                activities.
+              </li>
+              <li>Harassment, hate speech, threats, or targeted abuse.</li>
+              <li>Illegal, fraudulent, deceptive, or rights-infringing material.</li>
+              <li>Unauthorized photos of other people or private individuals.</li>
+            </ul>
 
-    <p>
-      Posts may be removed immediately when necessary to protect users,
-      comply with legal obligations, or maintain the safety and integrity of
-      the platform.
-    </p>
+            <p>
+              Posts may be removed immediately when necessary to protect users,
+              comply with legal obligations, investigate reports, or maintain
+              the safety and integrity of the platform.
+            </p>
 
-    <p>
-      Repeated or serious violations may result in temporary suspension,
-      permanent account termination, or other appropriate action.
-    </p>
-  </div>
-</section>
+            <p>
+              Repeated or serious violations may result in temporary
+              suspension, permanent account termination, or other appropriate
+              action.
+            </p>
+          </div>
+        </section>
 
         <p className="mt-10 text-center text-xs leading-6 text-zinc-400">
           These guidelines work alongside our{" "}

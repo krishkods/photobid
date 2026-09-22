@@ -9,6 +9,11 @@ const PostSchema = new Schema({
 	imageUrl: { type: String, required: true },
 	imageKey: { type: String, required: true, unique: true },
 	bid: { type: Number, required: true, min: 0, max: 100_000 },
+	bidCents: { type: Number, required: true, min: 0, max: 10_000_000 },
+	currency: { type: String, enum: ["USD"], default: "USD", required: true },
+	status: { type: String, enum: ["draft", "pending_payment", "payment_failed", "published", "cancelled", "deleted"], default: "published", index: true },
+	paymentStatus: { type: String, enum: ["pending", "processing", "paid", "failed", "cancelled", "expired", "refunded", "disputed"], default: null, index: true },
+	paymentId: { type: Schema.Types.ObjectId, ref: "Payment", default: null },
 	contentRating: { type: String, enum: ["general", "nsfw"], default: "general", index: true },
 	visibility: { type: String, enum: ["public", "hidden", "under_review"], default: "public", index: true },
 	reviewStatus: { type: String, enum: ["not_reviewed", "approved", "rejected", "reported"], default: "not_reviewed", index: true },
@@ -21,5 +26,6 @@ const PostSchema = new Schema({
 }, { timestamps: true });
 
 PostSchema.index({ bid: -1, createdAt: -1 });
-PostSchema.index({ visibility: 1, contentRating: 1, reviewStatus: 1, createdAt: -1 });
+PostSchema.index({ visibility: 1, contentRating: 1, reviewStatus: 1, status: 1, createdAt: -1 });
+PostSchema.index({ paymentId: 1 });
 export default models.Post || model("Post", PostSchema);

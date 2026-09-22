@@ -19,39 +19,21 @@ type RankedPost = {
   theme: Theme;
 };
 
-const rankedPosts: RankedPost[] = [
-  {
-    rank: 2,
-    handle: "@pixelpoet",
-    time: "1 min ago",
-    caption: "Creating little moments of magic.",
-    imageUrl: "",
-    theme: "violet",
-  },
-  {
-    rank: 1,
-    handle: "@yourhandle",
-    time: "Just now",
-    caption: "Make something worth stopping for.",
-    imageUrl: "",
-    theme: "sunset",
-  },
-  {
-    rank: 3,
-    handle: "@lunarvisuals",
-    time: "2 min ago",
-    caption: "Chasing light in unexpected places.",
-    imageUrl: "",
-    theme: "ocean",
-  },
-];
+const rankedPosts: RankedPost[] = [];
 
-function PlaceholderArtwork({ rank, theme }: { rank: number; theme: Theme }) {
+function PlaceholderArtwork({
+  rank,
+  theme,
+}: {
+  rank: number;
+  theme: Theme;
+}) {
   const colors = {
     violet: ["#DDD6FE", "#E879F9", "#7C3AED"],
     sunset: ["#FDE68A", "#F9A8D4", "#EA580C"],
     ocean: ["#CFFAFE", "#7DD3FC", "#2563EB"],
   }[theme];
+
   const gradientId = `showcase-${theme}-${rank}`;
 
   return (
@@ -75,13 +57,28 @@ function PlaceholderArtwork({ rank, theme }: { rank: number; theme: Theme }) {
           <stop offset="1" stopColor={colors[2]} />
         </linearGradient>
       </defs>
-      <rect width="400" height="470" rx="28" fill={`url(#${gradientId})`} />
-      <circle cx="200" cy="190" r="92" fill="white" fillOpacity="0.18" />
+
+      <rect
+        width="400"
+        height="470"
+        rx="28"
+        fill={`url(#${gradientId})`}
+      />
+
+      <circle
+        cx="200"
+        cy="190"
+        r="92"
+        fill="white"
+        fillOpacity="0.18"
+      />
+
       <path
         d="M0 350C75 275 115 330 175 245C245 145 315 250 400 115V470H0V350Z"
         fill="white"
         fillOpacity="0.2"
       />
+
       <text
         x="200"
         y="405"
@@ -94,6 +91,7 @@ function PlaceholderArtwork({ rank, theme }: { rank: number; theme: Theme }) {
       >
         YOUR SPOTLIGHT
       </text>
+
       <text
         x="200"
         y="445"
@@ -122,7 +120,9 @@ function PostImage({
   theme: Theme;
 }) {
   function openPost() {
-    if (postId) window.open(`/post/${postId}`, "_blank", "noopener,noreferrer");
+    if (postId) {
+      window.open(`/post/${postId}`, "_blank", "noopener,noreferrer");
+    }
   }
 
   return (
@@ -130,9 +130,18 @@ function PostImage({
       role={postId ? "link" : undefined}
       tabIndex={postId ? 0 : undefined}
       onClick={postId ? openPost : undefined}
-      onKeyDown={postId ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openPost(); } } : undefined}
+      onKeyDown={
+        postId
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openPost();
+              }
+            }
+          : undefined
+      }
       className={[
-        "relative overflow-hidden bg-zinc-100",
+        "group relative overflow-hidden bg-zinc-100",
         postId ? "cursor-pointer" : "",
         "aspect-[4/4.7] rounded-[1.35rem]",
         "sm:rounded-[1.7rem]",
@@ -154,6 +163,7 @@ function PostImage({
         <Image
           src={imageUrl}
           alt={`Rank ${rank} post`}
+          priority
           fill
           sizes={
             rank === 1
@@ -167,47 +177,48 @@ function PostImage({
           <PlaceholderArtwork rank={rank} theme={theme} />
         </div>
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/10" />
-   {/* Rank crown badge */}
-<div
-  className={[
-    "absolute left-3 top-3 flex items-center gap-1.5",
-    "rounded-full border px-2.5 py-1.5",
-    "font-bold shadow-lg backdrop-blur-xl",
-    "sm:left-4 sm:top-4 sm:px-3",
-    rank === 1
-      ? "border-yellow-200/70 bg-white text-yellow-100"
-      : rank === 2
-        ? "border-slate-200/70 bg-white text-white"
-        : "border-orange-200/70 bg-white text-orange-100",
-  ].join(" ")}
->
-  <span
-    className={[
-      "text-base leading-none sm:text-lg",
-      rank === 1
-        ? "text-yellow-300 drop-shadow-[0_0_8px_rgba(250,204,21,0.9)]"
-        : rank === 2
-          ? "text-slate-200 drop-shadow-[0_0_8px_rgba(226,232,240,0.8)]"
-          : "text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.8)]",
-    ].join(" ")}
-  >
-    ♛
-  </span>
 
-  <span className="text-[9px] sm:text-[10px] text-black/80 font-semibold drop-shadow-[0_0_2px_rgba(0,0,0,0.5)]">
-    {rank === 1
-      ? "1st Place"
-      : rank === 2
-        ? "2nd Place"
-        : "3rd Place"}
-  </span>
-</div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/10" />
+
+      {/* Top Spotlight Badge — stays inside image */}
       {rank === 1 && (
         <div className="absolute bottom-3 left-3 rounded-full border border-white/40 bg-white/25 px-3 py-1.5 text-[9px] font-bold text-white shadow-lg backdrop-blur-xl sm:bottom-4 sm:left-4 sm:text-[10px]">
           ✦ Top spotlight
         </div>
       )}
+    </div>
+  );
+}
+
+function CrownBadge({ rank }: { rank: number }) {
+  const badgeStyles =
+    rank === 1
+      ? "border-yellow-200 bg-yellow-400 text-yellow-950"
+      : rank === 2
+        ? "border-slate-200 bg-slate-200 text-slate-700"
+        : "border-orange-200 bg-orange-400 text-orange-950";
+
+  const placeLabel =
+    rank === 1 ? "1st Place" : rank === 2 ? "2nd Place" : "3rd Place";
+
+  return (
+    <div
+      className={[
+        "pointer-events-none absolute -right-3 -top-5 z-40",
+        "flex items-center gap-1.5",
+        "rounded-full border-4 border-white",
+        "px-2.5 py-1.5",
+        "shadow-xl",
+        "rotate-12",
+        badgeStyles,
+        "sm:-right-4 sm:-top-6 sm:px-3 sm:py-2",
+      ].join(" ")}
+    >
+      <span className="text-base leading-none sm:text-xl">👑</span>
+
+      <span className="text-[8px] font-black whitespace-nowrap sm:text-[10px]">
+        {placeLabel}
+      </span>
     </div>
   );
 }
@@ -229,8 +240,6 @@ function RankedPostCard({
         "bg-white/90 p-3 shadow-2xl backdrop-blur-2xl",
         "transition duration-500 hover:-translate-y-3",
         "sm:rounded-[2.25rem] sm:p-4",
-
-        // Main card is intentionally larger.
         isMain
           ? [
               "z-20 w-[46%] scale-105",
@@ -253,7 +262,10 @@ function RankedPostCard({
               ].join(" "),
       ].join(" ")}
     >
-      {/* Profile header */}
+      {/* Crown is positioned relative to the card, not the image */}
+      <CrownBadge rank={post.rank} />
+
+      {/* Profile Header */}
       <div
         className={[
           "flex items-center",
@@ -314,12 +326,20 @@ function RankedPostCard({
               href={post.socialUrl}
               target="_blank"
               rel="noreferrer"
-              onClick={() => { void fetch(`/api/posts/${post.id}/profile-click`, { method: "POST", keepalive: true }); }}
+              onClick={() => {
+                void fetch(`/api/posts/${post.id}/profile-click`, {
+                  method: "POST",
+                  keepalive: true,
+                });
+              }}
               aria-label={`Visit ${post.handle}'s social profile`}
               title="Visit social profile"
               className="flex h-8 w-8 items-center justify-center text-xl font-black text-cyan-600 transition hover:scale-125 hover:text-cyan-500 sm:h-9 sm:w-9 sm:text-2xl"
             >
-              ↗ <span className="ml-0.5 text-xs font-bold">{post.profileClickCount ?? 0}</span>
+              ↗{" "}
+              <span className="ml-0.5 text-xs font-bold">
+                {post.profileClickCount ?? 0}
+              </span>
             </a>
           ) : (
             <span
@@ -365,7 +385,9 @@ export default function RankingShowcase() {
     let active = true;
 
     fetch("/api/posts/discover", { cache: "no-store" })
-      .then(async (response) => (response.ok ? response.json() : null))
+      .then(async (response) =>
+        response.ok ? response.json() : null,
+      )
       .then(
         (
           data: {
@@ -380,7 +402,11 @@ export default function RankingShowcase() {
             }>;
           } | null,
         ) => {
-          if (!active || !data?.rankings || data.rankings.length < 3) {
+          if (
+            !active ||
+            !data?.rankings ||
+            data.rankings.length === 0
+          ) {
             return;
           }
 
@@ -395,7 +421,9 @@ export default function RankingShowcase() {
               caption: post.caption,
               imageUrl: post.imageUrl ?? undefined,
               contentRating: post.contentRating ?? "general",
-              theme: (["sunset", "violet", "ocean"] as const)[index],
+              theme: (
+                ["sunset", "violet", "ocean"] as const
+              )[index],
             })),
           );
         },
@@ -407,32 +435,64 @@ export default function RankingShowcase() {
     };
   }, []);
 
-  // Explicitly map cards by rank.
-  const rankOne = livePosts.find((post) => post.rank === 1);
-  const rankTwo = livePosts.find((post) => post.rank === 2);
-  const rankThree = livePosts.find((post) => post.rank === 3);
+  const visiblePosts = livePosts.slice(0, 3);
 
-  if (!rankOne || !rankTwo || !rankThree) {
+  if (visiblePosts.length === 0) {
     return null;
   }
 
   return (
     <section className="relative w-full overflow-hidden py-10 sm:py-16">
-      {/* Background atmosphere */}
+      {/* Background Atmosphere */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-200/30 blur-3xl sm:h-[600px] sm:w-[600px]" />
 
-      {/* Soft spotlight behind Rank 1 */}
+      {/* Soft Spotlight Behind Rank 1 */}
       <div className="pointer-events-none absolute left-1/2 top-[42%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-200/20 blur-3xl sm:h-[420px] sm:w-[420px]" />
 
       <div className="relative mx-auto flex w-full max-w-[960px] items-end justify-center gap-2 px-2 sm:gap-5 lg:gap-8">
-        {/* Rank 2 */}
-        <RankedPostCard post={rankTwo} position="left" />
+        {/* One Post — Rank 1 Large */}
+        {visiblePosts.length === 1 ? (
+          <div className="w-[70%] max-w-[440px]">
+            <RankedPostCard
+              post={visiblePosts[0]}
+              position="center"
+            />
+          </div>
+        ) : visiblePosts.length === 2 ? (
+          <>
+            {/* Rank 2 — Smaller Left Card */}
+            <RankedPostCard
+              post={visiblePosts[1]}
+              position="left"
+            />
 
-        {/* Rank 1 — Hero card */}
-        <RankedPostCard post={rankOne} position="center" />
+            {/* Rank 1 — Larger Center Card */}
+            <RankedPostCard
+              post={visiblePosts[0]}
+              position="center"
+            />
+          </>
+        ) : (
+          <>
+            {/* Rank 2 — Smaller Left Card */}
+            <RankedPostCard
+              post={visiblePosts[1]}
+              position="left"
+            />
 
-        {/* Rank 3 */}
-        <RankedPostCard post={rankThree} position="right" />
+            {/* Rank 1 — Larger Center Card */}
+            <RankedPostCard
+              post={visiblePosts[0]}
+              position="center"
+            />
+
+            {/* Rank 3 — Smaller Right Card */}
+            <RankedPostCard
+              post={visiblePosts[2]}
+              position="right"
+            />
+          </>
+        )}
       </div>
     </section>
   );

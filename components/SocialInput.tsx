@@ -34,9 +34,145 @@ const money = new Intl.NumberFormat("en-US", {
 });
 const POSTS_PER_PAGE = 60;
 
+const spotlightDiagrams = [
+  {
+    name: "orbit",
+    svg: (
+      <svg
+        viewBox="0 0 500 500"
+        fill="none"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        <circle cx="250" cy="250" r="170" stroke="currentColor" strokeWidth="1" />
+        <circle cx="250" cy="250" r="125" stroke="currentColor" strokeWidth="1" strokeDasharray="5 8" />
+        <circle cx="250" cy="250" r="75" stroke="currentColor" strokeWidth="1" />
+        <circle cx="420" cy="250" r="7" fill="currentColor" />
+        <circle cx="250" cy="80" r="7" fill="currentColor" />
+        <circle cx="125" cy="250" r="7" fill="currentColor" />
+        <path d="M250 45V455M45 250H455" stroke="currentColor" strokeWidth="1" strokeDasharray="3 7" />
+      </svg>
+    ),
+  },
+  {
+    name: "technical",
+    svg: (
+      <svg
+        viewBox="0 0 500 500"
+        fill="none"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        <rect x="90" y="90" width="320" height="320" rx="24" stroke="currentColor" strokeWidth="1" />
+        <rect x="135" y="135" width="230" height="230" rx="16" stroke="currentColor" strokeWidth="1" strokeDasharray="5 8" />
+        <path d="M90 170H410M90 250H410M90 330H410M170 90V410M250 90V410M330 90V410" stroke="currentColor" strokeWidth="0.8" />
+        <circle cx="250" cy="250" r="30" stroke="currentColor" strokeWidth="2" />
+        <path d="M250 205V175M250 295V325M205 250H175M295 250H325" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "waves",
+    svg: (
+      <svg
+        viewBox="0 0 500 500"
+        fill="none"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 9 }).map((_, index) => (
+          <path
+            key={index}
+            d={`M0 ${100 + index * 35} Q125 ${
+              20 + index * 35
+            } 250 ${100 + index * 35} T500 ${100 + index * 35}`}
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        ))}
+      </svg>
+    ),
+  },
+  {
+    name: "geometry",
+    svg: (
+      <svg
+        viewBox="0 0 500 500"
+        fill="none"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M250 45L455 375H45L250 45Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+
+        <path
+          d="M250 120L380 330H120L250 120Z"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="5 8"
+        />
+
+        <circle cx="250" cy="250" r="100" stroke="currentColor" strokeWidth="1" />
+
+        <path
+          d="M45 250H455M250 45V455"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="3 7"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "constellation",
+    svg: (
+      <svg
+        viewBox="0 0 500 500"
+        fill="none"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M70 110L180 190L310 90L420 220L330 370L170 340L70 110Z"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+
+        <path
+          d="M180 190L170 340M310 90L330 370M70 110L420 220"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="4 8"
+        />
+
+        {[
+          [70, 110],
+          [180, 190],
+          [310, 90],
+          [420, 220],
+          [330, 370],
+          [170, 340],
+        ].map(([cx, cy], index) => (
+          <circle
+            key={index}
+            cx={cx}
+            cy={cy}
+            r="7"
+            fill="currentColor"
+          />
+        ))}
+      </svg>
+    ),
+  },
+];
+
 export default function SocialInput() {
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
+  const [ranking, setRanking] = useState<"all-time" | "today">("all-time");
   const [page, setPage] = useState(1);
   const [posts, setPosts] = useState<Post[]>([]);
   const [total, setTotal] = useState(0);
@@ -64,7 +200,7 @@ export default function SocialInput() {
 
     try {
       const response = await fetch(
-        `/api/posts?page=${page}&q=${encodeURIComponent(query)}`
+        `/api/posts?page=${page}&q=${encodeURIComponent(query)}&ranking=${ranking}`
       );
 
       const data = await response.json();
@@ -84,7 +220,7 @@ export default function SocialInput() {
     } finally {
       setLoading(false);
     }
-  }, [page, query]);
+  }, [page, query, ranking]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => { void load(); }, 0);
@@ -99,7 +235,7 @@ export default function SocialInput() {
 
   useEffect(() => {
     const bidValue = Number(bid);
-    if (!bid || !Number.isFinite(bidValue) || bidValue < 0 || !Number.isInteger(bidValue)) {
+    if (!/^\d+(?:\.\d{1,2})?$/.test(bid) || !Number.isFinite(bidValue) || bidValue < 1.01) {
       window.setTimeout(() => {
         setExpectedRank(null);
         setRankLoading(false);
@@ -170,14 +306,8 @@ export default function SocialInput() {
       setShowAuthPrompt(true);
       return;
     }
-    if (
-      !file ||
-      !handle.trim() ||
-      !bid
-    ) {
-      setNotice(
-        "Add a photo, social handle, and whole-dollar bid."
-      );
+    if (!file || !handle.trim() || !bid) {
+      setNotice("Add a photo, social handle, and bid greater than $1.00.");
       return;
     }
     if (contentRating === "nsfw" && !nsfwConfirmed) {
@@ -188,11 +318,11 @@ export default function SocialInput() {
     const bidValue = Number(bid);
 
     if (
+      !/^\d+(?:\.\d{1,2})?$/.test(bid) ||
       !Number.isFinite(bidValue) ||
-      bidValue < 0 ||
-      !Number.isInteger(bidValue)
+      bidValue < 1.01
     ) {
-      setNotice("Enter a whole-dollar bid amount.");
+      setNotice("Enter a bid of at least $1.01 with no more than two decimal places.");
       return;
     }
 
@@ -234,7 +364,7 @@ export default function SocialInput() {
         );
       }
 
-      const postResponse = await fetch("/api/posts", {
+      const checkoutResponse = await fetch("/api/payments/create-checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -243,41 +373,24 @@ export default function SocialInput() {
           handle,
           socialUrl,
           caption,
-          bid: bidValue,
+          bid,
           uploadToken: upload.uploadToken,
           contentRating,
           nsfwConfirmed,
         }),
       });
 
-      const postResponseText = await postResponse.text();
-      let post: { error?: string } = {};
-      try { post = JSON.parse(postResponseText) as { error?: string }; } catch {}
-      if (!postResponse.ok) throw new Error(post.error || `Post creation failed (${postResponse.status}).`);
+      const checkout = await checkoutResponse.json() as {
+        checkoutUrl?: string;
+        error?: string;
+      };
 
-      if (preview) {
-        URL.revokeObjectURL(preview);
+      if (!checkoutResponse.ok || !checkout.checkoutUrl) {
+        throw new Error(checkout.error || "Could not start secure checkout.");
       }
 
-      setFile(null);
-      setPreview(null);
-      setHandle("");
-      setSocialUrl("");
-      setCaption("");
-      setContentRating("general");
-      setNsfwConfirmed(false);
-      setBid("5");
-      window.dispatchEvent(new Event("posts:changed"));
-
-      setNotice(
-        "Posted successfully! Your rank is based on your bid."
-      );
-
-      setPage(1);
-      setQuery("");
-      setSearch("");
-
-      await load();
+      window.location.assign(checkout.checkoutUrl);
+      return;
     } catch (error) {
       setNotice(
         error instanceof Error
@@ -370,6 +483,14 @@ export default function SocialInput() {
 
         </form>
 
+        <div className="mt-4 inline-flex rounded-xl border border-zinc-200 bg-white/70 p-1 dark:border-white/10 dark:bg-white/[0.04]" aria-label="Ranking period">
+          {(["all-time", "today"] as const).map((period) => (
+            <button key={period} type="button" onClick={() => { setRanking(period); setPage(1); }} className={`rounded-lg px-4 py-2 text-xs font-bold transition ${ranking === period ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-500 hover:text-zinc-950 dark:hover:text-white"}`}>
+              {period === "all-time" ? "All-time ranking" : "Today ranking"}
+            </button>
+          ))}
+        </div>
+
         {query && (
           <p className="mt-3 text-xs text-zinc-400">
             Showing results for{" "}
@@ -390,155 +511,312 @@ export default function SocialInput() {
 
         {/* Gallery */}
 
-        <div>
+        <div className="relative">
+  {/* ================= HEADER ================= */}
+  <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <div className="mb-3 flex items-center gap-2">
+        <span className="h-2 w-2 animate-pulse rounded-full bg-fuchsia-500" />
 
-          <div className="mb-6 flex items-end justify-between">
+        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-500">
+          Live rankings
+        </p>
+      </div>
 
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-fuchsia-500">
-                Live rankings
+      <h2 className="text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+        The spotlight<span className="text-fuchsia-500">.</span>
+      </h2>
+
+      <p className="mt-2 max-w-md text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+        Discover the images making waves across the community.
+      </p>
+    </div>
+
+    <div className="flex w-fit items-center gap-2 rounded-full border border-emerald-200/70 bg-emerald-50/70 px-3 py-2 text-[10px] font-bold text-emerald-600 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400">
+      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+      Updated live
+    </div>
+  </div>
+
+  {/* ================= LOADING STATE ================= */}
+  {loading ? (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {[1, 2, 3, 4].map((item) => (
+        <div
+          key={item}
+          className="overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white/70 dark:border-white/[0.08] dark:bg-white/[0.035]"
+        >
+          <div className="h-[380px] animate-pulse bg-zinc-200 dark:bg-white/[0.06]" />
+
+          <div className="space-y-4 p-5">
+            <div className="h-4 w-1/3 animate-pulse rounded-full bg-zinc-200 dark:bg-white/[0.08]" />
+
+            <div className="h-3 w-full animate-pulse rounded-full bg-zinc-200 dark:bg-white/[0.08]" />
+
+            <div className="h-3 w-2/3 animate-pulse rounded-full bg-zinc-200 dark:bg-white/[0.08]" />
+
+            <div className="h-14 animate-pulse rounded-2xl bg-zinc-200 dark:bg-white/[0.08]" />
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : posts.length > 0 ? (
+    /* ================= HORIZONTAL CARD GRID ================= */
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {posts.map((post, index) => {
+        const rank = (page - 1) * POSTS_PER_PAGE + index + 1;
+
+        return (
+          <article
+            key={post.id}
+            className="group relative flex w-full flex-col overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white/85 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-fuchsia-300 hover:shadow-2xl hover:shadow-fuchsia-500/[0.08] dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-fuchsia-500/30"
+          >
+            {/* ================= IMAGE SECTION ================= */}
+          {/* ================= IMAGE SECTION ================= */}
+<div className="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden bg-zinc-100 p-4 dark:bg-zinc-900 sm:min-h-[380px] sm:p-6">
+  {/* Random Decorative SVG Diagram */}
+  <div
+    className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-fuchsia-500/[0.13] transition duration-700 group-hover:rotate-6 group-hover:scale-110"
+    style={{
+      transform: `rotate(${(index % 5) * 4 - 8}deg)`,
+    }}
+  >
+    {spotlightDiagrams[index % spotlightDiagrams.length].svg}
+  </div>
+
+  {/* Secondary Decorative Ring */}
+  <div className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-fuchsia-500/[0.08]" />
+
+  {/* Rank Badge */}
+  <div className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full border border-white/20 bg-black/65 px-3 py-2 text-white shadow-lg backdrop-blur-xl">
+    <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/60">
+      Rank
+    </span>
+
+    <span className="text-sm font-black text-fuchsia-300">
+      #{rank}
+    </span>
+  </div>
+
+  {/* Bid Badge */}
+  <div className="absolute right-4 top-4 z-20 rounded-full bg-white/95 px-3 py-2 text-[10px] font-black text-fuchsia-600 shadow-lg backdrop-blur-xl dark:bg-zinc-950/90 dark:text-fuchsia-300">
+    {money.format(post.bid)} BID
+  </div>
+
+  {/* Image */}
+  <div className="relative z-10 flex max-h-[500px] max-w-[500px] items-center justify-center overflow-hidden rounded-[1.5rem] shadow-2xl shadow-black/10 ring-1 ring-black/5 dark:ring-white/10">
+    <AgeGatedImage
+      postId={post.id}
+      imageUrl={post.imageUrl}
+      contentRating={post.contentRating}
+      alt={`Post by @${post.handle}`}
+      className="block h-auto max-h-[500px] max-w-full object-contain transition duration-700 group-hover:scale-[1.015]"
+    />
+  </div>
+
+  {/* Bottom Labels */}
+  <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between">
+    <div className="flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-xl">
+      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      Spotlight
+    </div>
+  </div>
+</div>
+
+            {/* ================= CARD CONTENT ================= */}
+            <div className="relative flex flex-1 flex-col p-5 sm:p-6">
+              {/* Decorative SVG */}
+              <svg
+                className="pointer-events-none absolute bottom-0 right-0 h-28 w-28 text-fuchsia-500/[0.05]"
+                viewBox="0 0 100 100"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 100L100 0M20 100L100 20M40 100L100 40M60 100L100 60M80 100L100 80"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                />
+              </svg>
+
+              {/* Creator Section */}
+              <div className="relative flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-violet-600 text-sm font-black text-white shadow-lg shadow-fuchsia-500/20">
+                    {post.handle?.slice(0, 1)?.toUpperCase() || "U"}
+                  </div>
+
+                  <div className="min-w-0">
+                    <Link href={`/post/${post.id}`} target="_blank" rel="noreferrer" className="block truncate text-sm font-black tracking-tight text-zinc-950 hover:text-fuchsia-500 dark:text-white">
+                      @{post.handle || "anonymous"}
+                    </Link>
+
+                    <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.15em] text-zinc-400">
+                      Featured creator
+                    </p>
+                  </div>
+                </div>
+
+                {/* Social Profile Link */}
+                {post.socialUrl && (
+                  <a
+                    href={post.socialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Visit @${post.handle} social profile`}
+                    onClick={() => {
+                      void fetch(`/api/posts/${post.id}/profile-click`, {
+                        method: "POST",
+                        keepalive: true,
+                      });
+                    }}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:text-zinc-400 dark:hover:bg-fuchsia-500/10"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      className="h-4 w-4"
+                    >
+                      <path
+                        d="M7 17 17 7M8 7h9v9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                )}
+              </div>
+
+              {/* Caption */}
+              <p className="relative mt-5 text-sm leading-7 text-zinc-600 dark:text-zinc-300">
+                {post.caption || "A moment worth discovering."}
               </p>
 
-              <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
-                The spotlight
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs text-zinc-400">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              Updated live
-            </div>
-
-          </div>
-
-          {loading ? (
-
-            <div className="space-y-4">
-              {[1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="h-36 animate-pulse rounded-3xl bg-zinc-200/60 dark:bg-white/[0.05]"
-                />
-              ))}
-            </div>
-
-          ) : posts.length > 0 ? (
-
-            <div className="space-y-4">
-
-              {posts.map((post, index) => (
-
-                <article
-                  key={post.id}
-                  className="group relative flex gap-4 overflow-hidden rounded-3xl border border-zinc-200/70 bg-white/75 p-3 shadow-sm backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-fuchsia-300 hover:shadow-xl hover:shadow-fuchsia-500/5 dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-fuchsia-500/30 sm:gap-5 sm:p-4"
-                >
-
-                  {/* Rank */}
-
-                  <div className="flex w-7 shrink-0 flex-col items-center pt-3">
-
-                    <span className="text-[10px] font-bold text-zinc-400">
-                      RANK
-                    </span>
-
-                    <span className="mt-2 text-lg font-black tracking-tight text-fuchsia-500">
-                      #{(page - 1) * POSTS_PER_PAGE + index + 1}
-                    </span>
-
-                    <div className="mt-3 h-px w-4 bg-zinc-200 dark:bg-white/10" />
-
-                    <span className="mt-3 text-xs text-zinc-400">
-                      ↗
-                    </span>
-
-                  </div>
-
-                  {/* Image */}
-
-                  <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-zinc-100 sm:h-36 sm:w-44">
-
-                    <AgeGatedImage postId={post.id} imageUrl={post.imageUrl} contentRating={post.contentRating} alt={`Post by @${post.handle}`} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-
-                  </div>
-
-                  {/* Content */}
-
-                  <div className="min-w-0 flex-1 py-1">
-
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="truncate text-sm font-black">@{post.handle}</span>
-                        {post.socialUrl && <a href={post.socialUrl} target="_blank" rel="noreferrer" onClick={() => { void fetch(`/api/posts/${post.id}/profile-click`, { method: "POST", keepalive: true }); }} className="shrink-0 text-xs font-semibold text-fuchsia-500 hover:underline" aria-label={`Visit @${post.handle} social profile`}>↗ {post.profileClickCount}</a>}
-                      </div>
-
-                      <span className="shrink-0 rounded-full bg-fuchsia-50 px-3 py-1 text-[10px] font-black text-fuchsia-600 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
-                        {money.format(post.bid)} BID
-                      </span>
-
-                    </div>
-
-                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-                      {post.caption}
+              {/* Bid Information */}
+              <div className="relative mt-5 rounded-2xl border border-fuchsia-100 bg-fuchsia-50/70 p-4 dark:border-fuchsia-500/10 dark:bg-fuchsia-500/[0.06]">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-500">
+                      Current bid
                     </p>
 
-                    {post.isOwner ? <PostOwnerActions post={post} onChanged={load} allowDelete={false} /> : <ReportPostButton postId={post.id} />}
-
+                    <p className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-white">
+                      {money.format(post.bid)}
+                    </p>
                   </div>
 
-                </article>
+                  <div className="rounded-full bg-white/80 px-3 py-2 text-[10px] font-bold text-fuchsia-600 dark:bg-zinc-950/50 dark:text-fuchsia-300">
+                    Community value
+                  </div>
+                </div>
+              </div>
 
-              ))}
+              {/* Actions */}
+              <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-white/[0.08]">
+                <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                  <svg
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.3L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" />
+                  </svg>
 
+                  Community spotlight
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {post.isOwner ? (
+                    <PostOwnerActions
+                      post={post}
+                      onChanged={load}
+                      allowDelete={false}
+                    />
+                  ) : (
+                    <ReportPostButton postId={post.id} />
+                  )}
+                </div>
+              </div>
             </div>
+          </article>
+        );
+      })}
+    </div>
+  ) : (
+    /* ================= EMPTY STATE ================= */
+    <div className="relative overflow-hidden rounded-[2rem] border border-dashed border-zinc-300 px-6 py-20 text-center dark:border-white/15">
+      <svg
+        className="mx-auto h-16 w-16 text-fuchsia-500/30"
+        viewBox="0 0 64 64"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle
+          cx="32"
+          cy="32"
+          r="25"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeDasharray="4 5"
+        />
 
-          ) : (
+        <path
+          d="M32 18V46M18 32H46"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
 
-            <div className="rounded-3xl border border-dashed border-zinc-300 px-6 py-16 text-center dark:border-white/15">
+      <h3 className="mt-5 text-lg font-black tracking-tight">
+        Nothing here yet<span className="text-fuchsia-500">.</span>
+      </h3>
 
-              <div className="text-4xl">✦</div>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-500">
+        Be the first creator to claim the spotlight and share something
+        unforgettable.
+      </p>
+    </div>
+  )}
 
-              <h3 className="mt-4 font-bold">
-                Nothing here yet.
-              </h3>
+  {/* ================= PAGINATION ================= */}
+  <div className="mt-8 flex items-center justify-between border-t border-zinc-200/70 pt-6 dark:border-white/10">
+    <button
+      onClick={() => setPage((p) => Math.max(1, p - 1))}
+      disabled={page === 1 || loading}
+      className="group flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2.5 text-xs font-bold transition hover:border-fuchsia-400 hover:text-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-30 dark:border-white/10"
+    >
+      <span className="transition-transform group-hover:-translate-x-0.5">
+        ←
+      </span>
 
-              <p className="mt-2 text-sm text-zinc-500">
-                Be the first to claim the spotlight.
-              </p>
+      Previous
+    </button>
 
-            </div>
+    <div className="flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-xs font-bold text-zinc-500 dark:bg-white/[0.05] dark:text-zinc-400">
+      <span className="text-fuchsia-500">{page}</span>
+      <span>/</span>
+      <span>{pageCount}</span>
+    </div>
 
-          )}
+    <button
+      onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+      disabled={page === pageCount || loading}
+      className="group flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2.5 text-xs font-bold transition hover:border-fuchsia-400 hover:text-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-30 dark:border-white/10"
+    >
+      Next
 
-          {/* Pagination */}
-
-          <div className="mt-6 flex items-center justify-between border-t border-zinc-200/70 pt-5 dark:border-white/10">
-
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1 || loading}
-              className="rounded-xl border border-zinc-200 px-4 py-2.5 text-xs font-semibold transition hover:border-fuchsia-400 disabled:opacity-30 dark:border-white/10"
-            >
-              ← Previous
-            </button>
-
-            <span className="text-xs text-zinc-400">
-              {page} / {pageCount}
-            </span>
-
-            <button
-              onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
-              disabled={page === pageCount || loading}
-              className="rounded-xl border border-zinc-200 px-4 py-2.5 text-xs font-semibold transition hover:border-fuchsia-400 disabled:opacity-30 dark:border-white/10"
-            >
-              Next →
-            </button>
-
-          </div>
-
-        </div>
+      <span className="transition-transform group-hover:translate-x-0.5">
+        →
+      </span>
+    </button>
+  </div>
+</div>
 
         <DiscoverySidebar />
 
@@ -753,8 +1031,8 @@ export default function SocialInput() {
 
                   <input
                     type="number"
-                    min="0"
-                    step="1"
+                    min="1.01"
+                    step="0.01"
                     value={bid}
                     onChange={(e) => setBid(e.target.value)}
                     className="w-full bg-transparent px-3 py-4 text-lg font-black outline-none"
@@ -768,7 +1046,7 @@ export default function SocialInput() {
                 </div>
 
                 <p className="mt-2 text-[10px] text-zinc-400">
-                  Whole-dollar bids only. Higher bids receive higher positions in the gallery.
+                  Minimum bid $1.01. Higher bids receive higher positions in the gallery.
                 </p>
 
                 <p className="mt-2 inline-flex rounded-full bg-fuchsia-50 px-3 py-1.5 text-xs font-bold text-fuchsia-600 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">

@@ -2,44 +2,52 @@ import Link from "next/link";
 
 const sections = [
   {
-    title: "1. Welcome to handle",
+    title: "1. Welcome to Photobid.space",
     content: (
       <>
         <p>
-          These Terms of Service govern your access to and use of handle
-          ("Handle", "we", "our", or "us"). Handle is a temporary public-sharing
-          platform where users can upload images, add captions and social
-          handles, and participate in a time-limited ranking experience.
+          These Terms of Service govern your access to and use of Photobid.space
+          ("Photobid.space," "we," "our," or "us"). Photobid.space is a public
+          image-sharing platform where users can upload images, add captions and
+          social-media handles, and participate in a ranking and bidding
+          experience.
         </p>
 
         <p>
-          By creating an account or using Handle, you agree to these Terms. If
-          you do not agree, please do not use the service.
+          Photobid.space is currently operated by Krish Khare as an independent
+          online service. The service may later be transferred to or operated
+          by a registered business entity.
+        </p>
+
+        <p>
+          By creating an account or using Photobid.space, you agree to these
+          Terms. If you do not agree, do not use the service.
         </p>
       </>
     ),
   },
   {
-    title: "2. Your account",
+    title: "2. Eligibility and your account",
     content: (
       <>
         <p>
-          You are responsible for maintaining the confidentiality of your
-          account credentials and for all activity performed through your
-          account.
+          You may use Photobid.space only if you are legally permitted to use
+          the service in your location and can enter into a legally binding
+          agreement.
         </p>
 
         <ul>
           <li>You must provide accurate account information.</li>
-          <li>You must keep your password secure.</li>
+          <li>You must keep your password and login credentials secure.</li>
           <li>You must not share your account with others.</li>
-          <li>You must notify us if you suspect unauthorized access.</li>
-          <li>You must be legally permitted to use the service.</li>
+          <li>You are responsible for activity performed through your account.</li>
+          <li>You must notify us if you suspect unauthorized account access.</li>
+          <li>You must comply with applicable laws and these Terms.</li>
         </ul>
 
         <p>
-          We may suspend or terminate accounts that violate these Terms,
-          applicable law, or the safety of the Handle community.
+          We may restrict, suspend, or terminate accounts that violate these
+          Terms, applicable law, or the safety and integrity of Photobid.space.
         </p>
       </>
     ),
@@ -49,26 +57,36 @@ const sections = [
     content: (
       <>
         <p>
-          You retain ownership of the content you upload. However, by posting
-          content on Handle, you grant us a limited, non-exclusive,
-          worldwide, royalty-free license to host, process, display, and
-          distribute that content as necessary to operate and improve the
-          service.
+          You retain ownership of content you upload. By posting content on
+          Photobid.space, you grant us a limited, non-exclusive, worldwide,
+          royalty-free license to host, store, compress, process, reproduce,
+          display, transmit, and distribute that content as reasonably
+          necessary to operate, secure, moderate, and improve the service.
+        </p>
+
+        <p>
+          This license does not transfer ownership of your content to
+          Photobid.space. It continues only for as long as reasonably necessary
+          for the purposes described above, including technical backups,
+          security records, legal preservation, and dispute resolution where
+          applicable.
         </p>
 
         <p>You are solely responsible for:</p>
 
         <ul>
-          <li>Your uploaded images and captions.</li>
-          <li>The social-media handles you publish.</li>
-          <li>Obtaining permission to share every image.</li>
-          <li>Ensuring your content does not violate another person's rights.</li>
-          <li>Ensuring your content complies with applicable laws.</li>
+          <li>Your uploaded images, captions, labels, and descriptions.</li>
+          <li>The social-media handles or links you publish.</li>
+          <li>Obtaining permission to share every image and identifiable person’s likeness where required.</li>
+          <li>Ensuring that you own or have authorization to publish the content.</li>
+          <li>Ensuring that your content does not violate another person’s rights.</li>
+          <li>Ensuring that your content complies with applicable laws and these Terms.</li>
         </ul>
 
         <p>
-          Do not upload content that you do not own or have permission to
-          publish.
+          Do not upload another person’s photograph without their permission or
+          another valid legal basis. Do not upload private, leaked, intimate,
+          or non-consensual images of others.
         </p>
       </>
     ),
@@ -77,34 +95,69 @@ const sections = [
     title: "4. Prohibited content and behavior",
     content: (
       <>
-        <p>You may not use Handle to:</p>
+        <p>You may not use Photobid.space to:</p>
 
         <ul>
           <li>Upload illegal, abusive, threatening, or hateful content.</li>
-          <li>Harass, impersonate, or target another person.</li>
-          <li>Share private or sensitive personal information.</li>
-          <li>Upload sexually explicit content involving minors.</li>
-          <li>Distribute malware, scams, or deceptive promotions.</li>
-          <li>Infringe copyrights, trademarks, or other rights.</li>
-          <li>Manipulate rankings through bots, fraud, or automated abuse.</li>
-          <li>Attempt to disrupt, reverse engineer, or attack the service.</li>
+          <li>Upload another person’s photo without permission or a valid legal basis.</li>
+          <li>Harass, threaten, impersonate, exploit, or target another person.</li>
+          <li>Share private or sensitive personal information without authorization.</li>
+          <li>Upload real nudity, pornography, or sexually explicit material.</li>
+          <li>Upload sexual content involving minors or child sexual abuse material.</li>
+          <li>Distribute non-consensual intimate imagery, revenge pornography, or leaked private photos.</li>
+          <li>Distribute malware, scams, phishing, or deceptive promotions.</li>
+          <li>Infringe copyrights, trademarks, privacy rights, publicity rights, or other rights.</li>
+          <li>Manipulate rankings through bots, fraud, fake engagement, or automated abuse.</li>
+          <li>Attempt to disrupt, reverse engineer, probe, or attack the service.</li>
+          <li>Upload content that promotes exploitation, dangerous illegal activity, or abuse.</li>
         </ul>
       </>
     ),
   },
   {
-    title: "5. Public content and screenshots",
+    title: "5. Mature and NSFW content",
     content: (
       <>
         <p>
-          Content posted on Handle may be visible to other users while it is
-          available. Public content can potentially be copied, screenshotted,
-          recorded, or redistributed by others.
+          Mature, violent, disturbing, or sensitive content may be permitted
+          when it complies with applicable law and Photobid.space policies.
+          Content that may not be suitable for everyone must be accurately
+          marked <strong>NSFW</strong>.
         </p>
 
         <p>
-          We cannot guarantee that content will not be saved or shared by
-          someone else after it is published.
+          NSFW labeling does not permit real nudity, pornography, explicit
+          sexual activity, sexual exploitation, or other prohibited material.
+          Such content may be removed without notice.
+        </p>
+
+        <p>
+          Users must not use an NSFW label to disguise, bypass, or
+          intentionally misrepresent prohibited content.
+        </p>
+
+        <p>
+          Photobid.space may determine whether content is suitable for the
+          platform and may hide, restrict, reject, or remove content at its
+          discretion, subject to applicable law.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "6. Public content and screenshots",
+    content: (
+      <>
+        <p>
+          Content posted on Photobid.space may be visible to other users and
+          potentially accessible through search engines while it is available.
+          Public content may be copied, screenshotted, recorded, downloaded,
+          or redistributed by others.
+        </p>
+
+        <p>
+          We cannot guarantee that content will not be saved, copied, or shared
+          by someone else after publication.
         </p>
 
         <p>
@@ -115,118 +168,246 @@ const sections = [
     ),
   },
   {
-    title: "6. Image storage and deletion",
+    title: "7. Image storage and deletion",
     content: (
       <>
         <p>
-          Uploaded photos remain available in the public gallery until the
-          post owner deletes them or we remove them for a policy violation.
+          Uploaded photos remain available in the public gallery indefinitely
+          until the post owner deletes them or Photobid.space removes,
+          restricts, or disables access to them.
         </p>
 
         <p>
-          Deletion may be affected by technical delays, backups, caching,
-          legal preservation requirements, or copies made by third parties.
+          We may remove or restrict content for policy violations, legal
+          obligations, security concerns, reports, abuse prevention, or
+          operational reasons.
         </p>
 
         <p>
-          Deleting an image from our storage does not remove screenshots,
+          Deletion may be affected by technical delays, backups, caching, legal
+          preservation requirements, or copies made by third parties.
+        </p>
+
+        <p>
+          Deleting an image from Photobid.space does not remove screenshots,
           downloads, reposts, or other copies created by others.
         </p>
       </>
     ),
   },
   {
-    title: "7. Removal requests",
+    title: "8. Removal requests and reports",
     content: (
       <>
         <p>
           If you need an image removed, believe content violates your rights,
-          or have lost access to your account, contact us at:
+          or have a safety concern, use the available reporting tools or
+          contact the service through the official support channel listed on
+          Photobid.space.
         </p>
 
-        <a
-          href="mailto:removal@handle.example"
-          className="font-semibold text-fuchsia-600 underline underline-offset-4"
-        >
-          removal@handle.example
-        </a>
+        <p>
+          Include the post link and relevant details. We may request reasonable
+          information to verify ownership, identity, consent, or the legitimacy
+          of a request.
+        </p>
 
         <p>
-          Include the post link or relevant image details. We may ask for
-          reasonable information to verify ownership or the legitimacy of a
-          request.
+          Submitting a report does not guarantee immediate removal or a
+          particular outcome. We may investigate, restrict, remove, restore, or
+          take other appropriate action.
         </p>
       </>
     ),
   },
   {
-    title: "8. Disclaimer and limitation of liability",
+    title: "9. Payments, bids, and refunds",
     content: (
       <>
         <p>
-          Handle is provided on an "as is" and "as available" basis. To the
-          maximum extent permitted by law, we do not guarantee that the service
-          will always be uninterrupted, secure, accurate, or error-free.
+          Certain features on Photobid.space may require payment, including
+          bids, promotional visibility, rankings, or other digital services.
+          Before completing a purchase, you will be shown the applicable price,
+          currency, and payment details.
         </p>
 
         <p>
-          To the maximum extent permitted by law, Handle is not responsible for
-          user-generated content, third-party actions, screenshots,
-          redistribution, ranking outcomes, or losses arising from use of the
+          Payments may be processed by third-party payment providers. You must
+          provide accurate information and follow the applicable payment
+          provider’s terms.
+        </p>
+
+        <p>
+          Unless otherwise required by applicable law, completed payments for
+          digital services are generally final and non-refundable. This may
+          include payments made for bids, rankings, promotional visibility, or
+          other digital services.
+        </p>
+
+        <p>
+          A refund will not ordinarily be provided because a post receives
+          fewer views, ranks lower than expected, receives limited engagement,
+          or is removed because it violates our Terms or policies.
+        </p>
+
+        <p>
+          We may consider refunds where required by law, where a payment was
+          duplicated or incorrectly charged, where a technical failure caused
+          an improper charge, or where Photobid.space determines that a refund
+          is appropriate.
+        </p>
+
+        <p>
+          Nothing in this section limits mandatory consumer rights or
+          protections that cannot legally be waived.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "10. Disclaimer and limitation of liability",
+    content: (
+      <>
+        <p>
+          Photobid.space is provided on an "as is" and "as available" basis.
+          To the maximum extent permitted by applicable law, we do not
+          guarantee that the service will always be uninterrupted, secure,
+          accurate, available, or error-free.
+        </p>
+
+        <p>
+          We do not guarantee specific views, rankings, engagement, earnings,
+          audience responses, payment outcomes, or other results from using
+          Photobid.space.
+        </p>
+
+        <p>
+          To the maximum extent permitted by law, Photobid.space is not
+          responsible for user-generated content, third-party actions,
+          screenshots, downloads, redistribution, ranking outcomes, or losses
+          arising from content uploaded or shared by users.
+        </p>
+
+        <p>
+          Nothing in these Terms excludes or limits liability that cannot be
+          excluded or limited under applicable law.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "11. Changes to these Terms",
+    content: (
+      <p>
+        We may update these Terms from time to time as Photobid.space evolves,
+        features change, or legal requirements develop. When changes are made,
+        we will update the date shown on this page. Where required by law, we
+        will provide additional notice. Continued use of Photobid.space after
+        revised Terms become effective means you accept them to the extent
+        permitted by applicable law.
+      </p>
+    ),
+  },
+  {
+    title: "12. Suspension, termination, and service changes",
+    content: (
+      <>
+        <p>
+          We may modify, suspend, restrict, or discontinue any part of
+          Photobid.space at any time, including features, rankings, payment
+          functionality, or content availability.
+        </p>
+
+        <p>
+          We may suspend or terminate access to an account or remove content
+          when we reasonably believe it is necessary to enforce these Terms,
+          protect users, investigate abuse, comply with law, or protect the
           service.
         </p>
+
+        <p>
+          You may stop using Photobid.space at any time. Provisions concerning
+          content rights, public copies, payments, disclaimers, liability,
+          disputes, and other provisions that should reasonably survive
+          termination will continue to apply.
+        </p>
       </>
     ),
   },
   {
-    title: "9. Changes to these Terms",
+    title: "13. Indemnification",
     content: (
       <p>
-        We may update these Terms from time to time. When changes are made, we
-        will update the date shown on this page. Continued use of Handle after
-        changes become effective means you accept the revised Terms.
+        To the maximum extent permitted by applicable law, you agree to
+        defend, indemnify, and hold harmless Photobid.space and its operator
+        from claims, losses, liabilities, damages, costs, and expenses arising
+        from your content, your use of the service, your violation of these
+        Terms, your violation of applicable law, or your infringement of
+        another person’s rights.
       </p>
     ),
   },
   {
-  title: "10. Payment and non-refundable purchases",
-  content: (
-    <>
-      <p>
-        Certain features on Handle may require payment, including bids,
-        promotional placement, or other paid services. Before completing a
-        purchase, you will be shown the applicable price and payment details.
-      </p>
-
-      <p>
-        Unless otherwise required by applicable law, all completed payments are
-        final and non-refundable. This includes payments made for bids,
-        rankings, promotional visibility, or other digital services.
-      </p>
-
-      <p>
-        A refund will not be provided because a post receives fewer views,
-        ranks lower than expected or is
-        removed for violating our Terms, Privacy Policy, or Community
-        Guidelines.
-      </p>
-
-      <p>
-        We may consider refunds where required by law, where a payment was
-        duplicated or incorrectly charged, or where Handle determines that a
-        refund is appropriate.
-      </p>
-    </>
-  ),
-},
-  {
-    title: "11. Adult content, review, and enforcement",
+    title: "14. Adult content, review, and enforcement",
     content: (
       <>
-        <p>Users are responsible for their uploads, labels, rights, permissions, and consent. Legal adult content may be permitted only when accurately labeled NSFW and compliant with applicable law and Photobid policies. NSFW labeling does not make illegal or prohibited content acceptable.</p>
-        <p>Sexual content involving minors, child sexual abuse material, non-consensual intimate imagery, revenge pornography, exploitation, blackmail, illegal content, copyright infringement, harassment, fraud, and spam are prohibited.</p>
-        <p>Photobid may manually review uploaded content and reports, but does not guarantee that every violation will be detected immediately. Content with a false, misleading, or intentionally evasive label may be removed without refund where permitted by applicable law and applicable purchase terms.</p>
-        <p>Violating content may be hidden, rejected, or permanently removed. Associated listings or transactions may be cancelled, and users may lose refund eligibility where legally permitted. Accounts may be restricted, suspended, or permanently deleted for serious or repeated violations. Photobid may cooperate with valid legal requests. These policies do not override mandatory legal consumer protections.</p>
+        <p>
+          Users are responsible for their uploads, labels, rights, permissions,
+          and consent. Mature, violent, disturbing, or sensitive content may
+          be permitted when accurately labeled NSFW and compliant with
+          applicable law and Photobid.space policies.
+        </p>
+
+        <p>
+          Real nudity, pornography, explicit sexual activity, sexual content
+          involving minors, child sexual abuse material, non-consensual
+          intimate imagery, revenge pornography, sexual exploitation,
+          blackmail, and other prohibited sexual material are not allowed.
+        </p>
+
+        <p>
+          Photobid.space may manually review uploaded content and reports, but
+          does not guarantee that every violation will be detected immediately.
+          Content with a false, misleading, or intentionally evasive label may
+          be removed without notice.
+        </p>
+
+        <p>
+          Violating content may be hidden, rejected, restricted, or permanently
+          removed. Associated listings or transactions may be cancelled, and
+          users may lose refund eligibility where legally permitted and
+          consistent with applicable purchase terms.
+        </p>
+
+        <p>
+          Accounts may be restricted, suspended, or permanently deleted for
+          serious or repeated violations. Photobid.space may cooperate with
+          valid legal requests. These policies do not override mandatory legal
+          protections.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "15. Governing law and disputes",
+    content: (
+      <>
+        <p>
+          These Terms are subject to applicable law. Any governing-law or
+          jurisdiction provisions will apply only to the extent permitted by
+          the laws applicable to you and the service operator.
+        </p>
+
+        <p>
+          Before pursuing a formal dispute, you agree to make a reasonable
+          effort to contact Photobid.space and explain the issue so that the
+          matter may be reviewed and potentially resolved informally.
+        </p>
+
+        <p>
+          This section does not prevent you from exercising mandatory rights or
+          remedies available under applicable law.
+        </p>
       </>
     ),
   },
@@ -251,15 +432,18 @@ export default function TermsPage() {
             <Link className="transition hover:text-zinc-950" href="/">
               Home
             </Link>
+
             <Link
               className="font-semibold text-zinc-950"
               href="/terms"
             >
               Terms
             </Link>
+
             <Link className="transition hover:text-zinc-950" href="/privacy">
               Privacy
             </Link>
+
             <Link
               className="transition hover:text-zinc-950"
               href="/guidelines"
@@ -292,20 +476,21 @@ export default function TermsPage() {
           </h1>
 
           <p className="mt-6 text-base leading-8 text-zinc-500">
-            These terms explain how Handle works, what you can post, what you
-            are responsible for, and how temporary content is handled.
+            These Terms explain how Photobid.space works, what you can post,
+            what you are responsible for, and how content, payments, and
+            accounts are handled.
           </p>
 
           <p className="mt-4 text-xs font-medium text-zinc-400">
-            Last updated: September 20, 2026
+            Last updated: September 22, 2026
           </p>
         </div>
 
         <article className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-[0_25px_90px_rgba(24,24,27,0.07)] backdrop-blur-2xl sm:p-10">
           <div className="mb-10 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-900">
-            <strong>Important:</strong> Handle is a public sharing platform.
-            Only upload content you have the right to share and that you are
-            comfortable making publicly visible.
+            <strong>Important:</strong> Photobid.space is a public image-sharing
+            platform. Only upload content you have the right to share and that
+            you are comfortable making publicly visible.
           </div>
 
           <div className="space-y-10 text-sm leading-7 text-zinc-600">
@@ -324,14 +509,14 @@ export default function TermsPage() {
 
           <div className="mt-12 border-t border-zinc-100 pt-8">
             <p className="text-sm leading-6 text-zinc-500">
-              Questions about these Terms? Contact{" "}
-              <a
-                href="mailto:legal@handle.example"
-                className="font-semibold text-fuchsia-600 underline underline-offset-4"
-              >
-                legal@handle.example
-              </a>
-              .
+              Questions about these Terms? Contact Photobid.space through the
+              official support channel provided on the platform.
+            </p>
+
+            <p className="mt-3 text-xs leading-6 text-zinc-400">
+              Before publishing this page, replace the support instruction with
+              an actual monitored legal or support email address or verified
+              contact form.
             </p>
           </div>
         </article>

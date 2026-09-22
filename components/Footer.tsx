@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-zinc-200/70 bg-white/60 px-6 py-12 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/60 lg:px-10">
@@ -6,18 +8,22 @@ export default function Footer() {
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           {/* Brand */}
           <div className="max-w-xs">
-            <div className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">
+            <Link
+              href="/"
+              className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white"
+            >
               photobid<span className="text-fuchsia-500">.space</span>
-            </div>
+            </Link>
 
-            <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-900">
+            <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
               A place to share your world, discover new perspectives, and
               connect with people who matter.
             </p>
           </div>
 
           {/* Links */}
-          <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 sm:gap-20">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16">
+            {/* Product */}
             <div>
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
                 Product
@@ -25,32 +31,35 @@ export default function Footer() {
 
               <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/#features"
                     className="transition hover:text-fuchsia-500"
                   >
                     Features
-                  </a>
+                  </Link>
                 </li>
+
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/#explore"
                     className="transition hover:text-fuchsia-500"
                   >
                     Explore
-                  </a>
+                  </Link>
                 </li>
+
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/#community"
                     className="transition hover:text-fuchsia-500"
                   >
                     Community
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
 
+            {/* Company */}
             <div>
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
                 Company
@@ -58,53 +67,75 @@ export default function Footer() {
 
               <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/#about"
                     className="transition hover:text-fuchsia-500"
                   >
                     About
-                  </a>
+                  </Link>
                 </li>
+
                 <li>
-                  <a
-                    href="#"
+                  <Link
+                    href="/#contact"
                     className="transition hover:text-fuchsia-500"
                   >
                     Contact
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
 
-            <div>
+            {/* Legal */}
+            <div className="col-span-2 sm:col-span-1">
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
-                Legal
+                Legal & Safety
               </h3>
 
               <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
-                  <a
+                  <Link
                     href="/privacy"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Privacy
-                  </a>
+                    Privacy Policy
+                  </Link>
                 </li>
+
                 <li>
-                  <a
+                  <Link
                     href="/terms"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Terms
-                  </a>
+                    Terms of Service
+                  </Link>
                 </li>
+
                 <li>
-                  <a
+                  <Link
                     href="/guidelines"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Guidelines
-                  </a>
+                    Community Guidelines
+                  </Link>
+                </li>
+
+                <li>
+                  <Link
+                    href="/content-policy"
+                    className="transition hover:text-fuchsia-500"
+                  >
+                    Content Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link
+                    href="/report"
+                    className="transition hover:text-fuchsia-500"
+                  >
+                    Report Content
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -115,33 +146,49 @@ export default function Footer() {
         <div className="my-10 h-px bg-zinc-200/70 dark:bg-white/10" />
 
         {/* Footer Bottom */}
-        <div className="flex flex-col items-center justify-between gap-5 text-center text-xs text-zinc-500 sm:flex-row sm:text-left text-zinc-900">
-          <p>© {new Date().getFullYear()} Photobid. All rights reserved.</p>
+       {/* Footer Bottom */}
+<div className="flex flex-col items-center justify-between gap-5 text-center text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:text-left">
+  <p>
+    © {new Date().getFullYear()} Photobid.space All rights reserved.
+  </p>
 
-          <div className="flex items-center  gap-3">
+  <p>
+    Questions or concerns?{" "}
+    <a
+      href="mailto:space.photobid@gmail.com"
+      className="font-semibold text-zinc-900 transition hover:text-fuchsia-500 dark:text-white"
+    >
+      space.photobid@gmail.com
+    </a>
+  </p>
 
-          <div className="">
-            Built by <a
-              href="https://x.com/krishkods"
-              className="transition font-bold text-[16px] text-black hover:text-zinc-900 dark:hover:text-white"
-            >@krishkods
-            </a>
+  <div className="flex flex-wrap items-center justify-center gap-4">
+    <span>
+      Built by{" "}
+      <a
+        href="https://x.com/krishkods"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[15px] font-bold text-zinc-900 transition hover:text-fuchsia-500 dark:text-white"
+      >
+        @krishkods
+      </a>
+    </span>
 
-            </div>
+    <a
+      href="https://github.com/krishkhare049"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-bold transition hover:text-fuchsia-500"
+    >
+      GitHub
+    </a>
+  </div>
 
-            <a
-              href="https://github.com/krishkhare049"
-              className="transition font-bold hover:text-zinc-900 dark:hover:text-white"
-            >
-              GitHub
-            </a>
-          </div>
-
-          <p className="flex items-center gap-1.5">
-            Made with <span className="text-fuchsia-500">♥</span> for the
-            internet
-          </p>
-        </div>
+  <p className="flex items-center gap-1.5">
+    Made with <span className="text-fuchsia-500">♥</span> for the internet
+  </p>
+</div>
       </div>
     </footer>
   );

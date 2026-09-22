@@ -10,6 +10,31 @@ The API includes signup, login, logout, current-user lookup, active-post listing
 
 Configure R2 CORS and its three-day lifecycle rule in Cloudflare. The R2 API token needs object read/write access so the server can create presigned uploads and verify them with `HeadObject`. Set `R2_PUBLIC_URL` to the public custom domain serving `uploads/*`. Content moderation is handled through the manual review queue and report system.
 
+## Dodo Payments (post publication)
+
+Publishing a post requires a successful one-time payment through [Dodo Payments](https://dodopayments.com). The flow is:
+
+1. User uploads an image and starts checkout via `POST /api/payments/create-checkout`.
+2. Dodo hosts secure checkout; metadata links the charge to the internal `Payment` and `Post` records.
+3. Dodo sends signed webhooks to `POST /api/webhooks/dodo`; the server verifies the signature, re-fetches the payment from Dodo, and only then marks the post `published`.
+4. The return URL (`/payment/verification`) polls payment status and syncs with Dodo if webhooks are delayed.
+5. Paid payments generate a PDF receipt on the profile **Payment history** section.
+
+Set these in `.env.local` (see `.env.example`):
+
+- `NEXT_PUBLIC_APP_URL` — public origin of this app (no trailing slash).
+- `DODO_ENVIRONMENT` — `test` or `live`.
+- `DODO_API_KEY`, `DODO_WEBHOOK_SECRET`, `DODO_PRODUCT_ID`.
+- `PAYMENTS_SUPPORT_EMAIL` — billing contact for users (refunds, duplicate charges).
+
+In the Dodo dashboard, register a webhook pointing to:
+
+`https://your-domain.com/api/webhooks/dodo`
+
+Subscribe to payment lifecycle events (succeeded, failed, cancelled, processing, refunds, disputes).
+
+Run periodic cleanup (expire abandoned checkouts, retry receipts, orphan uploads) by calling `POST /api/admin/payments/reconcile` as an admin (e.g. cron).
+
 Verify with:
 
 ```bash
@@ -57,11 +82,3 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 
 
-
-Make sure acid protocol and give receipt to user profile page after payment and all so if something fails user can refund or email
-
-check admin control
-
-apply for dodo 
-
-launch at 50 platforms

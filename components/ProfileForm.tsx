@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import UserPosts from "@/components/UserPosts";
+import PaymentHistory from "@/components/PaymentHistory";
 
 type Profile = { email: string; name: string; description: string; socialMedia: { instagram?: string; tiktok?: string; x?: string; website?: string } };
 const emptyProfile: Profile = { email: "", name: "", description: "", socialMedia: {} };
@@ -76,6 +77,7 @@ export default function ProfileForm() {
           <div className="flex flex-wrap gap-3"><button type="submit" disabled={saving} className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-950">{saving ? "Saving…" : "Save profile"}</button><button type="button" onClick={logout} className="rounded-full border border-zinc-200 px-7 py-3 text-sm font-bold text-zinc-600 transition hover:border-red-300 hover:text-red-600 dark:border-white/15 dark:text-zinc-300">Log out</button></div>
         </form>
         <UserPosts />
+        <PaymentHistory />
       </section>
     </div>
   </main>;

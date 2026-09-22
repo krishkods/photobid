@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
     const bidCents = bidToCents(bid);
     if (bidCents === null) return NextResponse.json({ error: "Enter a valid bid amount." }, { status: 400 });
     await connectDb();
-    const higherBids = await Post.countDocuments({ visibility: "public", reviewStatus: { $ne: "rejected" }, moderationStatus: "active", bid: { $gt: bidCents / 100 } });
+    const higherBids = await Post.countDocuments({ visibility: "public", status: "published", reviewStatus: { $ne: "rejected" }, moderationStatus: "active", bid: { $gt: bidCents / 100 } });
     // A new post wins ties because the gallery sorts equal bids by newest first.
     return NextResponse.json({ rank: higherBids + 1 });
   } catch { return NextResponse.json({ error: "Could not estimate rank." }, { status: 500 }); }

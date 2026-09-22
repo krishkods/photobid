@@ -2,161 +2,329 @@ import Link from "next/link";
 
 const privacySections = [
   {
-    title: "1. Information we collect",
+    title: "1. Who operates Photobid.space",
     content: (
       <>
         <p>
-          We collect information needed to provide and secure Handle. This
-          may include:
+          Photobid.space is currently operated by Krish Khare as an
+          independent online service. The service may later be transferred to
+          or operated by a registered business entity.
         </p>
 
-        <ul>
-          <li>Email address and account credentials.</li>
-          <li>Uploaded images, captions, and social handles.</li>
-          <li>Bid or ranking information connected to your posts.</li>
-          <li>Basic device, browser, and technical information.</li>
-          <li>Messages you send to our support team.</li>
-        </ul>
-
         <p>
-          We aim to collect only information that is reasonably necessary to
-          operate, protect, and improve the service.
+          This Privacy Policy explains what information Photobid.space may
+          collect, why it is used, how it is shared, and how uploaded content
+          is handled.
         </p>
       </>
     ),
   },
   {
-    title: "2. How we use your information",
+    title: "2. Information we collect",
+    content: (
+      <>
+        <p>
+          We collect information reasonably necessary to provide, secure, and
+          improve Photobid.space. Depending on how you use the service, this
+          may include:
+        </p>
+
+        <ul>
+          <li>Email address and account information.</li>
+          <li>Authentication and account-security information.</li>
+          <li>Uploaded images, captions, labels, and social-media handles.</li>
+          <li>Post, ranking, bidding, and transaction-related information.</li>
+          <li>Payment status, transaction references, and billing details provided through payment providers.</li>
+          <li>Reports, moderation requests, support messages, and related communications.</li>
+          <li>Basic device, browser, IP address, and technical information.</li>
+          <li>Information generated when you interact with the platform.</li>
+        </ul>
+
+        <p>
+          We aim to collect only information reasonably necessary for
+          operating, protecting, maintaining, and improving the service.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "3. How we use your information",
     content: (
       <>
         <p>We may use collected information to:</p>
 
         <ul>
-          <li>Create and manage your account.</li>
-          <li>Display and rank your posts.</li>
-          <li>Provide temporary image hosting.</li>
-          <li>Prevent spam, fraud, and abuse.</li>
-          <li>Respond to support and removal requests.</li>
-          <li>Improve reliability, performance, and user experience.</li>
-          <li>Comply with legal obligations.</li>
+          <li>Create, authenticate, and manage user accounts.</li>
+          <li>Publish, display, organize, and rank posts.</li>
+          <li>Process bids, payments, refunds, and related transactions.</li>
+          <li>Host, compress, deliver, and manage uploaded images.</li>
+          <li>Apply content moderation and safety measures.</li>
+          <li>Prevent spam, fraud, abuse, malware, and platform manipulation.</li>
+          <li>Respond to support, privacy, copyright, and removal requests.</li>
+          <li>Investigate reports and enforce our Terms and policies.</li>
+          <li>Monitor reliability, performance, security, and user experience.</li>
+          <li>Communicate important service, account, or policy updates.</li>
+          <li>Comply with applicable legal obligations and valid legal requests.</li>
         </ul>
       </>
     ),
   },
   {
-    title: "3. Public information",
+    title: "4. Public information and user responsibility",
     content: (
       <>
         <p>
-          Posts on Handle are designed to be publicly visible while they are
-          active. Depending on what you submit, public information may include
-          your image, caption, social handle, ranking, and bid-related display
-          information.
+          Photobid.space is designed around public image sharing. While a post
+          is active and available, information associated with it may be
+          visible to other users and search engines.
         </p>
 
         <p>
-          Never include passwords, financial details, private addresses,
-          government identification numbers, or other sensitive information in
-          a public post.
+          Depending on what you submit, public information may include your
+          image, caption, NSFW label, social-media handle, ranking, bid-related
+          display information, username, or other information included in your
+          post.
+        </p>
+
+        <p>
+          Do not include passwords, financial information, private addresses,
+          government identification numbers, private contact details, or
+          other sensitive personal information in public posts.
+        </p>
+
+        <p>
+          You are responsible for ensuring that you have the necessary rights,
+          permissions, and lawful basis to upload images or information
+          relating to other people. Do not upload another person’s photograph
+          without their permission or another valid legal basis.
         </p>
       </>
     ),
   },
   {
-    title: "4. Temporary image deletion",
+    title: "5. Image storage and deletion",
     content: (
       <>
         <p>
-          Uploaded photos stop appearing in the public gallery after three days.
-          Your R2 storage lifecycle controls deletion of the underlying file.
+          Uploaded images may remain stored and publicly available indefinitely
+          until you delete them, unless Photobid.space removes, restricts, or
+          disables access to them under our policies, for legal reasons, for
+          security purposes, or for operational reasons.
         </p>
 
         <p>
-          Deletion may not immediately remove cached versions, backups,
-          screenshots, downloads, or copies created by other people.
+          Deleting a post or image may not immediately remove cached versions,
+          backups, screenshots, downloads, reposts, or copies created by other
+          people. We cannot control copies retained or redistributed by
+          third parties.
         </p>
 
         <p>
-          Account information and operational records may be retained for
-          longer when reasonably necessary for security, legal, accounting, or
-          dispute-resolution purposes.
+          Certain account, payment, security, moderation, and operational
+          records may be retained for longer when reasonably necessary for
+          legal compliance, fraud prevention, accounting, dispute resolution,
+          or enforcement of our agreements.
         </p>
       </>
     ),
   },
   {
-    title: "5. Cookies and technical data",
+    title: "6. Cookies and technical data",
     content: (
       <>
         <p>
-          We may use cookies, session identifiers, and similar technologies to
-          keep you signed in, protect accounts, understand service performance,
-          and remember essential preferences.
+          We may use cookies, session identifiers, local storage, and similar
+          technologies to keep you signed in, protect accounts, maintain
+          security, remember essential preferences, and understand service
+          performance.
         </p>
 
         <p>
-          Your browser may allow you to control certain cookies. Disabling
-          essential cookies may affect some features of Handle.
+          Your browser may allow you to control certain cookies and storage
+          technologies. Disabling essential technologies may affect some
+          Photobid.space features.
+        </p>
+
+        <p>
+          We may collect technical information such as browser type, device
+          information, approximate location derived from IP address, operating
+          system, access times, referring pages, and diagnostic information.
         </p>
       </>
     ),
   },
   {
-    title: "6. Sharing information",
+    title: "7. Payment information",
+    content: (
+      <>
+        <p>
+          Payments may be processed by third-party payment providers. We
+          generally do not need to store your complete card, bank-account, or
+          other sensitive payment credentials on our own systems.
+        </p>
+
+        <p>
+          We may receive limited transaction information from payment
+          providers, such as payment status, transaction identifiers, currency,
+          amount, billing country, fraud-prevention information, and
+          information needed to reconcile payments or provide support.
+        </p>
+
+        <p>
+          Payment providers process information according to their own privacy
+          policies and terms. You should review the policies of the payment
+          provider used during checkout.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "8. Sharing information",
     content: (
       <>
         <p>
           We do not sell your private account information. We may share limited
-          information with service providers that help us operate Handle, such
-          as hosting, storage, authentication, security, analytics, and
-          infrastructure providers.
+          information with service providers that help us operate and protect
+          Photobid.space, including providers for:
         </p>
 
+        <ul>
+          <li>Hosting and application infrastructure.</li>
+          <li>Image storage and content delivery.</li>
+          <li>Authentication and account management.</li>
+          <li>Payment processing and transaction verification.</li>
+          <li>Security, malware detection, and content moderation.</li>
+          <li>Analytics, diagnostics, and performance monitoring.</li>
+          <li>Email, support, and communication services.</li>
+        </ul>
+
         <p>
-          We may also disclose information when required by law, to protect
-          users, investigate abuse, enforce our Terms, or protect the rights
-          and safety of Handle and others.
+          We may also disclose information when reasonably necessary to comply
+          with applicable law, respond to valid legal requests, protect users,
+          investigate abuse or fraud, enforce our Terms, or protect the rights,
+          property, and safety of Photobid.space and others.
         </p>
       </>
     ),
   },
   {
-    title: "7. Your choices and rights",
+    title: "9. Content moderation and safety",
+    content: (
+      <>
+        <p>
+          Uploaded content may be reviewed through automated tools, manual
+          moderation, user reports, or a combination of these methods.
+        </p>
+
+        <p>
+          Images and related information may be processed to identify
+          prohibited, harmful, fraudulent, malicious, or policy-violating
+          content. We do not guarantee that every violation will be detected
+          immediately or that every automated decision will be error-free.
+        </p>
+
+        <p>
+          Content may be hidden, rejected, restricted, or removed when
+          necessary to enforce our policies, protect users, maintain platform
+          security, or comply with legal obligations.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "10. Data security",
+    content: (
+      <>
+        <p>
+          We use reasonable technical and organizational measures intended to
+          protect information against unauthorized access, misuse, alteration,
+          disclosure, or destruction.
+        </p>
+
+        <p>
+          However, no online service, storage system, transmission method, or
+          security measure can be guaranteed to be completely secure. You use
+          Photobid.space with this risk in mind.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "11. Your choices and rights",
     content: (
       <>
         <p>
           Depending on your location and applicable law, you may have rights to
-          request access, correction, deletion, or information about how your
-          data is processed.
+          request access to, correction of, deletion of, or information about
+          the personal data we process about you.
         </p>
 
         <p>
-          To submit a request, contact us using the email address associated
-          with your account. We may need to verify your identity before
-          completing certain requests.
+          You may also be able to delete your posts, update certain account
+          information, or stop using the service.
+        </p>
+
+        <p>
+          To submit a privacy or data request, contact us using the details
+          provided below. We may need to verify your identity before completing
+          certain requests. Some information may be retained where required or
+          permitted by law.
         </p>
       </>
     ),
   },
   {
-    title: "8. Children's privacy",
+    title: "12. Children’s privacy",
     content: (
-      <p>
-        Handle is not intended for children who are not legally permitted to
-        use the service in their location. We do not knowingly collect
-        personal information from children in violation of applicable law.
-      </p>
+      <>
+        <p>
+          Photobid.space is not intended for children who are not legally
+          permitted to use the service in their location.
+        </p>
+
+        <p>
+          We do not knowingly collect personal information from children in
+          violation of applicable law. If you believe that a child has
+          provided personal information improperly, please contact us so that
+          we can review the matter and take appropriate action.
+        </p>
+      </>
     ),
   },
   {
-    title: "9. Policy updates",
+    title: "13. International processing",
     content: (
-      <p>
-        We may update this Privacy Policy as Handle evolves. We will update
-        the date at the top of this page when changes are made. Your continued
-        use of the service after an update means you acknowledge the revised
-        policy.
-      </p>
+      <>
+        <p>
+          Photobid.space and its service providers may process or store
+          information in countries other than the country where you live.
+          Those countries may have data-protection rules that differ from
+          those in your jurisdiction.
+        </p>
+
+        <p>
+          Where required, we will use appropriate safeguards for international
+          transfers and processing of personal information.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "14. Policy updates",
+    content: (
+      <>
+        <p>
+          We may update this Privacy Policy as Photobid.space evolves, our
+          features change, or legal requirements develop.
+        </p>
+
+        <p>
+          We will update the date at the top of this page when changes are
+          made. Where required by law, we will provide additional notice.
+          Continued use of the service after an update means you acknowledge
+          the revised policy to the extent permitted by applicable law.
+        </p>
+      </>
     ),
   },
 ];
@@ -180,15 +348,18 @@ export default function PrivacyPage() {
             <Link className="transition hover:text-zinc-950" href="/">
               Home
             </Link>
+
             <Link className="transition hover:text-zinc-950" href="/terms">
               Terms
             </Link>
+
             <Link
               className="font-semibold text-zinc-950"
               href="/privacy"
             >
               Privacy
             </Link>
+
             <Link
               className="transition hover:text-zinc-950"
               href="/guidelines"
@@ -221,22 +392,24 @@ export default function PrivacyPage() {
           </h1>
 
           <p className="mt-6 text-base leading-8 text-zinc-500">
-            This Privacy Policy explains what information Handle collects, why
-            we use it, and how temporary content is handled.
+            This Privacy Policy explains what information Photobid.space may
+            collect, why we use it, how it may be shared, and how uploaded
+            content is handled.
           </p>
 
           <p className="mt-4 text-xs font-medium text-zinc-400">
-            Last updated: September 20, 2026
+            Last updated: September 22, 2026
           </p>
         </div>
 
         <article className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-[0_25px_90px_rgba(24,24,27,0.07)] backdrop-blur-2xl sm:p-10">
           <div className="mb-10 flex gap-4 rounded-2xl border border-cyan-200 bg-cyan-50 p-5 text-sm leading-6 text-cyan-950">
             <span className="text-xl">🔒</span>
+
             <p>
               <strong>Simple principle:</strong> Public posts are public.
-              Keep sensitive personal information out of images, captions, and
-              social handles.
+              Keep sensitive personal information out of images, captions,
+              usernames, and social handles.
             </p>
           </div>
 
@@ -256,14 +429,15 @@ export default function PrivacyPage() {
 
           <div className="mt-12 border-t border-zinc-100 pt-8">
             <p className="text-sm leading-6 text-zinc-500">
-              Privacy questions or data requests? Email{" "}
-              <a
-                href="mailto:privacy@handle.example"
-                className="font-semibold text-cyan-700 underline underline-offset-4"
-              >
-                privacy@handle.example
-              </a>
-              .
+              Privacy questions or data requests? Contact the service operator
+              through your registered account email or the official support
+              channel provided on Photobid.space.
+            </p>
+
+            <p className="mt-3 text-xs leading-6 text-zinc-400">
+              Before publishing this page, replace the contact instruction
+              above with an actual monitored privacy email address or verified
+              contact form.
             </p>
           </div>
         </article>
