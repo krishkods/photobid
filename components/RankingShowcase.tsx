@@ -2,6 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+
 import AgeGatedImage from "@/components/AgeGatedImage";
 
 type Theme = "violet" | "sunset" | "ocean";
@@ -16,10 +23,26 @@ type RankedPost = {
   caption: string;
   imageUrl?: string;
   contentRating?: "general" | "nsfw";
+  bid?: number;
   theme: Theme;
 };
 
 const rankedPosts: RankedPost[] = [];
+
+type ApiPost = {
+  id: string;
+  handle: string;
+  caption: string;
+  socialUrl?: string;
+  profileClickCount?: number;
+  imageUrl: string | null;
+  contentRating?: "general" | "nsfw";
+  bid?: number;
+};
+
+/* -------------------------------------------------------------------------- */
+/*                            PLACEHOLDER ARTWORK                              */
+/* -------------------------------------------------------------------------- */
 
 function PlaceholderArtwork({
   rank,
@@ -106,6 +129,10 @@ function PlaceholderArtwork({
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*                               POST IMAGE                                    */
+/* -------------------------------------------------------------------------- */
+
 function PostImage({
   postId,
   imageUrl,
@@ -141,10 +168,9 @@ function PostImage({
           : undefined
       }
       className={[
-        "group relative overflow-hidden bg-zinc-100",
-        postId ? "cursor-pointer" : "",
-        "aspect-[4/4.7] rounded-[1.35rem]",
+        "group relative aspect-[4/4.7] overflow-hidden rounded-[1.35rem] bg-zinc-100",
         "sm:rounded-[1.7rem]",
+        postId ? "cursor-pointer" : "",
         rank === 1 ? "shadow-inner" : "",
       ].join(" ")}
       aria-label={postId ? `Open rank ${rank} post` : undefined}
@@ -163,7 +189,7 @@ function PostImage({
         <Image
           src={imageUrl}
           alt={`Rank ${rank} post`}
-          priority
+          priority={rank <= 3}
           fill
           sizes={
             rank === 1
@@ -180,7 +206,6 @@ function PostImage({
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/10" />
 
-      {/* Top Spotlight Badge — stays inside image */}
       {rank === 1 && (
         <div className="absolute bottom-3 left-3 rounded-full border border-white/40 bg-white/25 px-3 py-1.5 text-[9px] font-bold text-white shadow-lg backdrop-blur-xl sm:bottom-4 sm:left-4 sm:text-[10px]">
           ✦ Top spotlight
@@ -189,6 +214,10 @@ function PostImage({
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/*                              CROWN BADGE                                    */
+/* -------------------------------------------------------------------------- */
 
 function CrownBadge({ rank }: { rank: number }) {
   const badgeStyles =
@@ -205,23 +234,24 @@ function CrownBadge({ rank }: { rank: number }) {
     <div
       className={[
         "pointer-events-none absolute -right-3 -top-5 z-40",
-        "flex items-center gap-1.5",
-        "rounded-full border-4 border-white",
-        "px-2.5 py-1.5",
-        "shadow-xl",
-        "rotate-12",
+        "flex items-center gap-1.5 rounded-full border-4 border-white",
+        "rotate-12 px-2.5 py-1.5 shadow-xl",
         badgeStyles,
         "sm:-right-4 sm:-top-6 sm:px-3 sm:py-2",
       ].join(" ")}
     >
       <span className="text-base leading-none sm:text-xl">👑</span>
 
-      <span className="text-[8px] font-black whitespace-nowrap sm:text-[10px]">
+      <span className="whitespace-nowrap text-[8px] font-black sm:text-[10px]">
         {placeLabel}
       </span>
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/*                            ALL-TIME POST CARD                               */
+/* -------------------------------------------------------------------------- */
 
 function RankedPostCard({
   post,
@@ -235,44 +265,31 @@ function RankedPostCard({
   return (
     <article
       className={[
-        "group relative min-w-0",
-        "rounded-[1.7rem] border border-white/80",
+        "group relative min-w-0 rounded-[1.7rem] border border-white/80",
         "bg-white/90 p-3 shadow-2xl backdrop-blur-2xl",
         "transition duration-500 hover:-translate-y-3",
         "sm:rounded-[2.25rem] sm:p-4",
         isMain
           ? [
               "z-20 w-[46%] scale-105",
-              "shadow-fuchsia-500/30",
+              "border-fuchsia-200/80 shadow-fuchsia-500/30",
               "hover:scale-[1.07]",
-              "border-fuchsia-200/80",
             ].join(" ")
           : position === "left"
             ? [
-                "z-10 w-[27%]",
-                "-rotate-6 translate-y-12",
-                "shadow-violet-500/10",
-                "hover:rotate-0",
+                "z-10 w-[27%] -rotate-6 translate-y-12",
+                "shadow-violet-500/10 hover:rotate-0",
               ].join(" ")
             : [
-                "z-10 w-[27%]",
-                "rotate-6 translate-y-12",
-                "shadow-cyan-500/10",
-                "hover:rotate-0",
+                "z-10 w-[27%] rotate-6 translate-y-12",
+                "shadow-cyan-500/10 hover:rotate-0",
               ].join(" "),
       ].join(" ")}
     >
-      {/* Crown is positioned relative to the card, not the image */}
       <CrownBadge rank={post.rank} />
 
       {/* Profile Header */}
-      <div
-        className={[
-          "flex items-center",
-          "gap-2 px-1 py-2",
-          "sm:gap-3 sm:px-2 sm:py-3",
-        ].join(" ")}
-      >
+      <div className="flex items-center gap-2 px-1 py-2 sm:gap-3 sm:px-2 sm:py-3">
         <div
           className={[
             "shrink-0 rounded-full p-[2px]",
@@ -327,10 +344,12 @@ function RankedPostCard({
               target="_blank"
               rel="noreferrer"
               onClick={() => {
-                void fetch(`/api/posts/${post.id}/profile-click`, {
-                  method: "POST",
-                  keepalive: true,
-                });
+                if (post.id) {
+                  void fetch(`/api/posts/${post.id}/profile-click`, {
+                    method: "POST",
+                    keepalive: true,
+                  });
+                }
               }}
               aria-label={`Visit ${post.handle}'s social profile`}
               title="Visit social profile"
@@ -378,54 +397,204 @@ function RankedPostCard({
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*                          TODAY RANKINGS SWIPER                              */
+/* -------------------------------------------------------------------------- */
+
+function TodayRankingsSwiper({ posts }: { posts: RankedPost[] }) {
+  if (!posts.length) {
+    return null;
+  }
+
+  return (
+    <section className="relative mt-8 w-full overflow-hidden px-3 py-10 sm:mt-12 sm:px-5 sm:py-14">
+      <div className="mx-auto mb-6 flex w-full max-w-[1200px] items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">
+            Updated daily
+          </p>
+
+          <h2 className="mt-1 text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">
+            Today&apos;s Top 10
+          </h2>
+
+          <p className="mt-1 text-sm text-zinc-500">
+            Discover today&apos;s highest-ranked posts.
+          </p>
+        </div>
+
+        <span className="hidden rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-500 sm:block">
+          Auto-scrolling
+        </span>
+      </div>
+
+      <div className="mx-auto w-full max-w-[1200px]">
+        <Swiper
+          modules={[Autoplay, Pagination, Navigation]}
+          spaceBetween={14}
+          slidesPerView={1.15}
+          loop={posts.length > 3}
+          speed={700}
+          autoplay={{
+            delay: 2800,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          pagination={{
+            clickable: true,
+            dynamicBullets: true,
+          }}
+          navigation
+          breakpoints={{
+            480: {
+              slidesPerView: 1.5,
+              spaceBetween: 16,
+            },
+            640: {
+              slidesPerView: 2.2,
+              spaceBetween: 16,
+            },
+            768: {
+              slidesPerView: 3,
+              spaceBetween: 18,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 20,
+            },
+          }}
+          className="today-rankings-swiper !overflow-visible !pb-12"
+        >
+          {posts.slice(0, 10).map((post, index) => (
+            <SwiperSlide key={post.id || `today-ranking-${index}`}>
+              <article className="group overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                {/* Image */}
+                <div className="relative aspect-[4/4.7] overflow-hidden bg-zinc-100">
+                  <PostImage
+                    postId={post.id}
+                    imageUrl={post.imageUrl}
+                    contentRating={post.contentRating}
+                    rank={index + 1}
+                    theme={post.theme}
+                  />
+
+                  {/* Ranking Number */}
+                  <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black text-sm font-black text-white shadow-lg">
+                    #{index + 1}
+                  </div>
+
+                  {/* Today Badge */}
+                  <div className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-black shadow-sm backdrop-blur">
+                    Today
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="truncate text-sm font-bold text-zinc-950">
+                      {post.handle}
+                    </p>
+
+                    {typeof post.bid === "number" && post.bid > 0 && (
+                      <span className="shrink-0 text-xs font-bold text-orange-500">
+                        ${post.bid.toFixed(2)}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-zinc-500">
+                    {post.caption || "Today's trending post"}
+                  </p>
+
+                  <div className="mt-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    #{String(index + 1).padStart(2, "0")} Today
+                  </div>
+                </div>
+              </article>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              MAIN SHOWCASE                                  */
+/* -------------------------------------------------------------------------- */
+
 export default function RankingShowcase() {
-  const [livePosts, setLivePosts] = useState<RankedPost[]>(rankedPosts);
+  const [livePosts, setLivePosts] =
+    useState<RankedPost[]>(rankedPosts);
+
+  const [todayPosts, setTodayPosts] =
+    useState<RankedPost[]>([]);
 
   useEffect(() => {
     let active = true;
 
-    fetch("/api/posts/discover", { cache: "no-store" })
+    fetch("/api/posts/discover", {
+      cache: "no-store",
+    })
       .then(async (response) =>
         response.ok ? response.json() : null,
       )
       .then(
         (
           data: {
-            rankings?: Array<{
-              id: string;
-              handle: string;
-              caption: string;
-              socialUrl?: string;
-              profileClickCount?: number;
-              imageUrl: string | null;
-              contentRating?: "general" | "nsfw";
-            }>;
+            rankings?: ApiPost[];
+            todayRankings?: ApiPost[];
           } | null,
         ) => {
-          if (
-            !active ||
-            !data?.rankings ||
-            data.rankings.length === 0
-          ) {
+          if (!active || !data) {
             return;
           }
 
-          setLivePosts(
-            data.rankings.slice(0, 3).map((post, index) => ({
-              rank: index + 1,
-              id: post.id,
-              handle: `@${post.handle.replace(/^@/, "")}`,
-              socialUrl: post.socialUrl ?? undefined,
-              profileClickCount: post.profileClickCount ?? 0,
-              time: "Today",
-              caption: post.caption,
-              imageUrl: post.imageUrl ?? undefined,
-              contentRating: post.contentRating ?? "general",
-              theme: (
-                ["sunset", "violet", "ocean"] as const
-              )[index],
-            })),
-          );
+          const mapPost = (
+            post: ApiPost,
+            index: number,
+            time: string,
+          ): RankedPost => ({
+            rank: index + 1,
+            id: post.id,
+            handle: `@${post.handle.replace(/^@/, "")}`,
+            socialUrl: post.socialUrl ?? undefined,
+            profileClickCount: post.profileClickCount ?? 0,
+            time,
+            caption: post.caption,
+            imageUrl: post.imageUrl ?? undefined,
+            contentRating: post.contentRating ?? "general",
+            bid: post.bid ?? 0,
+            theme: (
+              ["sunset", "violet", "ocean"] as const
+            )[index % 3],
+          });
+
+          /* All-time top 3 */
+          if (data.rankings && data.rankings.length > 0) {
+            setLivePosts(
+              data.rankings
+                .slice(0, 3)
+                .map((post, index) =>
+                  mapPost(post, index, "All Time"),
+                ),
+            );
+          }
+
+          /* Today's top 10 */
+          if (
+            data.todayRankings &&
+            data.todayRankings.length > 0
+          ) {
+            setTodayPosts(
+              data.todayRankings
+                .slice(0, 10)
+                .map((post, index) =>
+                  mapPost(post, index, "Today"),
+                ),
+            );
+          }
         },
       )
       .catch(() => undefined);
@@ -437,63 +606,74 @@ export default function RankingShowcase() {
 
   const visiblePosts = livePosts.slice(0, 3);
 
-  if (visiblePosts.length === 0) {
+  if (
+    visiblePosts.length === 0 &&
+    todayPosts.length === 0
+  ) {
     return null;
   }
 
   return (
-    <section className="relative w-full overflow-hidden py-10 sm:py-16">
-      {/* Background Atmosphere */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-200/30 blur-3xl sm:h-[600px] sm:w-[600px]" />
+    <>
+      {/* ================================================================== */}
+      {/*                        ALL-TIME TOP 3                              */}
+      {/* ================================================================== */}
 
-      {/* Soft Spotlight Behind Rank 1 */}
-      <div className="pointer-events-none absolute left-1/2 top-[42%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-200/20 blur-3xl sm:h-[420px] sm:w-[420px]" />
+      {visiblePosts.length > 0 && (
+        <section className="relative w-full overflow-visible py-6 sm:py-10 lg:py-14">
+          {/* Background Atmosphere */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-200/30 blur-3xl sm:h-[600px] sm:w-[600px]" />
 
-      <div className="relative mx-auto flex w-full max-w-[960px] items-end justify-center gap-2 px-2 sm:gap-5 lg:gap-8">
-        {/* One Post — Rank 1 Large */}
-        {visiblePosts.length === 1 ? (
-          <div className="w-[70%] max-w-[440px]">
-            <RankedPostCard
-              post={visiblePosts[0]}
-              position="center"
-            />
+          {/* Soft Spotlight Behind Rank 1 */}
+          <div className="pointer-events-none absolute left-1/2 top-[42%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-200/20 blur-3xl sm:h-[420px] sm:w-[420px]" />
+
+         <div className="relative mx-auto flex w-full max-w-[1250px] items-end justify-center gap-2 px-1 sm:gap-5 sm:px-4 lg:gap-8">
+            {visiblePosts.length === 1 ? (
+              <div className="w-[70%] max-w-[440px]">
+                <RankedPostCard
+                  post={visiblePosts[0]}
+                  position="center"
+                />
+              </div>
+            ) : visiblePosts.length === 2 ? (
+              <>
+                <RankedPostCard
+                  post={visiblePosts[1]}
+                  position="left"
+                />
+
+                <RankedPostCard
+                  post={visiblePosts[0]}
+                  position="center"
+                />
+              </>
+            ) : (
+              <>
+                <RankedPostCard
+                  post={visiblePosts[1]}
+                  position="left"
+                />
+
+                <RankedPostCard
+                  post={visiblePosts[0]}
+                  position="center"
+                />
+
+                <RankedPostCard
+                  post={visiblePosts[2]}
+                  position="right"
+                />
+              </>
+            )}
           </div>
-        ) : visiblePosts.length === 2 ? (
-          <>
-            {/* Rank 2 — Smaller Left Card */}
-            <RankedPostCard
-              post={visiblePosts[1]}
-              position="left"
-            />
+        </section>
+      )}
 
-            {/* Rank 1 — Larger Center Card */}
-            <RankedPostCard
-              post={visiblePosts[0]}
-              position="center"
-            />
-          </>
-        ) : (
-          <>
-            {/* Rank 2 — Smaller Left Card */}
-            <RankedPostCard
-              post={visiblePosts[1]}
-              position="left"
-            />
+      {/* ================================================================== */}
+      {/*                        TODAY'S TOP 10                               */}
+      {/* ================================================================== */}
 
-            {/* Rank 1 — Larger Center Card */}
-            <RankedPostCard
-              post={visiblePosts[0]}
-              position="center"
-            />
-
-            {/* Rank 3 — Smaller Right Card */}
-            <RankedPostCard
-              post={visiblePosts[2]}
-              position="right"
-            />
-          </>
-        )}
-      </div>
-    </section>
+      <TodayRankingsSwiper posts={todayPosts} />
+    </>
   );
 }

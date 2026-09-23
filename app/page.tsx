@@ -106,133 +106,75 @@ export default function Home() {
 
       {/* Hero */}
 
-      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-20 lg:px-10 lg:pt-28">
+   <section className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-2 pt-12 sm:px-6 sm:pt-16 lg:px-10 lg:pb-4 lg:pt-6">
+  {/* Compact Hero Content */}
+  <div className="mx-auto mb-5 max-w-xl text-center sm:mb-7 lg:mb-8">
+  {/* Status */}
+  <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/70 px-3 py-1.5 text-[9px] font-semibold tracking-wide text-zinc-600 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 sm:text-[10px]">
+    <Image
+      src="/icons8-competitive-growth-64.png"
+      alt="Rocket"
+      width={13}
+      height={13}
+      className="h-3 w-3"
+    />
+    THE INTERNET&apos;S BILLBOARD
+  </div>
 
-        <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+  {/* Heading */}
+  <h1 className="text-3xl font-black leading-none tracking-[-0.06em] sm:text-4xl lg:text-5xl">
+    Own the{" "}
+    <span className="bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
+      spotlight.
+    </span>
+  </h1>
 
-          {/* Left Content */}
+  {/* Description */}
+  <p className="mx-auto mt-3 max-w-md text-xs leading-5 text-zinc-500 dark:text-zinc-400 sm:text-sm">
+    Publish your image, attach your social handle, and compete for the
+    highest position.
+  </p>
 
-          <div>
+  {/* Buttons */}
+  <div className="mt-4 flex flex-wrap justify-center gap-2">
+    <Link
+      href="#create"
+      className="rounded-full bg-zinc-950 px-4 py-2.5 text-[11px] font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 sm:px-5 sm:py-3 sm:text-xs"
+    >
+      Publish your post ↗
+    </Link>
 
-            {/* Status */}
+    <Link
+      href="#gallery"
+      className="rounded-full border border-zinc-200 bg-white/70 px-4 py-2.5 text-[11px] font-bold backdrop-blur-xl transition hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/10 sm:px-5 sm:py-3 sm:text-xs"
+    >
+      Explore gallery
+    </Link>
+  </div>
 
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-4 py-2 text-xs font-semibold text-zinc-600 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+  {/* Compact Stats */}
+  <div className="mt-4 flex items-center justify-center gap-6 border-t border-zinc-200/70 pt-3 dark:border-white/10 sm:gap-8">
+    <div>
+      <p className="text-lg font-black tracking-tight">∞</p>
+      <p className="text-[9px] text-zinc-500 sm:text-[10px]">
+        Possibilities
+      </p>
+    </div>
 
-              {/* <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> */}
+    <VisitorCount />
+  </div>
+</div>
 
-              <Image src="/icons8-competitive-growth-64.png" alt="Rocket" width={16} height={16} className="h-4 w-4" />
+  {/* Full-Width Ranking Showcase */}
+  <div className="relative w-full">
+    {/* Background Glow */}
+    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-fuchsia-400/10 via-violet-400/15 to-cyan-300/10 blur-[100px] sm:h-[450px]" />
 
-             THE INTERNET'S BILLBOARD
-
-            </div>
-
-            <h1 className="max-w-4xl text-3xl font-black leading-[0.98] tracking-[-0.065em] sm:text-5xl lg:text-[4.8rem]">
-
-              Own the
-              <br />
-
-              <span className="bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
-                spotlight.
-              </span>
-
-            </h1>
-
-            <p className="mt-8 max-w-lg text-base leading-7 text-zinc-500 dark:text-zinc-400 sm:text-lg">
-
-              A living gallery where attention is earned.
-              Publish your image, attach your social handle,
-              and compete for the highest position.
-
-            </p>
-
-            {/* Buttons */}
-
-            <div className="mt-9 flex flex-wrap gap-3">
-
-              <Link
-                href="#create"
-                className="rounded-full bg-zinc-950 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-zinc-950/10 transition hover:-translate-y-1 hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              >
-                Publish your post ↗
-              </Link>
-
-              <Link
-                href="#gallery"
-                className="rounded-full border border-zinc-200 bg-white/70 px-7 py-4 text-sm font-bold backdrop-blur-xl transition hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/10"
-              >
-                Explore gallery
-              </Link>
-
-            </div>
-
-            {/* Stats */}
-
-            <div className="mt-12 flex flex-wrap gap-8 border-t border-zinc-200/70 pt-7 dark:border-white/10">
-
-              <div>
-                <p className="text-2xl font-black tracking-tight">
-                  ∞
-                </p>
-
-                <p className="mt-1 text-xs text-zinc-500">
-                  Possibilities
-                </p>
-              </div>
-
-              <VisitorCount />
-
-              {/* <div>
-                <p className="text-2xl font-black tracking-tight">
-                  01
-                </p>
-
-                <p className="mt-1 text-xs text-zinc-500">
-                  Highest rank
-                </p>
-              </div> */}
-
-            </div>
-
-          </div>
-
-          {/* Right Visual */}
-
-          <div className="relative mx-auto w-full">
-
-            {/* Glow */}
-
-            <div className="absolute inset-10 rounded-full bg-gradient-to-br from-fuchsia-400/30 via-violet-400/20 to-cyan-300/30 blur-[80px]" />
-
-            {/* Floating Post Card */}
-    <RankingShowcase />
-     
-            {/* Floating Badge */}
-
-            <div className="absolute -bottom-15 -left-5 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/90">
-
-              <div className="flex items-center gap-2">
-
-                {/* <span className="h-2 w-2 rounded-full bg-emerald-400" /> */}
-
-                 <Image src="/icons8-competitive-growth-64.png" alt="Rocket" width={16} height={16} className="h-4 w-4" />
-
-                <p className="text-xs font-bold">
-                  Live ranking
-                </p>
-
-              </div>
-
-              <p className="mt-1 text-[11px] text-zinc-400">
-                Top aesthetics of the day
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
+    <div className="relative w-full">
+      <RankingShowcase />
+    </div>
+  </div>
+</section>
 
       {/* Divider */}
 
@@ -244,7 +186,7 @@ export default function Home() {
 
       <section
         id="create"
-        className="relative z-10 mx-auto max-w-7xl px-6 pt-20 lg:px-10"
+        className="relative z-10 mx-auto max-w-7xl px-6 pt-10 lg:px-10"
       >
 
         <div className="mb-10 max-w-xl">

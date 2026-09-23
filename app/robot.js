@@ -1,3 +1,5 @@
+const BASE_URL = "https://photobid.space";
+
 export default function robots() {
   return {
     rules: [
@@ -12,7 +14,7 @@ export default function robots() {
         ],
       },
     ],
-    sitemap: "https://photobid.space/sitemap.xml",
-    host: "https://photobid.space",
+    sitemap: `${BASE_URL}/sitemap.xml`,
+    host: BASE_URL,
   };
 }

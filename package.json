@@ -25,7 +25,8 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sharp": "^0.35.4",
-    "standardwebhooks": "^1.1.1"
+    "standardwebhooks": "^1.1.1",
+    "swiper": "^14.2.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
