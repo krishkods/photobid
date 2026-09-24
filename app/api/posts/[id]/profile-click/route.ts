@@ -115,24 +115,18 @@ export async function POST(
     // });
 
     // Do not count the creator visiting their own social profile
-    const isOwner =
-      Boolean(userId) &&
-      Boolean(post.ownerId) &&
-      post.ownerId.toString() === userId.toString();
+  const isOwner =
+  userId != null &&
+  post.ownerId != null &&
+  post.ownerId.toString() === userId.toString();
 
-    // console.log("PROFILE CLICK OWNER CHECK:", {
-    //   isOwner,
-    // });
-
-    if (isOwner) {
-      // console.log("PROFILE CLICK IGNORED: OWNER");
-
-      return NextResponse.json({
-        profileClickCount: post.profileClickCount ?? 0,
-        unique: false,
-        isOwner: true,
-      });
-    }
+if (isOwner) {
+  return NextResponse.json({
+    profileClickCount: post.profileClickCount ?? 0,
+    unique: false,
+    isOwner: true,
+  });
+}
 
     /**
      * Generate visitor identity.
