@@ -22,8 +22,6 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pay
     let payment = await Payment.findOne({ _id: paymentId, userId }).select("status processedAt failureReason postId invoiceUrl").lean();
     if (!payment) return NextResponse.json({ error: "Payment not found." }, { status: 404 });
 
-    const isCancelledRequest = request.nextUrl.searchParams.get("cancelled") === "true";
-
     if (payment.status === "pending" || payment.status === "processing") {
       try {
         const synced = await syncPaymentFromDodo(paymentId);
@@ -43,21 +41,6 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pay
         });
       }
 
-      if (isCancelledRequest && (payment.status === "pending" || payment.status === "processing")) {
-        await Payment.updateOne(
-          { _id: paymentId, status: { $in: ["pending", "processing"] } },
-          { $set: { status: "cancelled", failureReason: "Checkout was cancelled by user.", processedAt: new Date() } },
-        );
-        await Post.updateOne(
-          { _id: payment.postId, status: "pending_payment" },
-          { $set: { status: "cancelled", paymentStatus: "cancelled", visibility: "hidden" } },
-        );
-        payment = {
-          ...payment,
-          status: "cancelled",
-          failureReason: "Checkout was cancelled by user.",
-        };
-      }
     }
 
     return NextResponse.json({

@@ -9,6 +9,10 @@ import Image from "next/image";
 import RankingShowcase from "@/components/RankingShowcase";
 import AccountNav from "@/components/AccountNav";
 import ProductTutorial from "@/components/ProductTutorial";
+import DethroneTicker from "@/components/DethroneTicker";
+import MidnightCountdown from "@/components/MidnightCountdown";
+import AttentionCalculator from "@/components/AttentionCalculator";
+import CategoryMonopolyShowcase from "@/components/CategoryMonopolyShowcase";
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
@@ -37,6 +41,9 @@ export default function Home() {
       <div className="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-cyan-300/20 blur-[140px] dark:bg-cyan-700/10" />
 
       <div className="pointer-events-none absolute left-1/2 top-[650px] h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-violet-300/10 blur-[160px] dark:bg-violet-700/10" />
+
+      {/* Breaking Dethroned & Rivalry Live Ticker */}
+      <DethroneTicker />
 
       {/* Navbar */}
 
@@ -165,6 +172,9 @@ export default function Home() {
   </div>
 </div>
 
+  {/* Midnight Lock Countdown */}
+  <MidnightCountdown />
+
   {/* Full-Width Ranking Showcase */}
   <div className="relative w-full">
     {/* Background Glow */}
@@ -176,6 +186,9 @@ export default function Home() {
   </div>
 </section>
 
+      {/* Category Monopoly Showcase: Own Your Niche */}
+      <CategoryMonopolyShowcase />
+
       {/* Divider */}
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
@@ -185,7 +198,6 @@ export default function Home() {
       {/* Create / Search Section */}
 
       <section
-        id="create"
         className="relative z-10 mx-auto max-w-7xl px-6 pt-10 lg:px-10"
       >
 
@@ -686,6 +698,9 @@ export default function Home() {
     ))}
   </div>
 </section>
+
+      {/* Missed Traffic & Attention Calculator */}
+      <AttentionCalculator />
 
     </main>
   );

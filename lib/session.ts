@@ -19,16 +19,27 @@ async function verify(token: string) {
   return jwtVerify(token, getKey(), { issuer: "photobid" });
 }
 
-export function createSession(userId: string) {
-  return sign({ type: "session", userId }, "7d");
+export function createSession(userId: string, tokenVersion = 0) {
+  return sign({ type: "session", userId, version: tokenVersion }, "7d");
 }
 
-export async function getSessionUserId(token?: string) {
+export async function getSessionPayload(token?: string) {
   if (!token) return null;
   try {
     const { payload } = await verify(token);
-    return payload.type === "session" && typeof payload.userId === "string" ? payload.userId : null;
-  } catch { return null; }
+    if (payload.type !== "session" || typeof payload.userId !== "string") return null;
+    return {
+      userId: payload.userId,
+      version: typeof payload.version === "number" ? payload.version : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function getSessionUserId(token?: string) {
+  const payload = await getSessionPayload(token);
+  return payload?.userId ?? null;
 }
 
 export function createUploadIntent(intent: UploadIntent) {

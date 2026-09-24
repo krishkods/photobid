@@ -7,6 +7,11 @@ import { toPng } from "html-to-image";
 
 import PostOwnerActions from "@/components/PostOwnerActions";
 import AgeGatedImage from "@/components/AgeGatedImage";
+import SharePostButton from "@/components/SharePostButton";
+import BoostBidButton from "@/components/BoostBidButton";
+import FlexCardModal from "@/components/FlexCardModal";
+import BiddingWarFlare from "@/components/BiddingWarFlare";
+import { trackProfileVisit } from "@/lib/track-profile-visit";
 
 type Post = {
   id: string;
@@ -339,6 +344,7 @@ export default function PostDetail({ id }: { id: string }) {
   const [sharing, setSharing] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
   const [showCustomizer, setShowCustomizer] = useState(true);
+  const [showFlexModal, setShowFlexModal] = useState(false);
 
   const [settings, setSettings] =
     useState<CaptureSettings>(DEFAULT_SETTINGS);
@@ -393,10 +399,17 @@ export default function PostDetail({ id }: { id: string }) {
   function trackProfileClick() {
     if (!post) return;
 
-    void fetch(`/api/posts/${post.id}/profile-click`, {
-      method: "POST",
-      keepalive: true,
-    });
+    const isNew = trackProfileVisit(post.id);
+    if (isNew) {
+      setPost((current) =>
+        current
+          ? {
+              ...current,
+              profileClickCount: current.profileClickCount + 1,
+            }
+          : current,
+      );
+    }
   }
 
   async function captureAndShare() {
@@ -644,6 +657,7 @@ export default function PostDetail({ id }: { id: string }) {
                         imageUrl={post.imageUrl}
                         contentRating={post.contentRating}
                         alt={`Post by @${post.handle}`}
+                        priority={true}
                         className="h-full min-h-[360px] w-full object-cover sm:min-h-[530px]"
                       />
 
@@ -1006,10 +1020,44 @@ export default function PostDetail({ id }: { id: string }) {
                 </a>
               )}
 
+              <BoostBidButton
+                postId={post.id}
+                handle={post.handle}
+                currentBid={post.bid}
+                isOwner={post.isOwner}
+                variant="primary"
+                size="md"
+                className="rounded-full border-2 border-zinc-950 px-6 py-3 font-black text-sm shadow-[3px_3px_0_#18181b] transition hover:-translate-y-0.5"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowFlexModal(true)}
+                className="rounded-full border-2 border-zinc-950 bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-6 py-3 font-black text-sm text-white shadow-[3px_3px_0_#18181b] transition hover:-translate-y-0.5"
+              >
+                ⚡ 9:16 Story Flex Card
+              </button>
+
+              <SharePostButton
+                postId={post.id}
+                handle={post.handle}
+                caption={post.caption}
+                variant="pill"
+                size="lg"
+                className="rounded-full border-2 border-zinc-950 bg-white px-5 py-3 font-black text-zinc-950 shadow-[3px_3px_0_#18181b] transition hover:-translate-y-0.5 hover:bg-fuchsia-100"
+              />
+
               <span className="rounded-full border-2 border-zinc-950 bg-white px-5 py-3 text-xs font-black text-zinc-950 shadow-[3px_3px_0_#18181b]">
                 {post.profileClickCount.toLocaleString()} profile visits
               </span>
             </div>
+
+            {/* 9:16 Story Flex Card Modal */}
+            <FlexCardModal
+              isOpen={showFlexModal}
+              onClose={() => setShowFlexModal(false)}
+              post={post}
+            />
           </>
         )}
       </div>

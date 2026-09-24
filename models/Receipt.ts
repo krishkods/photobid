@@ -19,7 +19,5 @@ const ReceiptSchema = new Schema({
 }, { timestamps: true });
 
 ReceiptSchema.index({ userId: 1, issuedAt: -1 });
-ReceiptSchema.index({ postId: 1 });
-ReceiptSchema.index({ receiptNumber: 1 }, { unique: true });
 
 export default models.Receipt || model("Receipt", ReceiptSchema);

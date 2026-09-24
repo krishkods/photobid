@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "Read the Terms of Service for PhotoBid. Learn about platform rules, payment processing, content ownership, and user responsibilities.",
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    title: "Terms of Service | PhotoBid",
+    description:
+      "Read the Terms of Service for PhotoBid. Learn about platform rules, payment processing, content ownership, and user responsibilities.",
+    url: "https://photobid.space/terms",
+  },
+};
 
 const sections = [
   {
@@ -221,45 +237,62 @@ const sections = [
     ),
   },
   {
-    title: "9. Payments, bids, and refunds",
+    title: "9. Payments, bids, and refunds (Strict No-Refund Policy)",
     content: (
       <>
         <p>
-          Certain features on Photobid.space may require payment, including
-          bids, promotional visibility, rankings, or other digital services.
-          Before completing a purchase, you will be shown the applicable price,
-          currency, and payment details.
+          Certain features on Photobid.space require payment, including
+          initial post bids, community boosts, promotional visibility, rankings,
+          and digital billboard spotlight placements. Before completing a
+          purchase, you will be shown the applicable price, currency, and payment details.
         </p>
 
         <p>
-          Payments may be processed by third-party payment providers. You must
-          provide accurate information and follow the applicable payment
-          provider’s terms.
+          <strong>All Bids and Boosts are Final and Non-Refundable:</strong> All
+          payments made on Photobid.space represent immediate access to digital
+          placement and real-time algorithmic ranking services. Because these
+          digital visibility services are executed and fulfilled immediately upon
+          successful payment confirmation, <strong>all payments, bids, and boosts
+          are strictly final and non-refundable</strong> to the maximum extent
+          permitted by applicable law.
         </p>
 
         <p>
-          Unless otherwise required by applicable law, completed payments for
-          digital services are generally final and non-refundable. This may
-          include payments made for bids, rankings, promotional visibility, or
-          other digital services.
+          <strong>Dynamic Leaderboard and Outbidding Acknowledgment:</strong>{" "}
+          Photobid.space operates an open, dynamic attention marketplace. You
+          explicitly acknowledge and agree that:
+        </p>
+
+        <ul>
+          <li>A bid or boost does not guarantee permanent placement, a fixed duration in any ranking, or a guaranteed number of views, clicks, or followers.</li>
+          <li>Other users may place higher bids or boosts at any time, which will displace your post or rank. Being outbid, pushed down the leaderboard, or knocked off the podium is a core mechanic of the platform and does not constitute a service defect or grounds for a refund.</li>
+          <li>Performance, attention ROI, and audience reach fluctuate based on visitor activity, market competition, and content appeal.</li>
+        </ul>
+
+        <p>
+          <strong>Policy Violations and Moderation Forfeiture:</strong> If a post
+          is hidden, restricted, or permanently removed by our moderation team
+          due to a violation of our Content Policy, Community Guidelines, or these
+          Terms (such as prohibited pornography, non-consensual imagery, copyright
+          infringement, or malicious conduct), <strong>all associated bid and boost
+          payments are forfeited</strong> and will not be refunded.
         </p>
 
         <p>
-          A refund will not ordinarily be provided because a post receives
-          fewer views, ranks lower than expected, receives limited engagement,
-          or is removed because it violates our Terms or policies.
+          <strong>Chargebacks and Payment Disputes:</strong> By completing a
+          transaction, you agree not to file unjustified chargebacks, payment
+          disputes, or claims with your bank or card issuer on grounds of
+          dissatisfaction with ranking outcomes, being outbid, or voluntary
+          deletion of your post. Users who initiate fraudulent or bad-faith
+          disputes may have their accounts, posts, and access permanently revoked.
         </p>
 
         <p>
-          We may consider refunds where required by law, where a payment was
-          duplicated or incorrectly charged, where a technical failure caused
-          an improper charge, or where Photobid.space determines that a refund
-          is appropriate.
-        </p>
-
-        <p>
-          Nothing in this section limits mandatory consumer rights or
-          protections that cannot legally be waived.
+          <strong>Exceptional Circumstances and Statutory Rights:</strong> We
+          may consider refunds in limited cases where required by applicable law,
+          where an inadvertent duplicate charge was processed, or where a verified
+          technical billing error occurred. Nothing in this section limits mandatory
+          consumer rights that cannot be legally excluded under local law.
         </p>
       </>
     ),

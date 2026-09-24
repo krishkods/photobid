@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Community Guidelines",
+  description:
+    "PhotoBid's community standards and rules. Learn about respectful participation, content consent, and safe image sharing.",
+  alternates: {
+    canonical: "/community-guidelines",
+  },
+  openGraph: {
+    title: "Community Guidelines | PhotoBid",
+    description:
+      "PhotoBid's community standards and rules. Learn about respectful participation, content consent, and safe image sharing.",
+    url: "https://photobid.space/community-guidelines",
+  },
+};
 
 export default function CommunityGuidelinesPage() {
   return (

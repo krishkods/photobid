@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Content Policy",
+  description:
+    "PhotoBid's official content policy. Guidelines on acceptable imagery, intellectual property, adult content labeling, and safety requirements.",
+  alternates: {
+    canonical: "/content-policy",
+  },
+  openGraph: {
+    title: "Content Policy | PhotoBid",
+    description:
+      "PhotoBid's official content policy. Guidelines on acceptable imagery, intellectual property, adult content labeling, and safety requirements.",
+    url: "https://photobid.space/content-policy",
+  },
+};
 
 export default function ContentPolicyPage() {
   return (

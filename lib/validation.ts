@@ -5,6 +5,30 @@ export const MAXIMUM_BID_CENTS = 10_000_000;
 export const ACCEPTED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 export const CONTENT_RATINGS = new Set(["general", "nsfw"]);
 
+export const CATEGORIES = [
+  "Creators",
+  "Aesthetics",
+  "Entertainment",
+  "Sports",
+  "Gaming",
+  "Lifestyle",
+  "Trends",
+  "Brands",
+] as const;
+
+export type PostCategory = (typeof CATEGORIES)[number];
+export const CATEGORY_SET = new Set<string>(CATEGORIES);
+
+export function normalizeCategory(value: unknown): PostCategory {
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (CATEGORY_SET.has(trimmed)) {
+      return trimmed as PostCategory;
+    }
+  }
+  return "Creators";
+}
+
 export function normalizeEmail(value: unknown) {
   if (typeof value !== "string") return null;
   const email = value.trim().toLowerCase();

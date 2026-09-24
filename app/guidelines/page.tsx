@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Platform Guidelines",
+  description:
+    "PhotoBid platform guidelines. Standards for permitted content, prohibited violations, NSFW labeling, and community integrity.",
+  alternates: {
+    canonical: "/guidelines",
+  },
+  openGraph: {
+    title: "Platform Guidelines | PhotoBid",
+    description:
+      "PhotoBid platform guidelines. Standards for permitted content, prohibited violations, NSFW labeling, and community integrity.",
+    url: "https://photobid.space/guidelines",
+  },
+};
 
 const allowed = [
   "Original photos or images you created or have permission to share",

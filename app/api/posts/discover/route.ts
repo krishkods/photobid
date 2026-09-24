@@ -15,6 +15,7 @@ type SerializablePost = {
   profileClickCount?: number;
   imageUrl: string;
   bid: number;
+  boostCount?: number;
   contentRating?: string;
   createdAt?: Date;
 };
@@ -29,6 +30,7 @@ function serialize(post: SerializablePost) {
     imageUrl: post.contentRating === "nsfw" ? null : post.imageUrl,
     contentRating: post.contentRating ?? "general",
     bid: post.bid,
+    boostCount: post.boostCount ?? 0,
     createdAt: post.createdAt,
   };
 }
@@ -44,15 +46,13 @@ export async function GET() {
       moderationStatus: "active",
     };
 
-    // All-time top 3
+    // All-time top 10 by bids (rankings)
     const rankings = await Post.find(baseFilter)
       .sort({ bid: -1, createdAt: -1 })
-      .limit(3)
+      .limit(10)
       .lean();
 
-    // Today's top 10
     const now = new Date();
-
     const startOfToday = new Date(
       Date.UTC(
         now.getUTCFullYear(),
@@ -61,6 +61,7 @@ export async function GET() {
       ),
     );
 
+    // Today's top 10 by bids
     const todayRankings = await Post.find({
       ...baseFilter,
       createdAt: { $gte: startOfToday },
@@ -69,9 +70,26 @@ export async function GET() {
       .limit(10)
       .lean();
 
+    // All-time top 10 by most profile visits
+    const topVisits = await Post.find(baseFilter)
+      .sort({ profileClickCount: -1, bid: -1, createdAt: -1 })
+      .limit(10)
+      .lean();
+
+    // Today's top 10 by most profile visits
+    const todayVisits = await Post.find({
+      ...baseFilter,
+      createdAt: { $gte: startOfToday },
+    })
+      .sort({ profileClickCount: -1, bid: -1, createdAt: -1 })
+      .limit(10)
+      .lean();
+
     return NextResponse.json({
       rankings: rankings.map(serialize),
       todayRankings: todayRankings.map(serialize),
+      topVisits: topVisits.map(serialize),
+      todayVisits: todayVisits.map(serialize),
     });
   } catch {
     return NextResponse.json(

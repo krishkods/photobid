@@ -10,6 +10,8 @@ const PostSchema = new Schema({
 	imageKey: { type: String, required: true, unique: true },
 	bid: { type: Number, required: true, min: 0, max: 100_000 },
 	bidCents: { type: Number, required: true, min: 0, max: 10_000_000 },
+	boostCount: { type: Number, default: 0, min: 0 },
+	boostAmountCents: { type: Number, default: 0, min: 0 },
 	currency: { type: String, enum: ["USD"], default: "USD", required: true },
 	status: { type: String, enum: ["draft", "pending_payment", "payment_failed", "published", "cancelled", "deleted"], default: "published", index: true },
 	paymentStatus: { type: String, enum: ["pending", "processing", "paid", "failed", "cancelled", "expired", "refunded", "disputed"], default: null, index: true },
@@ -23,9 +25,17 @@ const PostSchema = new Schema({
 	isReported: { type: Boolean, default: false, index: true },
 	reportCount: { type: Number, default: 0, min: 0, index: true },
 	moderationStatus: { type: String, enum: ["active", "hidden"], default: "active", index: true },
+	category: {
+		type: String,
+		enum: ["Creators", "Aesthetics", "Entertainment", "Sports", "Gaming", "Lifestyle", "Trends", "Brands"],
+		default: "Creators",
+		index: true,
+	},
 }, { timestamps: true });
 
 PostSchema.index({ bid: -1, createdAt: -1 });
+PostSchema.index({ profileClickCount: -1, bid: -1, createdAt: -1 });
+PostSchema.index({ category: 1, bid: -1, createdAt: -1 });
 PostSchema.index({ visibility: 1, contentRating: 1, reviewStatus: 1, status: 1, createdAt: -1 });
 PostSchema.index({ paymentId: 1 });
 export default models.Post || model("Post", PostSchema);

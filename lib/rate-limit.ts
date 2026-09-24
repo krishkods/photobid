@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { connectDb } from "@/lib/mongodb";
 import RateLimit from "@/models/RateLimit";
 
-function getClientAddress(request: NextRequest) {
+export function getClientAddress(request: NextRequest) {
   return request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 }
 

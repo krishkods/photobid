@@ -268,6 +268,7 @@ import {
   CONTENT_RATINGS,
   isValidPublishBid,
   normalizeCaption,
+  normalizeCategory,
   normalizeHandle,
   normalizeSocialUrl,
 } from "@/lib/validation";
@@ -279,29 +280,12 @@ import User from "@/models/User";
 export const runtime = "nodejs";
 
 function serializeError(error: unknown) {
-  if (error instanceof Error) {
-    const errorWithDetails = error as Error & {
-      status?: number;
-      code?: string;
-      body?: unknown;
-      response?: unknown;
-      headers?: unknown;
-    };
-
-    return {
-      name: error.name,
-      message: error.message,
-      stack: error.stack,
-      status: errorWithDetails.status,
-      code: errorWithDetails.code,
-      body: errorWithDetails.body,
-      response: errorWithDetails.response,
-      headers: errorWithDetails.headers,
-    };
-  }
-
+  const providerError = error as { name?: unknown; message?: unknown; status?: unknown; code?: unknown };
   return {
-    raw: error,
+    name: typeof providerError?.name === "string" ? providerError.name : "unknown",
+    message: typeof providerError?.message === "string" ? providerError.message.slice(0, 300) : "unknown",
+    status: typeof providerError?.status === "number" ? providerError.status : undefined,
+    code: typeof providerError?.code === "string" ? providerError.code : undefined,
   };
 }
 
@@ -343,6 +327,7 @@ export async function POST(request: NextRequest) {
       handle: rawHandle,
       socialUrl: rawSocialUrl,
       caption: rawCaption,
+      category: rawCategory,
       bid: rawBid,
       uploadToken,
       contentRating: rawContentRating,
@@ -352,6 +337,7 @@ export async function POST(request: NextRequest) {
       handle?: unknown;
       socialUrl?: unknown;
       caption?: unknown;
+      category?: unknown;
       bid?: unknown;
       uploadToken?: unknown;
       contentRating?: unknown;
@@ -430,21 +416,45 @@ export async function POST(request: NextRequest) {
 
         post.paymentId = payment._id;
         await post.save();
+      } else if (
+        (payment.status === "pending" || payment.status === "processing") &&
+        payment.checkoutUrl !== "pending"
+      ) {
+        return NextResponse.json({
+          paymentId: payment._id.toString(),
+          checkoutUrl: payment.checkoutUrl,
+          reused: true,
+        });
       } else {
-        payment.amountCents = bidCents;
-        payment.status = "pending";
-        payment.failureReason = null;
-        await payment.save();
+        const reserved = await Payment.findOneAndUpdate(
+          {
+            _id: payment._id,
+            userId: ownerId,
+            status: { $in: ["failed", "cancelled"] },
+          },
+          {
+            $set: {
+              amountCents: bidCents,
+              status: "pending",
+              checkoutUrl: "pending",
+              checkoutSessionId: undefined,
+              failureReason: null,
+            },
+          },
+          { new: true },
+        );
+
+        if (!reserved) {
+          return NextResponse.json(
+            { error: "A checkout is already being prepared. Please refresh shortly." },
+            { status: 409 },
+          );
+        }
+
+        payment = reserved;
       }
 
       try {
-        console.log("Creating Dodo retry checkout:", {
-          paymentId: payment._id.toString(),
-          postId: post._id.toString(),
-          amountCents: bidCents,
-          environment: process.env.DODO_ENVIRONMENT,
-        });
-
         const checkout = await createDodoCheckout({
           paymentId: payment._id.toString(),
           postId: post._id.toString(),
@@ -506,6 +516,7 @@ export async function POST(request: NextRequest) {
     const handle = normalizeHandle(rawHandle);
     const socialUrl = normalizeSocialUrl(rawSocialUrl ?? "");
     const caption = normalizeCaption(rawCaption ?? "");
+    const category = normalizeCategory(rawCategory);
     const bidCents = bidToCents(rawBid);
 
     const contentRating =
@@ -623,23 +634,62 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const post = await Post.create({
-      ownerId,
-      handle,
-      socialUrl,
-      caption,
-      imageUrl: `${publicBaseUrl}/${upload.key}`,
-      imageKey: upload.key,
-      bid: bidCents / 100,
-      bidCents,
-      currency: "USD",
-      status: "pending_payment",
-      paymentStatus: "pending",
-      contentRating,
-      visibility: "hidden",
-      reviewStatus: "not_reviewed",
-      moderationStatus: "active",
-    });
+    let post;
+    try {
+      post = await Post.create({
+        ownerId,
+        handle,
+        socialUrl,
+        caption,
+        category,
+        imageUrl: `${publicBaseUrl}/${upload.key}`,
+        imageKey: upload.key,
+        bid: bidCents / 100,
+        bidCents,
+        currency: "USD",
+        status: "pending_payment",
+        paymentStatus: "pending",
+        contentRating,
+        visibility: "hidden",
+        reviewStatus: "not_reviewed",
+        moderationStatus: "active",
+      });
+    } catch (error) {
+      const isDuplicateImage = Boolean(
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === 11000,
+      );
+      if (!isDuplicateImage) throw error;
+
+      const existingPost = await Post.findOne({ ownerId, imageKey: upload.key })
+        .select("_id paymentId")
+        .lean();
+      const existingPayment = existingPost?.paymentId
+        ? await Payment.findOne({ _id: existingPost.paymentId, userId: ownerId })
+          .select("checkoutUrl status")
+          .lean()
+        : null;
+
+      if (
+        existingPost?.paymentId &&
+        existingPayment &&
+        (existingPayment.status === "pending" || existingPayment.status === "processing") &&
+        existingPayment.checkoutUrl !== "pending"
+      ) {
+        return NextResponse.json({
+          paymentId: existingPost.paymentId.toString(),
+          checkoutUrl: existingPayment.checkoutUrl,
+          reused: true,
+        });
+      }
+
+      return NextResponse.json(
+        { error: "Your checkout is being prepared. Please retry shortly." },
+        { status: 409 },
+      );
+    }
 
     const payment = await Payment.create({
       userId: ownerId,
@@ -660,18 +710,6 @@ export async function POST(request: NextRequest) {
     );
 
     try {
-      console.log("Creating Dodo checkout:", {
-        paymentId: payment._id.toString(),
-        postId: post._id.toString(),
-        amountCents: bidCents,
-        currency: "USD",
-        environment: process.env.DODO_ENVIRONMENT,
-        productId: process.env.DODO_PRODUCT_ID
-          ? `${process.env.DODO_PRODUCT_ID.slice(0, 6)}...`
-          : "missing",
-        appUrl: process.env.NEXT_PUBLIC_APP_URL,
-      });
-
       const checkout = await createDodoCheckout({
         paymentId: payment._id.toString(),
         postId: post._id.toString(),

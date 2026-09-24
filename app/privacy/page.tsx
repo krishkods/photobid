@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Read the Privacy Policy for PhotoBid. Learn how we collect, store, and protect your personal information, session data, and uploads.",
+  alternates: {
+    canonical: "/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | PhotoBid",
+    description:
+      "Read the Privacy Policy for PhotoBid. Learn how we collect, store, and protect your personal information, session data, and uploads.",
+    url: "https://photobid.space/privacy",
+  },
+};
 
 const privacySections = [
   {
@@ -154,26 +170,36 @@ const privacySections = [
     ),
   },
   {
-    title: "7. Payment information",
+    title: "7. Payment processing and security",
     content: (
       <>
         <p>
-          Payments may be processed by third-party payment providers. We
-          generally do not need to store your complete card, bank-account, or
-          other sensitive payment credentials on our own systems.
+          Payment transactions are processed securely by independent, PCI-DSS
+          compliant payment service providers (including Dodo Payments).
+          Photobid.space <strong>never sees, intercepts, collects, or stores your
+          full credit or debit card numbers, expiration dates, CVVs, or banking
+          passwords</strong> on our servers.
         </p>
 
         <p>
-          We may receive limited transaction information from payment
-          providers, such as payment status, transaction identifiers, currency,
-          amount, billing country, fraud-prevention information, and
-          information needed to reconcile payments or provide support.
+          Payment details entered during checkout are submitted directly to the
+          payment processor over encrypted, secure socket layer (TLS/HTTPS)
+          connections.
         </p>
 
         <p>
-          Payment providers process information according to their own privacy
-          policies and terms. You should review the policies of the payment
-          provider used during checkout.
+          We only receive limited, non-sensitive transactional records from the
+          payment processor, including payment reference IDs, payment status
+          (e.g., succeeded, pending, refunded), transaction currency, amount
+          paid, timestamp, and optional card brand/last four digits for receipt
+          generation and fraud prevention.
+        </p>
+
+        <p>
+          These records are retained strictly for accounting, taxation, dispute
+          resolution, and lawful regulatory compliance. Payment processors handle
+          your personal information in accordance with their own respective privacy
+          policies and regulatory standards.
         </p>
       </>
     ),

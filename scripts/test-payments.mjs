@@ -236,53 +236,117 @@ function createReceiptPdf(receipt) {
   assert.equal(isExpectedDodoPayment(mockPaymentUnderpaid, expected), false, "Underpaid amount should fail verification");
 }
 
-// Test 6: Status mapping & dispute lifecycle
+// Test 6: Webhook state is derived from the retrieved Dodo payment, not event type.
 {
-  const SUPPORTED_WEBHOOK_TYPES = new Set([
-    "payment.processing",
-    "payment.succeeded",
-    "payment.failed",
-    "payment.cancelled",
-    "refund.succeeded",
-    "refund.failed",
-    "dispute.opened",
-    "dispute.expired",
-    "dispute.accepted",
-    "dispute.cancelled",
-    "dispute.challenged",
-    "dispute.won",
-    "dispute.lost",
-  ]);
-
-  function toInternalStatus(type) {
-    if (type === "payment.processing") return "processing";
-    if (type === "payment.succeeded" || type === "dispute.won" || type === "dispute.cancelled") return "paid";
-    if (type === "payment.failed" || type === "refund.failed") return "failed";
-    if (type === "payment.cancelled") return "cancelled";
-    if (type === "refund.succeeded") return "refunded";
-    if (
-      type === "dispute.opened" ||
-      type === "dispute.lost" ||
-      type === "dispute.accepted" ||
-      type === "dispute.challenged" ||
-      type === "dispute.expired"
-    ) {
-      return "disputed";
-    }
-    return null;
+  function mapProviderStatus(payment) {
+    if (payment.refund_status === "full" || payment.refund_status === "partial") return "refunded";
+    if (payment.disputes?.length) return "disputed";
+    if (payment.status === "succeeded") return "paid";
+    if (payment.status === "failed") return "failed";
+    if (payment.status === "cancelled") return "cancelled";
+    return "processing";
   }
 
-  assert.equal(toInternalStatus("payment.succeeded"), "paid");
-  assert.equal(toInternalStatus("dispute.won"), "paid");
-  assert.equal(toInternalStatus("dispute.cancelled"), "paid");
-  assert.equal(toInternalStatus("refund.succeeded"), "refunded");
-  assert.equal(toInternalStatus("dispute.opened"), "disputed");
-  assert.equal(toInternalStatus("dispute.lost"), "disputed");
-  assert.equal(toInternalStatus("payment.failed"), "failed");
-  assert.equal(toInternalStatus("payment.cancelled"), "cancelled");
+  const delayedFailureEvent = { type: "payment.failed" };
+  const currentDodoPayment = { status: "succeeded", refund_status: null, disputes: [] };
+
+  assert.equal(delayedFailureEvent.type, "payment.failed");
+  assert.equal(
+    mapProviderStatus(currentDodoPayment),
+    "paid",
+    "A delayed failure event must not override a payment Dodo currently reports as succeeded",
+  );
+  assert.equal(
+    mapProviderStatus({ status: "succeeded", refund_status: "full", disputes: [] }),
+    "refunded",
+    "A confirmed refund must override the underlying succeeded payment state",
+  );
 }
 
-// Test 7: PDF receipt generation
+// Test 7: Duplicate webhook events and obsolete checkout sessions are no-ops.
+{
+  const processedEventIds = new Set();
+
+  function processWebhook({ eventId, storedCheckoutSessionId, providerCheckoutSessionId }) {
+    if (processedEventIds.has(eventId)) return "duplicate";
+    processedEventIds.add(eventId);
+    if (
+      storedCheckoutSessionId &&
+      providerCheckoutSessionId &&
+      storedCheckoutSessionId !== providerCheckoutSessionId
+    ) {
+      return "obsolete-session";
+    }
+    return "transition-applied";
+  }
+
+  assert.equal(
+    processWebhook({
+      eventId: "evt_duplicate",
+      storedCheckoutSessionId: "cks_current",
+      providerCheckoutSessionId: "cks_current",
+    }),
+    "transition-applied",
+  );
+  assert.equal(
+    processWebhook({
+      eventId: "evt_duplicate",
+      storedCheckoutSessionId: "cks_current",
+      providerCheckoutSessionId: "cks_current",
+    }),
+    "duplicate",
+    "Duplicate delivery must not apply the transition twice",
+  );
+  assert.equal(
+    processWebhook({
+      eventId: "evt_old_session",
+      storedCheckoutSessionId: "cks_current",
+      providerCheckoutSessionId: "cks_old",
+    }),
+    "obsolete-session",
+    "An earlier checkout must not mutate the current payment attempt",
+  );
+}
+
+// Test 8: Simultaneous initial submission reuses an owner-scoped active checkout.
+{
+  function resolveDuplicateInitialSubmission({ paymentId, status, checkoutUrl }) {
+    if (
+      paymentId &&
+      (status === "pending" || status === "processing") &&
+      checkoutUrl &&
+      checkoutUrl !== "pending"
+    ) {
+      return { outcome: "reused", paymentId, checkoutUrl };
+    }
+    return { outcome: "retry-later" };
+  }
+
+  assert.deepEqual(
+    resolveDuplicateInitialSubmission({
+      paymentId: "660000000000000000000001",
+      status: "pending",
+      checkoutUrl: "https://checkout.dodopayments.com/cks_current",
+    }),
+    {
+      outcome: "reused",
+      paymentId: "660000000000000000000001",
+      checkoutUrl: "https://checkout.dodopayments.com/cks_current",
+    },
+    "A duplicate image submission must reuse the existing authorized checkout",
+  );
+  assert.deepEqual(
+    resolveDuplicateInitialSubmission({
+      paymentId: "660000000000000000000001",
+      status: "pending",
+      checkoutUrl: "pending",
+    }),
+    { outcome: "retry-later" },
+    "A request racing session persistence must receive a retryable outcome",
+  );
+}
+
+// Test 9: PDF receipt generation
 {
   const receiptPdf = createReceiptPdf({
     receiptNumber: "PB-2026-000001",
@@ -305,4 +369,4 @@ function createReceiptPdf(receipt) {
   assert.ok(text.includes("%%EOF"), "PDF must end with %%EOF marker");
 }
 
-console.log("All 7 Dodo Payments automated tests passed successfully!");
+console.log("All 9 Dodo Payments automated tests passed successfully!");

@@ -1,18 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
 export default function AuthForm({
   mode,
   nextPath,
+  initialError,
+  initialEmail,
 }: {
   mode: "login" | "signup";
   nextPath?: string;
+  initialError?: string;
+  initialEmail?: string;
 }) {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail || "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [accepted, setAccepted] = useState(false);
@@ -22,7 +26,27 @@ export default function AuthForm({
   const router = useRouter();
   const isSignup = mode === "signup";
   const destination = nextPath === "/#create" ? "/#create" : "/";
-  const nextQuery = destination === "/" ? "" : "?next=%2F%23create";
+  const nextQuery = destination === "/" ? "" : `?next=${encodeURIComponent(destination)}`;
+
+  useEffect(() => {
+    if (initialError) {
+      if (initialError === "account_exists_link_required") {
+        setMessage(
+          `An account with ${initialEmail || "this email"} already exists. Please log in with your password to access your account, or link Google from your Profile settings.`
+        );
+      } else if (initialError === "account_suspended") {
+        setMessage("This account is unavailable.");
+      } else if (initialError === "google_cancelled") {
+        setMessage("Google sign-in was cancelled.");
+      } else if (initialError === "unverified_google_email") {
+        setMessage("Your Google email is unverified. Please verify your email with Google first.");
+      } else if (initialError === "google_already_linked") {
+        setMessage("This Google account is already linked to another user.");
+      } else {
+        setMessage("Authentication could not be completed. Please try again.");
+      }
+    }
+  }, [initialError, initialEmail]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -381,6 +405,39 @@ export default function AuthForm({
                 </p>
               </div>
 
+              {/* Google Sign-In */}
+              <a
+                href={`/api/auth/google${destination !== "/" ? `?next=${encodeURIComponent(destination)}` : ""}`}
+                className="flex h-13 w-full items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-white font-semibold text-zinc-800 shadow-sm transition hover:bg-zinc-50 hover:shadow"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"
+                  />
+                </svg>
+                <span>{isSignup ? "Sign up with Google" : "Continue with Google"}</span>
+              </a>
+
+              <div className="relative my-6 flex items-center justify-center">
+                <div className="w-full border-t border-zinc-200" />
+                <span className="absolute bg-white/75 px-3 text-xs uppercase tracking-wider text-zinc-400 backdrop-blur-2xl">
+                  or continue with email
+                </span>
+              </div>
+
               <form onSubmit={submit} className="space-y-5">
                 {/* Email */}
                 <div>
@@ -419,12 +476,22 @@ export default function AuthForm({
 
                 {/* Password */}
                 <div>
-                  <label
-                    htmlFor="password"
-                    className="mb-2 block text-sm font-medium text-zinc-700"
-                  >
-                    Password
-                  </label>
+                  <div className="mb-2 flex items-center justify-between">
+                    <label
+                      htmlFor="password"
+                      className="block text-sm font-medium text-zinc-700"
+                    >
+                      Password
+                    </label>
+                    {!isSignup && (
+                      <Link
+                        href="/forgot-password"
+                        className="text-xs font-semibold text-zinc-500 transition hover:text-violet-600"
+                      >
+                        Forgot password?
+                      </Link>
+                    )}
+                  </div>
 
                   <div className="relative">
                     <svg

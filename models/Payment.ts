@@ -24,7 +24,14 @@ const PaymentSchema = new Schema(
       type: Schema.Types.ObjectId,
       required: true,
       ref: "Post",
-      unique: true,
+      index: true,
+    },
+
+    paymentType: {
+      type: String,
+      enum: ["initial", "boost"],
+      default: "initial",
+      index: true,
     },
 
     provider: {

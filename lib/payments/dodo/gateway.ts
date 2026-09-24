@@ -87,14 +87,6 @@ export async function createDodoCheckout(input: {
   const name = input.customer.name?.trim();
 
   try {
-    console.log("Creating Dodo checkout:", {
-      environment: process.env.DODO_ENVIRONMENT,
-      productId: getDodoProductId(),
-      amountCents: input.amountCents,
-      currency: PAYMENT_CURRENCY,
-      appUrl: getAppUrl(),
-    });
-
     const session =
       await getDodoClient().checkoutSessions.create({
         product_cart: [
@@ -122,11 +114,6 @@ export async function createDodoCheckout(input: {
         },
       });
 
-    console.log("Dodo checkout created:", {
-      sessionId: session.session_id,
-      checkoutUrl: session.checkout_url,
-    });
-
     if (!session.checkout_url || !session.session_id) {
       throw new Error("Dodo did not return a checkout URL.");
     }
@@ -135,17 +122,13 @@ export async function createDodoCheckout(input: {
       checkoutUrl: session.checkout_url,
       checkoutSessionId: session.session_id,
     } satisfies DodoCheckout;
-  } catch (error: any) {
-    console.error("DODO API ERROR:", {
-      message: error?.message,
-      name: error?.name,
-      status: error?.status,
-      code: error?.code,
-      headers: error?.headers,
-      body: error?.body,
-      error: error,
+  } catch (error: unknown) {
+    const providerError = error as { name?: unknown; status?: unknown; code?: unknown };
+    console.error("Dodo checkout creation request failed.", {
+      name: typeof providerError.name === "string" ? providerError.name : "unknown",
+      status: typeof providerError.status === "number" ? providerError.status : undefined,
+      code: typeof providerError.code === "string" ? providerError.code : undefined,
     });
-
     throw error;
   }
 }

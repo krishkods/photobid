@@ -12,7 +12,7 @@ type DodoEventInput = NormalizedDodoEvent;
 
 type PaymentStatus = "pending" | "processing" | "paid" | "failed" | "cancelled" | "refunded" | "disputed";
 const WEBHOOK_LOCK_TIMEOUT_MS = 10 * 60 * 1000;
-const TERMINAL_PAYMENT_STATUSES = new Set<PaymentStatus>(["paid", "failed", "cancelled", "refunded", "disputed"]);
+const FINAL_PAYMENT_STATUSES = new Set<PaymentStatus>(["refunded", "disputed"]);
 
 type PaymentRecord = {
   _id: { toString(): string };
@@ -21,6 +21,7 @@ type PaymentRecord = {
   amountCents: number;
   currency: string;
   checkoutSessionId?: string | null;
+  paymentType?: "initial" | "boost" | string;
 };
 
 function mapProviderIntentStatus(status: DodoPayment["status"]): PaymentStatus | null {
@@ -50,24 +51,6 @@ function mapProviderRefundStatus(providerPayment: DodoPayment): PaymentStatus | 
     return "refunded";
   }
   if (providerPayment.disputes?.length) {
-    return "disputed";
-  }
-  return null;
-}
-
-function toInternalStatus(type: DodoEventInput["type"]): PaymentStatus | null {
-  if (type === "payment.processing") return "processing";
-  if (type === "payment.succeeded" || type === "dispute.won" || type === "dispute.cancelled") return "paid";
-  if (type === "payment.failed" || type === "refund.failed") return "failed";
-  if (type === "payment.cancelled") return "cancelled";
-  if (type === "refund.succeeded") return "refunded";
-  if (
-    type === "dispute.opened" ||
-    type === "dispute.lost" ||
-    type === "dispute.accepted" ||
-    type === "dispute.challenged" ||
-    type === "dispute.expired"
-  ) {
     return "disputed";
   }
   return null;
@@ -131,7 +114,7 @@ async function applyPaymentTransition(input: {
       ? { $ne: "refunded" }
       : { $in: ["pending", "processing"] };
 
-  await Payment.updateOne(
+  const transition = await Payment.updateOne(
     { _id: input.payment._id, status: mutableStatuses },
     {
       $set: {
@@ -151,11 +134,37 @@ async function applyPaymentTransition(input: {
     },
   );
 
+  if (transition.modifiedCount !== 1) {
+    return { paymentId: input.payment._id.toString(), status: "unchanged" as const };
+  }
+
   if (input.targetStatus === "paid") {
-    await Post.updateOne(
-      { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
-      { $set: { status: "published", paymentStatus: "paid", visibility: "public", moderationStatus: "active" } },
-    );
+    if (input.payment.paymentType === "boost") {
+      const addedDollars = input.payment.amountCents / 100;
+      await Post.updateOne(
+        { _id: input.payment.postId },
+        {
+          $inc: {
+            bidCents: input.payment.amountCents,
+            bid: addedDollars,
+            boostCount: 1,
+            boostAmountCents: input.payment.amountCents,
+          },
+          $set: {
+            status: "published",
+            paymentStatus: "paid",
+            visibility: "public",
+            moderationStatus: "active",
+          },
+        },
+      );
+    } else {
+      await Post.updateOne(
+        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
+        { $set: { status: "published", paymentStatus: "paid", visibility: "public", moderationStatus: "active" } },
+      );
+    }
+
     await createReceiptForPayment({
       paymentId: input.payment._id.toString(),
       userId: input.payment.userId.toString(),
@@ -167,21 +176,40 @@ async function applyPaymentTransition(input: {
       invoiceId: input.providerPayment.invoice_id ?? null,
     });
   } else if (input.targetStatus === "failed" || input.targetStatus === "cancelled") {
-    await Post.updateOne(
-      { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id, status: "pending_payment" },
-      { $set: { status: input.targetStatus === "failed" ? "payment_failed" : "cancelled", paymentStatus: input.targetStatus, visibility: "hidden" } },
-    );
+    if (input.payment.paymentType !== "boost") {
+      await Post.updateOne(
+        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id, status: "pending_payment" },
+        { $set: { status: input.targetStatus === "failed" ? "payment_failed" : "cancelled", paymentStatus: input.targetStatus, visibility: "hidden" } },
+      );
+    }
   } else if (input.targetStatus === "refunded" || input.targetStatus === "disputed") {
-    // Hide refunded or disputed posts so they cannot retain public gallery or spotlight placement
-    await Post.updateOne(
-      { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
-      { $set: { paymentStatus: input.targetStatus, visibility: "hidden" } },
-    );
+    if (input.payment.paymentType === "boost") {
+      const reducedDollars = input.payment.amountCents / 100;
+      await Post.updateOne(
+        { _id: input.payment.postId },
+        {
+          $inc: {
+            bidCents: -input.payment.amountCents,
+            bid: -reducedDollars,
+            boostCount: -1,
+            boostAmountCents: -input.payment.amountCents,
+          },
+        },
+      );
+    } else {
+      // Hide refunded or disputed posts so they cannot retain public gallery or spotlight placement
+      await Post.updateOne(
+        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
+        { $set: { paymentStatus: input.targetStatus, visibility: "hidden" } },
+      );
+    }
   } else {
-    await Post.updateOne(
-      { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id, status: "pending_payment" },
-      { $set: { paymentStatus: input.targetStatus } },
-    );
+    if (input.payment.paymentType !== "boost") {
+      await Post.updateOne(
+        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id, status: "pending_payment" },
+        { $set: { paymentStatus: input.targetStatus } },
+      );
+    }
   }
 
   return { paymentId: input.payment._id.toString(), status: input.targetStatus };
@@ -192,7 +220,7 @@ export async function syncPaymentFromDodo(paymentId: string) {
 
   const payment = await Payment.findOne({ _id: paymentId, provider: "dodo" });
   if (!payment) return null;
-  if (payment.status === "expired" || TERMINAL_PAYMENT_STATUSES.has(payment.status as PaymentStatus)) {
+  if (payment.status === "expired" || FINAL_PAYMENT_STATUSES.has(payment.status as PaymentStatus)) {
     return payment;
   }
 
@@ -304,9 +332,33 @@ export async function processDodoWebhook(input: DodoEventInput) {
       throw new Error("Dodo payment verification failed.");
     }
 
-    await PaymentWebhookEvent.updateOne({ _id: event._id }, { $set: { paymentId: payment._id } });
+    const isObsoleteCheckoutSession = Boolean(
+      payment.checkoutSessionId &&
+      providerPayment.checkout_session_id &&
+      payment.checkoutSessionId !== providerPayment.checkout_session_id,
+    );
 
-    const targetStatus = toInternalStatus(input.type);
+    await PaymentWebhookEvent.updateOne(
+      { _id: event._id },
+      {
+        $set: {
+          paymentId: payment._id,
+          ...(isObsoleteCheckoutSession ? { obsoleteCheckoutSession: true } : {}),
+        },
+      },
+    );
+
+    if (isObsoleteCheckoutSession) {
+      await PaymentWebhookEvent.updateOne(
+        { _id: event._id },
+        { $set: { processedAt: new Date() }, $unset: { processingStartedAt: 1, processingError: 1 } },
+      );
+      return { ignored: true, obsoleteCheckoutSession: true };
+    }
+
+    // Webhooks may arrive out of order. The payment fetched directly from Dodo is
+    // authoritative; the event type is retained only for audit/idempotency records.
+    const targetStatus = mapProviderRefundStatus(providerPayment) ?? mapProviderIntentStatus(providerPayment.status);
     if (!targetStatus) {
       await PaymentWebhookEvent.updateOne({ _id: event._id }, { $set: { processedAt: new Date() }, $unset: { processingStartedAt: 1, processingError: 1 } });
       return { ignored: true };

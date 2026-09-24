@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import PostOwnerActions from "@/components/PostOwnerActions";
 import AgeGatedImage from "@/components/AgeGatedImage";
+import SharePostButton from "@/components/SharePostButton";
+import BoostBidButton from "@/components/BoostBidButton";
 
 type Post = {
   id: string;
@@ -96,7 +98,27 @@ export default function UserPosts() {
                     Check payment status
                   </Link>
                 )}
-                {post.status === "published" && <PostOwnerActions post={post} onChanged={load} />}
+                {post.status === "published" && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <BoostBidButton
+                      postId={post.id}
+                      handle={post.handle}
+                      currentBid={post.bid}
+                      isOwner={true}
+                      variant="pill"
+                      size="sm"
+                      label="Add to Bid"
+                    />
+                    <SharePostButton
+                      postId={post.id}
+                      handle={post.handle}
+                      caption={post.caption}
+                      variant="pill"
+                      size="sm"
+                    />
+                    <PostOwnerActions post={post} onChanged={load} />
+                  </div>
+                )}
               </div>
             </article>
           ))}

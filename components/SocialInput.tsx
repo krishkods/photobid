@@ -14,6 +14,11 @@ import PostOwnerActions from "@/components/PostOwnerActions";
 import DiscoverySidebar from "@/components/DiscoverySidebar";
 import { compressImage } from "@/lib/image-compression";
 import AgeGatedImage from "@/components/AgeGatedImage";
+import SharePostButton from "@/components/SharePostButton";
+import BoostBidButton from "@/components/BoostBidButton";
+import BiddingWarFlare from "@/components/BiddingWarFlare";
+import { trackProfileVisit } from "@/lib/track-profile-visit";
+import { CATEGORIES, type PostCategory } from "@/lib/validation";
 
 type Post = {
   id: string;
@@ -21,9 +26,11 @@ type Post = {
   socialUrl: string;
   profileClickCount: number;
   caption: string;
+  category?: string;
   imageUrl: string;
   contentRating: "general" | "nsfw";
   bid: number;
+  boostCount?: number;
   createdAt: string;
   isOwner: boolean;
 };
@@ -172,7 +179,8 @@ const spotlightDiagrams = [
 export default function SocialInput() {
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
-  const [ranking, setRanking] = useState<"all-time" | "today">("all-time");
+  const [ranking, setRanking] = useState<"all-time" | "today" | "visits" | "today-visits">("all-time");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [page, setPage] = useState(1);
   const [posts, setPosts] = useState<Post[]>([]);
   const [total, setTotal] = useState(0);
@@ -183,6 +191,7 @@ export default function SocialInput() {
   const [handle, setHandle] = useState("");
   const [socialUrl, setSocialUrl] = useState("");
   const [caption, setCaption] = useState("");
+  const [uploadCategory, setUploadCategory] = useState<PostCategory>("Creators");
   const [contentRating, setContentRating] = useState<"general" | "nsfw">("general");
   const [nsfwConfirmed, setNsfwConfirmed] = useState(false);
   const [bid, setBid] = useState("5");
@@ -199,8 +208,9 @@ export default function SocialInput() {
     setLoading(true);
 
     try {
+      const categoryQuery = selectedCategory !== "all" ? `&category=${encodeURIComponent(selectedCategory)}` : "";
       const response = await fetch(
-        `/api/posts?page=${page}&q=${encodeURIComponent(query)}&ranking=${ranking}`
+        `/api/posts?page=${page}&q=${encodeURIComponent(query)}&ranking=${ranking}${categoryQuery}`
       );
 
       const data = await response.json();
@@ -220,7 +230,7 @@ export default function SocialInput() {
     } finally {
       setLoading(false);
     }
-  }, [page, query, ranking]);
+  }, [page, query, ranking, selectedCategory]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => { void load(); }, 0);
@@ -373,6 +383,7 @@ export default function SocialInput() {
           handle,
           socialUrl,
           caption,
+          category: uploadCategory,
           bid,
           uploadToken: upload.uploadToken,
           contentRating,
@@ -483,13 +494,130 @@ export default function SocialInput() {
 
         </form>
 
-        <div className="mt-4 inline-flex rounded-xl border border-zinc-200 bg-white/70 p-1 dark:border-white/10 dark:bg-white/[0.04]" aria-label="Ranking period">
-          {(["all-time", "today"] as const).map((period) => (
-            <button key={period} type="button" onClick={() => { setRanking(period); setPage(1); }} className={`rounded-lg px-4 py-2 text-xs font-bold transition ${ranking === period ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-500 hover:text-zinc-950 dark:hover:text-white"}`}>
-              {period === "all-time" ? "All-time ranking" : "Today ranking"}
-            </button>
-          ))}
-        </div>
+       {/* Discovery controls */}
+<div className="mt-5 space-y-4">
+
+  {/* Ranking selector */}
+  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+
+    <div className="flex items-center gap-2">
+      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-fuchsia-500/10 text-sm text-fuchsia-500">
+        ✦
+      </span>
+
+      <div>
+        <p className="text-xs font-black tracking-tight text-zinc-900 dark:text-white">
+          Explore rankings
+        </p>
+        <p className="text-[10px] text-zinc-400">
+          Discover what's getting attention
+        </p>
+      </div>
+    </div>
+
+    <span className="hidden text-[10px] font-bold uppercase tracking-widest text-zinc-400 sm:block">
+      Sort by
+    </span>
+  </div>
+
+  <div
+    className="flex w-full gap-1 overflow-x-auto rounded-2xl border border-zinc-200/80 bg-zinc-100/70 p-1 dark:border-white/[0.08] dark:bg-white/[0.035]"
+    aria-label="Ranking period"
+  >
+    {[
+      { id: "all-time", label: "All-time", icon: "♛" },
+      { id: "today", label: "Today", icon: "◷" },
+      { id: "visits", label: "Attention", icon: "◉" },
+      { id: "today-visits", label: "Trending", icon: "↗" },
+    ].map((item) => (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => {
+          setRanking(
+            item.id as
+              | "all-time"
+              | "today"
+              | "visits"
+              | "today-visits"
+          );
+          setPage(1);
+        }}
+        className={`group flex min-w-max flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[11px] font-extrabold transition-all duration-300 ${
+          ranking === item.id
+            ? "bg-white text-zinc-950 shadow-sm ring-1 ring-zinc-200/60 dark:bg-white/[0.13] dark:text-white dark:ring-white/[0.08]"
+            : "text-zinc-500 hover:bg-white/60 hover:text-zinc-900 dark:text-zinc-500 dark:hover:bg-white/[0.06] dark:hover:text-white"
+        }`}
+      >
+        <span
+          className={`text-xs transition-transform group-hover:scale-110 ${
+            ranking === item.id ? "text-fuchsia-500" : ""
+          }`}
+        >
+          {item.icon}
+        </span>
+
+        {item.label}
+      </button>
+    ))}
+  </div>
+
+  {/* Categories */}
+  <div className="space-y-2.5">
+    <div className="flex items-center justify-between">
+      <span className="text-[10px] font-black uppercase tracking-[0.16em] text-zinc-400">
+        Browse categories
+      </span>
+
+      <span className="text-[10px] text-zinc-400">
+        {selectedCategory === "all"
+          ? "Everything"
+          : selectedCategory}
+      </span>
+    </div>
+
+    <div
+      className="scrollbar-none flex items-center gap-2 overflow-x-auto pb-1"
+      aria-label="Filter by category"
+    >
+      {/* All categories */}
+      <button
+        type="button"
+        onClick={() => {
+          setSelectedCategory("all");
+          setPage(1);
+        }}
+        className={`flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[11px] font-extrabold transition-all duration-300 ${
+          selectedCategory === "all"
+            ? "border-fuchsia-500 bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/20"
+            : "border-zinc-200 bg-white/70 text-zinc-500 hover:border-fuchsia-300 hover:text-fuchsia-500 dark:border-white/[0.09] dark:bg-white/[0.035] dark:text-zinc-400 dark:hover:border-fuchsia-500/40 dark:hover:text-fuchsia-400"
+        }`}
+      >
+        <span>✦</span>
+        All
+      </button>
+
+      {CATEGORIES.map((cat) => (
+        <button
+          key={cat}
+          type="button"
+          onClick={() => {
+            setSelectedCategory(cat);
+            setPage(1);
+          }}
+          className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-extrabold transition-all duration-300 ${
+            selectedCategory === cat
+              ? "border-fuchsia-500 bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/20"
+              : "border-zinc-200 bg-white/70 text-zinc-500 hover:border-fuchsia-300 hover:text-fuchsia-500 dark:border-white/[0.09] dark:bg-white/[0.035] dark:text-zinc-400 dark:hover:border-fuchsia-500/40 dark:hover:text-fuchsia-400"
+          }`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  </div>
+
+</div>
 
         {query && (
           <p className="mt-3 text-xs text-zinc-400">
@@ -604,12 +732,13 @@ export default function SocialInput() {
   </div>
 
   {/* Image */}
-  <div className="relative z-10 flex max-h-[500px] max-w-[500px] items-center justify-center overflow-hidden rounded-[1.5rem] shadow-2xl shadow-black/10 ring-1 ring-black/5 dark:ring-white/10">
+  <div className="relative z-10 flex min-h-[240px] max-h-[500px] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-[1.5rem] shadow-2xl shadow-black/10 ring-1 ring-black/5 dark:ring-white/10">
     <AgeGatedImage
       postId={post.id}
       imageUrl={post.imageUrl}
       contentRating={post.contentRating}
       alt={`Post by @${post.handle}`}
+      priority={rank <= 4}
       className="block h-auto max-h-[500px] max-w-full object-contain transition duration-700 group-hover:scale-[1.015]"
     />
   </div>
@@ -618,8 +747,14 @@ export default function SocialInput() {
   <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between">
     <div className="flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-xl">
       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-      Spotlight
+      {post.category || "Spotlight"}
     </div>
+    {(post.profileClickCount ?? 0) > 0 && (
+      <div className="flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-semibold text-white/90 backdrop-blur-xl">
+        <span>👁</span>
+        <span>{post.profileClickCount} visit{post.profileClickCount === 1 ? "" : "s"}</span>
+      </div>
+    )}
   </div>
 </div>
 
@@ -657,36 +792,51 @@ export default function SocialInput() {
                   </div>
                 </div>
 
-                {/* Social Profile Link */}
-                {post.socialUrl && (
-                  <a
-                    href={post.socialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Visit @${post.handle} social profile`}
-                    onClick={() => {
-                      void fetch(`/api/posts/${post.id}/profile-click`, {
-                        method: "POST",
-                        keepalive: true,
-                      });
-                    }}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:text-zinc-400 dark:hover:bg-fuchsia-500/10"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      className="h-4 w-4"
+                {/* Action buttons (Share & Social link) */}
+                <div className="flex items-center gap-2">
+                  <SharePostButton
+                    postId={post.id}
+                    handle={post.handle}
+                    caption={post.caption}
+                    size="md"
+                  />
+
+                  {post.socialUrl && (
+                    <a
+                      href={post.socialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Visit @${post.handle} social profile`}
+                      onClick={() => {
+                        const isNew = trackProfileVisit(post.id);
+                        if (isNew) {
+                          setPosts((prev) =>
+                            prev.map((p) =>
+                              p.id === post.id
+                                ? { ...p, profileClickCount: (p.profileClickCount ?? 0) + 1 }
+                                : p
+                            )
+                          );
+                        }
+                      }}
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:text-zinc-400 dark:hover:bg-fuchsia-500/10"
                     >
-                      <path
-                        d="M7 17 17 7M8 7h9v9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
-                )}
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        className="h-4 w-4"
+                      >
+                        <path
+                          d="M7 17 17 7M8 7h9v9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Caption */}
@@ -707,8 +857,18 @@ export default function SocialInput() {
                     </p>
                   </div>
 
-                  <div className="rounded-full bg-white/80 px-3 py-2 text-[10px] font-bold text-fuchsia-600 dark:bg-zinc-950/50 dark:text-fuchsia-300">
-                    Community value
+                  <div className="flex items-center gap-2">
+                    {(post.boostCount || 0) > 0 && (
+                      <BiddingWarFlare boostCount={post.boostCount} size="sm" />
+                    )}
+                    <BoostBidButton
+                      postId={post.id}
+                      handle={post.handle}
+                      currentBid={post.bid}
+                      isOwner={post.isOwner}
+                      variant="primary"
+                      size="sm"
+                    />
                   </div>
                 </div>
               </div>
@@ -731,6 +891,13 @@ export default function SocialInput() {
                 </div>
 
                 <div className="flex items-center gap-2">
+                  <SharePostButton
+                    postId={post.id}
+                    handle={post.handle}
+                    caption={post.caption}
+                    variant="pill"
+                    size="sm"
+                  />
                   {post.isOwner ? (
                     <PostOwnerActions
                       post={post}
@@ -826,7 +993,7 @@ export default function SocialInput() {
 
       <div
         id="create"
-        className="relative mt-24 overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.035] sm:p-10"
+        className="relative mt-24 scroll-mt-24 overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.035] sm:p-10"
       >
 
         {/* Studio Glow */}
@@ -1015,6 +1182,30 @@ export default function SocialInput() {
 
               </div>
 
+              {/* Category */}
+              <div>
+                <label className="mb-2 block text-xs font-bold">
+                  Category
+                </label>
+
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {CATEGORIES.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setUploadCategory(cat)}
+                      className={`rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition ${
+                        uploadCategory === cat
+                          ? "border-fuchsia-500 bg-fuchsia-50 text-fuchsia-600 shadow-sm dark:bg-fuchsia-500/10 dark:text-fuchsia-300"
+                          : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-white/10 dark:bg-white/[0.025] dark:text-zinc-400 dark:hover:text-white"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Bid */}
 
               <div>
@@ -1098,6 +1289,17 @@ export default function SocialInput() {
                 )}
 
               </button>
+
+              <p className="mt-2 text-center text-[11px] leading-relaxed text-zinc-400">
+                By publishing, you agree to our{" "}
+                <Link href="/terms" target="_blank" className="font-semibold text-zinc-600 underline hover:text-fuchsia-500 dark:text-zinc-300">
+                  Terms
+                </Link>{" "}
+                &{" "}
+                <Link href="/privacy" target="_blank" className="font-semibold text-zinc-600 underline hover:text-fuchsia-500 dark:text-zinc-300">
+                  Privacy
+                </Link>. All bids & boosts are immediate, final, and non-refundable.
+              </p>
 
             </div>
 

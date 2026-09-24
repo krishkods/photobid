@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Report Content & Violations",
+  description:
+    "Report policy violations, copyright infringement, or inappropriate content confidentially to the PhotoBid safety and moderation team.",
+  alternates: {
+    canonical: "/report",
+  },
+  openGraph: {
+    title: "Report Content & Violations | PhotoBid",
+    description:
+      "Report policy violations, copyright infringement, or inappropriate content confidentially to the PhotoBid safety and moderation team.",
+    url: "https://photobid.space/report",
+  },
+};
 
 export default function ReportPage() {
   return (

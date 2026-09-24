@@ -32,28 +32,28 @@ export default function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
                   <Link
-                    href="/#features"
+                    href="/#create"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Features
+                    Publish a Post
                   </Link>
                 </li>
 
                 <li>
                   <Link
-                    href="/#explore"
+                    href="/#how-it-works"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Explore
+                    How It Works
                   </Link>
                 </li>
 
                 <li>
                   <Link
-                    href="/#community"
+                    href="/guidelines"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Community
+                    Community Guidelines
                   </Link>
                 </li>
               </ul>
@@ -67,21 +67,23 @@ export default function Footer() {
 
               <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
-                  <Link
-                    href="/#about"
+                  <a
+                    href="mailto:space.photobid@gmail.com"
                     className="transition hover:text-fuchsia-500"
                   >
-                    About
-                  </Link>
+                    Contact Us
+                  </a>
                 </li>
 
                 <li>
-                  <Link
-                    href="/#contact"
+                  <a
+                    href="https://x.com/krishkods"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition hover:text-fuchsia-500"
                   >
-                    Contact
-                  </Link>
+                    Follow on X
+                  </a>
                 </li>
               </ul>
             </div>

@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
     await user.save();
 
     // Create session after successful save
-    const session = await createSession(user._id.toString());
+    const session = await createSession(user._id.toString(), user.tokenVersion ?? 0);
 
     // Prepare response
     const response = NextResponse.json(

@@ -10,6 +10,11 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import AgeGatedImage from "@/components/AgeGatedImage";
+import SharePostButton from "@/components/SharePostButton";
+import BoostBidButton from "@/components/BoostBidButton";
+import BiddingWarFlare from "@/components/BiddingWarFlare";
+import FlexCardModal from "@/components/FlexCardModal";
+import { trackProfileVisit } from "@/lib/track-profile-visit";
 
 type Theme = "violet" | "sunset" | "ocean";
 
@@ -24,6 +29,7 @@ type RankedPost = {
   imageUrl?: string;
   contentRating?: "general" | "nsfw";
   bid?: number;
+  boostCount?: number;
   theme: Theme;
 };
 
@@ -38,6 +44,7 @@ type ApiPost = {
   imageUrl: string | null;
   contentRating?: "general" | "nsfw";
   bid?: number;
+  boostCount?: number;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -256,9 +263,11 @@ function CrownBadge({ rank }: { rank: number }) {
 function RankedPostCard({
   post,
   position,
+  onOpenFlex,
 }: {
   post: RankedPost;
   position: "left" | "center" | "right";
+  onOpenFlex?: (post: RankedPost) => void;
 }) {
   const isMain = position === "center";
 
@@ -289,36 +298,45 @@ function RankedPostCard({
       <CrownBadge rank={post.rank} />
 
       {/* Profile Header */}
-      <div className="flex items-center gap-2 px-1 py-2 sm:gap-3 sm:px-2 sm:py-3">
-        <div
-          className={[
-            "shrink-0 rounded-full p-[2px]",
-            isMain
-              ? "h-9 w-9 bg-gradient-to-br from-fuchsia-400 via-violet-500 to-cyan-400 sm:h-12 sm:w-12"
-              : position === "left"
-                ? "h-7 w-7 bg-gradient-to-br from-violet-400 to-fuchsia-500 sm:h-10 sm:w-10"
-                : "h-7 w-7 bg-gradient-to-br from-cyan-400 to-blue-500 sm:h-10 sm:w-10",
-          ].join(" ")}
-        >
-          <div className="flex h-full w-full items-center justify-center rounded-full bg-zinc-100 text-[9px] font-black text-zinc-500 sm:text-xs">
-            {post.handle.replace("@", "").slice(0, 1).toUpperCase()}
+      <div className="flex items-center justify-between gap-2 px-1 py-2 sm:gap-3 sm:px-2 sm:py-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div
+            className={[
+              "shrink-0 rounded-full p-[2px]",
+              isMain
+                ? "h-9 w-9 bg-gradient-to-br from-fuchsia-400 via-violet-500 to-cyan-400 sm:h-12 sm:w-12"
+                : position === "left"
+                  ? "h-7 w-7 bg-gradient-to-br from-violet-400 to-fuchsia-500 sm:h-10 sm:w-10"
+                  : "h-7 w-7 bg-gradient-to-br from-cyan-400 to-blue-500 sm:h-10 sm:w-10",
+            ].join(" ")}
+          >
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-zinc-100 text-[9px] font-black text-zinc-500 sm:text-xs">
+              {post.handle.replace("@", "").slice(0, 1).toUpperCase()}
+            </div>
+          </div>
+
+          <div className="min-w-0">
+            <p
+              className={[
+                "truncate font-bold text-zinc-950",
+                isMain ? "text-xs sm:text-base" : "text-[10px] sm:text-sm",
+              ].join(" ")}
+            >
+              {post.handle}
+            </p>
+
+            <p className="truncate text-[8px] text-zinc-400 sm:text-xs">
+              {post.time} · Worldwide
+            </p>
           </div>
         </div>
 
-        <div className="min-w-0">
-          <p
-            className={[
-              "truncate font-bold text-zinc-950",
-              isMain ? "text-xs sm:text-base" : "text-[10px] sm:text-sm",
-            ].join(" ")}
-          >
-            {post.handle}
-          </p>
-
-          <p className="truncate text-[8px] text-zinc-400 sm:text-xs">
-            {post.time} · Worldwide
-          </p>
-        </div>
+        {/* Live Bidding War Flare */}
+        <BiddingWarFlare
+          isHot={post.rank <= 2}
+          boostCount={post.boostCount || 0}
+          size="sm"
+        />
       </div>
 
       {/* Image */}
@@ -338,48 +356,78 @@ function RankedPostCard({
         ].join(" ")}
       >
         <div className="flex items-center justify-between gap-2">
-          {post.socialUrl ? (
-            <a
-              href={post.socialUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => {
-                if (post.id) {
-                  void fetch(`/api/posts/${post.id}/profile-click`, {
-                    method: "POST",
-                    keepalive: true,
-                  });
-                }
-              }}
-              aria-label={`Visit ${post.handle}'s social profile`}
-              title="Visit social profile"
-              className="flex h-8 w-8 items-center justify-center text-xl font-black text-cyan-600 transition hover:scale-125 hover:text-cyan-500 sm:h-9 sm:w-9 sm:text-2xl"
-            >
-              ↗{" "}
-              <span className="ml-0.5 text-xs font-bold">
-                {post.profileClickCount ?? 0}
+          <div className="flex items-center gap-1">
+            {post.socialUrl ? (
+              <a
+                href={post.socialUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => {
+                  if (post.id) {
+                    trackProfileVisit(post.id);
+                  }
+                }}
+                aria-label={`Visit ${post.handle}'s social profile`}
+                title="Visit social profile"
+                className="flex h-8 w-8 items-center justify-center text-xl font-black text-cyan-600 transition hover:scale-125 hover:text-cyan-500 sm:h-9 sm:w-9 sm:text-2xl"
+              >
+                ↗{" "}
+                <span className="ml-0.5 text-xs font-bold">
+                  {post.profileClickCount ?? 0}
+                </span>
+              </a>
+            ) : (
+              <span
+                aria-label="No social profile link"
+                title="No social profile link"
+                className="flex h-8 w-8 items-center justify-center text-xl font-black text-zinc-300 sm:h-9 sm:w-9 sm:text-2xl"
+              >
+                ↗
               </span>
-            </a>
-          ) : (
-            <span
-              aria-label="No social profile link"
-              title="No social profile link"
-              className="flex h-8 w-8 items-center justify-center text-xl font-black text-zinc-300 sm:h-9 sm:w-9 sm:text-2xl"
-            >
-              ↗
-            </span>
-          )}
+            )}
 
-          <span
-            className={[
-              "shrink-0 rounded-full bg-zinc-950 font-bold text-white",
-              isMain
-                ? "px-3 py-1.5 text-[9px] sm:px-4 sm:py-2 sm:text-xs"
-                : "px-2.5 py-1.5 text-[9px] sm:px-3 sm:text-xs",
-            ].join(" ")}
-          >
-            #{String(post.rank).padStart(2, "0")} Ranked
-          </span>
+            {post.id && (
+              <>
+                <SharePostButton
+                  postId={post.id}
+                  handle={post.handle}
+                  caption={post.caption}
+                  size="sm"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => onOpenFlex?.(post)}
+                  title="Generate 9:16 Story Flex Card"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-xs font-black text-fuchsia-600 transition hover:scale-110 hover:bg-fuchsia-100 dark:bg-white/10 dark:text-fuchsia-400 sm:h-9 sm:w-9"
+                >
+                  ⚡
+                </button>
+              </>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            {post.id && (
+              <BoostBidButton
+                postId={post.id}
+                handle={post.handle}
+                currentBid={post.bid || 0}
+                variant="badge"
+              />
+            )}
+
+            <span
+              className={[
+                "shrink-0 rounded-full bg-zinc-950 font-bold text-white",
+                isMain
+                  ? "px-3 py-1.5 text-[9px] sm:px-4 sm:py-2 sm:text-xs"
+                  : "px-2.5 py-1.5 text-[9px] sm:px-3 sm:text-xs",
+              ].join(" ")}
+            >
+              #{String(post.rank).padStart(2, "0")} Ranked
+            </span>
+          </div>
         </div>
 
         <p
@@ -401,7 +449,13 @@ function RankedPostCard({
 /*                          TODAY RANKINGS SWIPER                              */
 /* -------------------------------------------------------------------------- */
 
-function TodayRankingsSwiper({ posts }: { posts: RankedPost[] }) {
+function TodayRankingsSwiper({
+  posts,
+  onOpenFlex,
+}: {
+  posts: RankedPost[];
+  onOpenFlex?: (post: RankedPost) => void;
+}) {
   if (!posts.length) {
     return null;
   }
@@ -507,8 +561,26 @@ function TodayRankingsSwiper({ posts }: { posts: RankedPost[] }) {
                     {post.caption || "Today's trending post"}
                   </p>
 
-                  <div className="mt-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                    #{String(index + 1).padStart(2, "0")} Today
+                  <div className="mt-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    <span>#{String(index + 1).padStart(2, "0")} Today</span>
+                    {post.id && (
+                      <div className="flex items-center gap-1">
+                        <SharePostButton
+                          postId={post.id}
+                          handle={post.handle}
+                          caption={post.caption}
+                          size="sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => onOpenFlex?.(post)}
+                          title="Generate 9:16 Story Flex Card"
+                          className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 text-xs font-black text-fuchsia-600 transition hover:scale-110 hover:bg-fuchsia-100 dark:bg-white/10 dark:text-fuchsia-400"
+                        >
+                          ⚡
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </article>
@@ -530,6 +602,9 @@ export default function RankingShowcase() {
 
   const [todayPosts, setTodayPosts] =
     useState<RankedPost[]>([]);
+
+  const [flexTargetPost, setFlexTargetPost] =
+    useState<RankedPost | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -566,6 +641,7 @@ export default function RankingShowcase() {
             imageUrl: post.imageUrl ?? undefined,
             contentRating: post.contentRating ?? "general",
             bid: post.bid ?? 0,
+            boostCount: post.boostCount ?? 0,
             theme: (
               ["sunset", "violet", "ocean"] as const
             )[index % 3],
@@ -620,7 +696,11 @@ export default function RankingShowcase() {
       {/* ================================================================== */}
 
       {visiblePosts.length > 0 && (
-        <section className="relative w-full overflow-visible py-6 sm:py-10 lg:py-14">
+        <section
+          aria-label="All-Time Top Ranked Creators Billboard"
+          className="relative w-full overflow-visible py-6 sm:py-10 lg:py-14"
+        >
+          <h2 className="sr-only">All-Time Top Ranked Creators Billboard</h2>
           {/* Background Atmosphere */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-200/30 blur-3xl sm:h-[600px] sm:w-[600px]" />
 
@@ -633,6 +713,7 @@ export default function RankingShowcase() {
                 <RankedPostCard
                   post={visiblePosts[0]}
                   position="center"
+                  onOpenFlex={(p) => setFlexTargetPost(p)}
                 />
               </div>
             ) : visiblePosts.length === 2 ? (
@@ -640,11 +721,13 @@ export default function RankingShowcase() {
                 <RankedPostCard
                   post={visiblePosts[1]}
                   position="left"
+                  onOpenFlex={(p) => setFlexTargetPost(p)}
                 />
 
                 <RankedPostCard
                   post={visiblePosts[0]}
                   position="center"
+                  onOpenFlex={(p) => setFlexTargetPost(p)}
                 />
               </>
             ) : (
@@ -652,16 +735,19 @@ export default function RankingShowcase() {
                 <RankedPostCard
                   post={visiblePosts[1]}
                   position="left"
+                  onOpenFlex={(p) => setFlexTargetPost(p)}
                 />
 
                 <RankedPostCard
                   post={visiblePosts[0]}
                   position="center"
+                  onOpenFlex={(p) => setFlexTargetPost(p)}
                 />
 
                 <RankedPostCard
                   post={visiblePosts[2]}
                   position="right"
+                  onOpenFlex={(p) => setFlexTargetPost(p)}
                 />
               </>
             )}
@@ -673,7 +759,26 @@ export default function RankingShowcase() {
       {/*                        TODAY'S TOP 10                               */}
       {/* ================================================================== */}
 
-      <TodayRankingsSwiper posts={todayPosts} />
+      <TodayRankingsSwiper
+        posts={todayPosts}
+        onOpenFlex={(p) => setFlexTargetPost(p)}
+      />
+
+      {/* 9:16 Viral Story Flex Card Modal */}
+      {flexTargetPost && flexTargetPost.id && (
+        <FlexCardModal
+          isOpen={!!flexTargetPost}
+          onClose={() => setFlexTargetPost(null)}
+          post={{
+            id: flexTargetPost.id,
+            handle: flexTargetPost.handle,
+            imageUrl: flexTargetPost.imageUrl || null,
+            bid: flexTargetPost.bid || 0,
+            caption: flexTargetPost.caption,
+            rank: flexTargetPost.rank,
+          }}
+        />
+      )}
     </>
   );
 }
