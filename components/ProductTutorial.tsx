@@ -47,7 +47,7 @@ export default function ProductTutorial() {
               ref={videoRef}
               className="h-full w-full object-cover"
               src="/videos/photobid-tutorial.mp4"
-              poster="/images/tutorial-poster.jpg"
+              poster="/images/tutorial-poster.png"
               playsInline
               preload="metadata"
               controls={isPlaying}
