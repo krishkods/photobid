@@ -250,17 +250,22 @@ export function isExpectedDodoPayment(payment: DodoPayment, expected: {
   const metaPostId = getString(metadata, "post_id") ?? getString(metadata, "postId");
   const metaUserId = getString(metadata, "user_id") ?? getString(metadata, "userId");
 
-  // Currency validation
-  if (payment.currency !== expected.currency || payment.currency !== PAYMENT_CURRENCY) {
-    return false;
-  }
+  // Currency validation (case-insensitive and supports settlement currency)
+  const expectedCurr = expected.currency.toUpperCase();
+  const paymentCurr = payment.currency ? payment.currency.toUpperCase() : null;
+  const settlementCurr = payment.settlement_currency ? payment.settlement_currency.toUpperCase() : null;
 
-  // Amount validation (handle tax-inclusive amounts)
-  const totalAmount = payment.total_amount;
-  const tax = typeof payment.tax === "number" ? payment.tax : 0;
-  const baseAmount = totalAmount - tax;
-  const isAmountValid = totalAmount === expected.amountCents || baseAmount === expected.amountCents || (totalAmount >= expected.amountCents && baseAmount === expected.amountCents);
-  if (!isAmountValid) {
+  const currencyMatch =
+    paymentCurr === expectedCurr ||
+    settlementCurr === expectedCurr ||
+    paymentCurr === PAYMENT_CURRENCY;
+
+  if (!currencyMatch) {
+    console.error("Dodo payment currency mismatch:", {
+      expected: expectedCurr,
+      paymentCurrency: paymentCurr,
+      settlementCurrency: settlementCurr,
+    });
     return false;
   }
 
@@ -268,5 +273,42 @@ export function isExpectedDodoPayment(payment: DodoPayment, expected: {
   const hasMatchingMetadata = metaPaymentId === expected.paymentId && metaPostId === expected.postId && metaUserId === expected.userId;
   const hasMatchingSession = Boolean(expected.checkoutSessionId && payment.checkout_session_id && payment.checkout_session_id === expected.checkoutSessionId);
 
-  return hasMatchingMetadata || hasMatchingSession;
+  if (!hasMatchingMetadata && !hasMatchingSession) {
+    console.error("Dodo payment identity mismatch:", {
+      expectedPaymentId: expected.paymentId,
+      metaPaymentId,
+      expectedPostId: expected.postId,
+      metaPostId,
+      expectedUserId: expected.userId,
+      metaUserId,
+      expectedSession: expected.checkoutSessionId,
+      paymentSession: payment.checkout_session_id,
+    });
+    return false;
+  }
+
+  // Amount validation (handle tax-inclusive amounts and merchant discount codes)
+  const totalAmount = payment.total_amount;
+  const tax = typeof payment.tax === "number" ? payment.tax : 0;
+  const baseAmount = totalAmount - tax;
+  const hasDiscounts = Array.isArray(payment.discounts) && payment.discounts.length > 0;
+
+  const isAmountValid =
+    totalAmount === expected.amountCents ||
+    baseAmount === expected.amountCents ||
+    (totalAmount >= expected.amountCents && baseAmount === expected.amountCents) ||
+    (hasDiscounts && totalAmount <= expected.amountCents); // Discount coupon legitimately lowers total amount
+
+  if (!isAmountValid) {
+    console.error("Dodo payment amount mismatch:", {
+      expected: expected.amountCents,
+      totalAmount,
+      baseAmount,
+      tax,
+      hasDiscounts,
+    });
+    return false;
+  }
+
+  return true;
 }
