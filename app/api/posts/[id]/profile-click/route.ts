@@ -127,7 +127,6 @@ if (isOwner) {
     isOwner: true,
   });
 }
-
     /**
      * Generate visitor identity.
      *
