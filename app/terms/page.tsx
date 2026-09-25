@@ -541,15 +541,12 @@ export default function TermsPage() {
           </div>
 
           <div className="mt-12 border-t border-zinc-100 pt-8">
-            <p className="text-sm leading-6 text-zinc-500">
-              Questions about these Terms? Contact Photobid.space through the
-              official support channel provided on the platform.
-            </p>
-
-            <p className="mt-3 text-xs leading-6 text-zinc-400">
-              Before publishing this page, replace the support instruction with
-              an actual monitored legal or support email address or verified
-              contact form.
+              <p className="text-sm leading-6 text-zinc-500">
+              Questions about these Terms? Contact us at <a href="mailto:space.photobid@gmail.com" className="underline">
+                space.photobid@gmail.com
+              </a>
+              through your registered account email or the official X
+              channel provided on Photobid.space.
             </p>
           </div>
         </article>

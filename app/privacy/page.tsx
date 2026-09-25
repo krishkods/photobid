@@ -455,16 +455,13 @@ export default function PrivacyPage() {
 
           <div className="mt-12 border-t border-zinc-100 pt-8">
             <p className="text-sm leading-6 text-zinc-500">
-              Privacy questions or data requests? Contact the service operator
-              through your registered account email or the official support
+              Privacy questions or data requests? Contact us at <a href="mailto:space.photobid@gmail.com" className="underline">
+                space.photobid@gmail.com
+              </a>
+              through your registered account email or the official X
               channel provided on Photobid.space.
             </p>
 
-            <p className="mt-3 text-xs leading-6 text-zinc-400">
-              Before publishing this page, replace the contact instruction
-              above with an actual monitored privacy email address or verified
-              contact form.
-            </p>
           </div>
         </article>
       </div>

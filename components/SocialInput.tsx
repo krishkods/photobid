@@ -419,7 +419,17 @@ export default function SocialInput() {
   );
 
   return (
-    <section className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 lg:px-10">
+    <section className="relative z-10 mx-auto w-full max-w-7xl px-3 pb-16 sm:px-5 sm:pb-24 lg:px-10">
+
+      <style jsx>{`
+        .scrollbar-none {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .scrollbar-none::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
 
       {/* Ambient Section Glow */}
 
@@ -427,7 +437,7 @@ export default function SocialInput() {
 
       {/* Search */}
 
-      <div className="relative mb-16">
+      <div className="relative mb-10 sm:mb-14 lg:mb-16">
 
         <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
 
@@ -457,10 +467,10 @@ export default function SocialInput() {
             setPage(1);
             setQuery(search.replace(/^@/, ""));
           }}
-          className="group flex items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white/80 p-2 shadow-sm backdrop-blur-xl transition focus-within:border-fuchsia-400 focus-within:shadow-lg focus-within:shadow-fuchsia-500/5 dark:border-white/10 dark:bg-white/[0.04]"
+          className="group mx-auto flex w-full min-w-0 items-center gap-1.5 rounded-2xl border border-zinc-200/80 bg-white/85 p-1.5 shadow-sm backdrop-blur-xl transition focus-within:border-fuchsia-400 focus-within:shadow-lg focus-within:shadow-fuchsia-500/5 sm:gap-2 sm:p-2 dark:border-white/10 dark:bg-white/[0.04]"
         >
 
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-lg text-zinc-500 dark:bg-white/[0.06] dark:text-zinc-300">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-base text-zinc-500 sm:h-11 sm:w-11 sm:text-lg dark:bg-white/[0.06] dark:text-zinc-300">
             ⌕
           </div>
 
@@ -468,7 +478,7 @@ export default function SocialInput() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by @handle..."
-            className="w-full bg-transparent text-sm outline-none placeholder:text-zinc-400"
+            className="min-w-0 w-full bg-transparent px-1 text-xs outline-none placeholder:text-zinc-400 sm:px-0 sm:text-sm"
           />
 
           {search && (
@@ -487,7 +497,7 @@ export default function SocialInput() {
 
           <button
             type="submit"
-            className="rounded-xl bg-zinc-950 px-5 py-3 text-xs font-bold text-white transition hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="shrink-0 rounded-xl bg-zinc-950 px-3 py-2.5 text-[11px] font-bold text-white transition hover:bg-fuchsia-500 sm:px-4 sm:py-3 sm:text-xs dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             Search
           </button>
@@ -495,12 +505,12 @@ export default function SocialInput() {
         </form>
 
        {/* Discovery controls */}
-<div className="mt-5 space-y-4">
+<div className="mt-4 space-y-3 sm:mt-5 sm:space-y-4">
 
   {/* Ranking selector */}
   <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
 
-    <div className="flex items-center gap-2">
+    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
       <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-fuchsia-500/10 text-sm text-fuchsia-500">
         ✦
       </span>
@@ -521,7 +531,7 @@ export default function SocialInput() {
   </div>
 
   <div
-    className="flex w-full gap-1 overflow-x-auto rounded-2xl border border-zinc-200/80 bg-zinc-100/70 p-1 dark:border-white/[0.08] dark:bg-white/[0.035]"
+    className="scrollbar-none mx-auto flex w-full max-w-full gap-1 overflow-x-auto rounded-2xl border border-zinc-200/80 bg-zinc-100/70 p-1 snap-x snap-mandatory dark:border-white/[0.08] dark:bg-white/[0.035]"
     aria-label="Ranking period"
   >
     {[
@@ -543,7 +553,7 @@ export default function SocialInput() {
           );
           setPage(1);
         }}
-        className={`group flex min-w-max flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[11px] font-extrabold transition-all duration-300 ${
+        className={`group flex min-w-[118px] flex-1 snap-start items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-[10px] font-extrabold transition-all duration-300 sm:min-w-0 sm:px-3 sm:text-[11px] ${
           ranking === item.id
             ? "bg-white text-zinc-950 shadow-sm ring-1 ring-zinc-200/60 dark:bg-white/[0.13] dark:text-white dark:ring-white/[0.08]"
             : "text-zinc-500 hover:bg-white/60 hover:text-zinc-900 dark:text-zinc-500 dark:hover:bg-white/[0.06] dark:hover:text-white"
@@ -577,7 +587,7 @@ export default function SocialInput() {
     </div>
 
     <div
-      className="scrollbar-none flex items-center gap-2 overflow-x-auto pb-1"
+      className="scrollbar-none mx-auto flex items-center justify-start gap-2 overflow-x-auto pb-1 snap-x snap-mandatory"
       aria-label="Filter by category"
     >
       {/* All categories */}
@@ -634,14 +644,14 @@ export default function SocialInput() {
 
       <div
         id="gallery"
-        className="grid gap-10 lg:grid-cols-[1fr_260px]"
+        className="grid gap-7 md:gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10"
       >
 
         {/* Gallery */}
 
         <div className="relative">
   {/* ================= HEADER ================= */}
-  <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end">
     <div>
       <div className="mb-3 flex items-center gap-2">
         <span className="h-2 w-2 animate-pulse rounded-full bg-fuchsia-500" />
@@ -651,11 +661,11 @@ export default function SocialInput() {
         </p>
       </div>
 
-      <h2 className="text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+      <h2 className="text-[2rem] font-black leading-none tracking-[-0.05em] sm:text-4xl">
         The spotlight<span className="text-fuchsia-500">.</span>
       </h2>
 
-      <p className="mt-2 max-w-md text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+      <p className="mt-2 max-w-md text-xs leading-5 text-zinc-500 sm:text-sm sm:leading-6 dark:text-zinc-400">
         Discover the images making waves across the community.
       </p>
     </div>
@@ -668,13 +678,13 @@ export default function SocialInput() {
 
   {/* ================= LOADING STATE ================= */}
   {loading ? (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="mx-auto grid w-full max-w-[760px] grid-cols-1 gap-4 sm:gap-5 md:max-w-none md:grid-cols-2 md:gap-6">
       {[1, 2, 3, 4].map((item) => (
         <div
           key={item}
-          className="overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white/70 dark:border-white/[0.08] dark:bg-white/[0.035]"
+          className="overflow-hidden rounded-[1.5rem] border border-zinc-200/70 bg-white/70 sm:rounded-[2rem] dark:border-white/[0.08] dark:bg-white/[0.035]"
         >
-          <div className="h-[380px] animate-pulse bg-zinc-200 dark:bg-white/[0.06]" />
+          <div className="h-[280px] animate-pulse bg-zinc-200 sm:h-[380px] dark:bg-white/[0.06]" />
 
           <div className="space-y-4 p-5">
             <div className="h-4 w-1/3 animate-pulse rounded-full bg-zinc-200 dark:bg-white/[0.08]" />
@@ -690,21 +700,21 @@ export default function SocialInput() {
     </div>
   ) : posts.length > 0 ? (
     /* ================= HORIZONTAL CARD GRID ================= */
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="mx-auto grid w-full max-w-[760px] grid-cols-1 gap-4 sm:gap-5 md:max-w-none md:grid-cols-2 md:gap-6">
       {posts.map((post, index) => {
         const rank = (page - 1) * POSTS_PER_PAGE + index + 1;
 
         return (
           <article
             key={post.id}
-            className="group relative flex w-full flex-col overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white/85 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-fuchsia-300 hover:shadow-2xl hover:shadow-fuchsia-500/[0.08] dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-fuchsia-500/30"
+            className="group relative flex w-full min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-zinc-200/70 bg-white/90 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-fuchsia-300 hover:shadow-2xl hover:shadow-fuchsia-500/[0.08] sm:rounded-[2rem] dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-fuchsia-500/30"
           >
             {/* ================= IMAGE SECTION ================= */}
           {/* ================= IMAGE SECTION ================= */}
-<div className="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden bg-zinc-100 p-4 dark:bg-zinc-900 sm:min-h-[380px] sm:p-6">
+<div className="relative mx-auto flex min-h-[220px] w-full items-center justify-center overflow-hidden bg-zinc-100 p-2 dark:bg-zinc-900 sm:min-h-[300px] sm:p-4 md:min-h-[380px] md:p-6">
   {/* Random Decorative SVG Diagram */}
   <div
-    className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-fuchsia-500/[0.13] transition duration-700 group-hover:rotate-6 group-hover:scale-110"
+    className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-fuchsia-500/[0.13] transition duration-700 sm:p-6 group-hover:rotate-6 group-hover:scale-110"
     style={{
       transform: `rotate(${(index % 5) * 4 - 8}deg)`,
     }}
@@ -716,23 +726,23 @@ export default function SocialInput() {
   <div className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-fuchsia-500/[0.08]" />
 
   {/* Rank Badge */}
-  <div className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full border border-white/20 bg-black/65 px-3 py-2 text-white shadow-lg backdrop-blur-xl">
-    <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/60">
+  <div className="absolute left-2 top-2 z-20 flex items-center gap-1 rounded-full border border-white/20 bg-black/65 px-2 py-1 text-white shadow-lg backdrop-blur-xl sm:left-3 sm:top-3 sm:gap-1.5 sm:px-2.5 sm:py-1.5 md:left-4 md:top-4 md:gap-2 md:px-3 md:py-2">
+    <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-white/60 sm:text-[9px] md:text-[9px] md:tracking-[0.18em]">
       Rank
     </span>
 
-    <span className="text-sm font-black text-fuchsia-300">
+    <span className="text-xs font-black text-fuchsia-300 sm:text-sm">
       #{rank}
     </span>
   </div>
 
   {/* Bid Badge */}
-  <div className="absolute right-4 top-4 z-20 rounded-full bg-white/95 px-3 py-2 text-[10px] font-black text-fuchsia-600 shadow-lg backdrop-blur-xl dark:bg-zinc-950/90 dark:text-fuchsia-300">
+  <div className="absolute right-2 top-2 z-20 rounded-full bg-white/95 px-2 py-1.5 text-[8px] font-black text-fuchsia-600 shadow-lg backdrop-blur-xl sm:right-3 sm:top-3 sm:px-3 sm:py-2 sm:text-[10px] md:right-4 md:top-4 dark:bg-zinc-950/90 dark:text-fuchsia-300">
     {money.format(post.bid)} BID
   </div>
 
   {/* Image */}
-  <div className="relative z-10 flex min-h-[240px] max-h-[500px] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-[1.5rem] shadow-2xl shadow-black/10 ring-1 ring-black/5 dark:ring-white/10">
+  <div className="relative z-10 flex min-h-[170px] max-h-[500px] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-[1rem] shadow-2xl shadow-black/10 ring-1 ring-black/5 sm:min-h-[220px] sm:rounded-[1.5rem] md:min-h-[240px] dark:ring-white/10">
     <AgeGatedImage
       postId={post.id}
       imageUrl={post.imageUrl}
@@ -744,13 +754,13 @@ export default function SocialInput() {
   </div>
 
   {/* Bottom Labels */}
-  <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between">
-    <div className="flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-xl">
+  <div className="pointer-events-none absolute bottom-2 left-2 right-2 z-20 flex items-center justify-between gap-1.5 sm:bottom-3 sm:left-3 sm:right-3 md:bottom-4 md:left-4 md:right-4">
+    <div className="flex min-w-0 items-center gap-1.5 rounded-full bg-black/60 px-2 py-1 text-[9px] font-semibold text-white backdrop-blur-xl sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[10px]">
       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
       {post.category || "Spotlight"}
     </div>
     {(post.profileClickCount ?? 0) > 0 && (
-      <div className="flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-semibold text-white/90 backdrop-blur-xl">
+      <div className="flex shrink-0 items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[9px] font-semibold text-white/90 backdrop-blur-xl sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[10px]">
         <span>👁</span>
         <span>{post.profileClickCount} visit{post.profileClickCount === 1 ? "" : "s"}</span>
       </div>
@@ -759,7 +769,7 @@ export default function SocialInput() {
 </div>
 
             {/* ================= CARD CONTENT ================= */}
-            <div className="relative flex flex-1 flex-col p-5 sm:p-6">
+            <div className="relative flex flex-1 flex-col p-4 sm:p-5 md:p-6">
               {/* Decorative SVG */}
               <svg
                 className="pointer-events-none absolute bottom-0 right-0 h-28 w-28 text-fuchsia-500/[0.05]"
@@ -775,25 +785,25 @@ export default function SocialInput() {
               </svg>
 
               {/* Creator Section */}
-              <div className="relative flex items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-violet-600 text-sm font-black text-white shadow-lg shadow-fuchsia-500/20">
+              <div className="relative flex flex-wrap items-center justify-between gap-3 sm:gap-3">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-violet-600 text-xs font-black text-white shadow-lg shadow-fuchsia-500/20 sm:h-11 sm:w-11 sm:text-sm">
                     {post.handle?.slice(0, 1)?.toUpperCase() || "U"}
                   </div>
 
                   <div className="min-w-0">
-                    <Link href={`/post/${post.id}`} target="_blank" rel="noreferrer" className="block truncate text-sm font-black tracking-tight text-zinc-950 hover:text-fuchsia-500 dark:text-white">
+                    <Link href={`/post/${post.id}`} target="_blank" rel="noreferrer" className="block max-w-[120px] truncate text-xs font-black tracking-tight text-zinc-950 hover:text-fuchsia-500 dark:text-white sm:max-w-[180px] sm:text-sm">
                       @{post.handle || "anonymous"}
                     </Link>
 
-                    <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.15em] text-zinc-400">
+                    <p className="mt-0.5 text-[8px] font-medium uppercase tracking-[0.1em] text-zinc-400 sm:text-[10px] sm:tracking-[0.15em]">
                       Featured creator
                     </p>
                   </div>
                 </div>
 
                 {/* Action buttons (Share & Social link) */}
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                   <SharePostButton
                     postId={post.id}
                     handle={post.handle}
@@ -819,7 +829,7 @@ export default function SocialInput() {
                           );
                         }
                       }}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:text-zinc-400 dark:hover:bg-fuchsia-500/10"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:text-zinc-400 dark:hover:bg-fuchsia-500/10 sm:h-10 sm:w-10"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -840,24 +850,24 @@ export default function SocialInput() {
               </div>
 
               {/* Caption */}
-              <p className="relative mt-5 text-sm leading-7 text-zinc-600 dark:text-zinc-300">
+              <p className="relative mt-3 break-words text-xs leading-5 text-zinc-600 sm:mt-4 sm:text-sm sm:leading-6 md:mt-5 md:leading-7 dark:text-zinc-300">
                 {post.caption || "A moment worth discovering."}
               </p>
 
               {/* Bid Information */}
-              <div className="relative mt-5 rounded-2xl border border-fuchsia-100 bg-fuchsia-50/70 p-4 dark:border-fuchsia-500/10 dark:bg-fuchsia-500/[0.06]">
+              <div className="relative mt-4 rounded-2xl border border-fuchsia-100 bg-fuchsia-50/70 p-3.5 dark:border-fuchsia-500/10 dark:bg-fuchsia-500/[0.06] sm:mt-4 sm:p-4 md:mt-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-500">
                       Current bid
                     </p>
 
-                    <p className="mt-1 text-2xl font-black tracking-tight text-zinc-950 dark:text-white">
+                    <p className="mt-1 text-xl font-black tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
                       {money.format(post.bid)}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                     {(post.boostCount || 0) > 0 && (
                       <BiddingWarFlare boostCount={post.boostCount} size="sm" />
                     )}
@@ -874,7 +884,7 @@ export default function SocialInput() {
               </div>
 
               {/* Actions */}
-              <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-white/[0.08]">
+              <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3 dark:border-white/[0.08] sm:mt-auto sm:gap-3 sm:pt-4">
                 <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                   <svg
                     className="h-4 w-4"
@@ -890,7 +900,7 @@ export default function SocialInput() {
                   Community spotlight
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                   <SharePostButton
                     postId={post.id}
                     handle={post.handle}
@@ -952,11 +962,11 @@ export default function SocialInput() {
   )}
 
   {/* ================= PAGINATION ================= */}
-  <div className="mt-8 flex items-center justify-between border-t border-zinc-200/70 pt-6 dark:border-white/10">
+  <div className="mt-7 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-5 dark:border-white/10 sm:mt-8 sm:pt-6">
     <button
       onClick={() => setPage((p) => Math.max(1, p - 1))}
       disabled={page === 1 || loading}
-      className="group flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2.5 text-xs font-bold transition hover:border-fuchsia-400 hover:text-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-30 dark:border-white/10"
+      className="group flex min-w-0 items-center justify-center gap-1.5 rounded-full border border-zinc-200 px-3 py-2.5 text-[11px] font-bold transition hover:border-fuchsia-400 hover:text-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-30 sm:gap-2 sm:px-4 sm:text-xs dark:border-white/10"
     >
       <span className="transition-transform group-hover:-translate-x-0.5">
         ←
@@ -965,7 +975,7 @@ export default function SocialInput() {
       Previous
     </button>
 
-    <div className="flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-xs font-bold text-zinc-500 dark:bg-white/[0.05] dark:text-zinc-400">
+    <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-2 text-[11px] font-bold text-zinc-500 sm:gap-2 sm:px-4 sm:text-xs dark:bg-white/[0.05] dark:text-zinc-400">
       <span className="text-fuchsia-500">{page}</span>
       <span>/</span>
       <span>{pageCount}</span>
@@ -974,7 +984,7 @@ export default function SocialInput() {
     <button
       onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
       disabled={page === pageCount || loading}
-      className="group flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2.5 text-xs font-bold transition hover:border-fuchsia-400 hover:text-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-30 dark:border-white/10"
+      className="group flex min-w-0 items-center justify-center gap-1.5 rounded-full border border-zinc-200 px-3 py-2.5 text-[11px] font-bold transition hover:border-fuchsia-400 hover:text-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-30 sm:gap-2 sm:px-4 sm:text-xs dark:border-white/10"
     >
       Next
 
@@ -993,7 +1003,7 @@ export default function SocialInput() {
 
       <div
         id="create"
-        className="relative mt-24 scroll-mt-24 overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.035] sm:p-10"
+        className="relative mt-16 scroll-mt-20 overflow-hidden rounded-[1.5rem] border border-zinc-200/80 bg-white/85 p-4 shadow-sm backdrop-blur-xl sm:mt-20 sm:rounded-[2rem] sm:p-7 md:p-10 dark:border-white/10 dark:bg-white/[0.035]"
       >
 
         {/* Studio Glow */}
@@ -1018,7 +1028,7 @@ export default function SocialInput() {
 
               </div>
 
-              <h2 className="text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+              <h2 className="text-[2rem] font-black leading-none tracking-[-0.05em] sm:text-4xl">
                 Claim your spotlight.
               </h2>
 
@@ -1033,7 +1043,7 @@ export default function SocialInput() {
 
           {/* Form */}
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[0.8fr_1fr]">
+          <div className="mt-6 grid min-w-0 gap-5 sm:mt-10 sm:gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]">
 
             {/* Image Upload */}
 
@@ -1045,7 +1055,7 @@ export default function SocialInput() {
 
               <label
                 htmlFor="image-upload"
-                className="group relative flex aspect-[4/3] cursor-pointer items-center justify-center overflow-hidden rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 transition hover:border-fuchsia-400 dark:border-white/15 dark:bg-white/[0.02]"
+                className="group relative flex aspect-[4/3] min-h-[210px] w-full min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 transition hover:border-fuchsia-400 active:scale-[0.995] sm:min-h-0 sm:rounded-3xl dark:border-white/15 dark:bg-white/[0.02]"
               >
 
                 {preview ? (
@@ -1054,12 +1064,12 @@ export default function SocialInput() {
                     <img
                       src={preview}
                       alt="Upload preview"
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-contain bg-zinc-100 p-1 transition duration-500 group-hover:scale-[1.02] sm:object-cover sm:p-0 dark:bg-zinc-950"
                     />
 
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition group-hover:bg-black/30">
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/10 transition sm:bg-black/0 sm:group-hover:bg-black/30">
 
-                      <span className="rounded-full bg-white/90 px-5 py-3 text-xs font-bold text-zinc-900 opacity-0 shadow-xl transition group-hover:opacity-100">
+                      <span className="rounded-full bg-white/95 px-4 py-2.5 text-[11px] font-bold text-zinc-900 shadow-xl transition sm:px-5 sm:py-3 sm:text-xs sm:opacity-0 sm:group-hover:opacity-100">
                         Change image
                       </span>
 
@@ -1068,21 +1078,21 @@ export default function SocialInput() {
 
                 ) : (
 
-                  <div className="px-6 text-center">
+                  <div className="w-full px-4 text-center sm:px-6">
 
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/10 to-cyan-500/10 text-2xl transition group-hover:scale-110">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/10 to-cyan-500/10 text-xl transition group-hover:scale-110 sm:h-16 sm:w-16 sm:text-2xl">
                       ⌁
                     </div>
 
-                    <p className="mt-5 text-sm font-bold">
+                    <p className="mt-4 text-sm font-bold sm:mt-5">
                       Drop your moment here
                     </p>
 
-                    <p className="mt-2 text-xs text-zinc-400">
+                    <p className="mt-2 text-[11px] leading-5 text-zinc-400 sm:text-xs">
                       PNG, JPG or WEBP
                     </p>
 
-                    <p className="mt-4 text-[10px] font-medium uppercase tracking-widest text-fuchsia-500">
+                    <p className="mt-3 text-[9px] font-medium uppercase tracking-[0.16em] text-fuchsia-500 sm:mt-4 sm:text-[10px] sm:tracking-widest">
                       Browse files ↗
                     </p>
 
@@ -1100,20 +1110,20 @@ export default function SocialInput() {
                 className="hidden"
               />
 
-              <p className="mt-3 text-[10px] leading-5 text-zinc-400">
+              <p className="mt-3 text-[10px] leading-5 text-zinc-400 sm:text-[10px]">
                 Recommended: a high-quality image that represents you.
               </p>
-              <p className="mt-2 text-[10px] leading-5 text-zinc-500">
+              <p className="mt-2 text-[10px] leading-5 text-zinc-500 sm:leading-5">
                 By uploading, you agree to our <Link href="/terms" className="underline hover:text-fuchsia-500">Terms</Link>, <Link href="/content-policy" className="underline hover:text-fuchsia-500">Content Policy</Link>, <Link href="/community-guidelines" className="underline hover:text-fuchsia-500">Community Guidelines</Link>, and <Link href="/privacy" className="underline hover:text-fuchsia-500">Privacy Policy</Link>.
               </p>
 
               {compressionProgress !== null && (
-                <div className="mt-4" aria-live="polite">
-                  <div className="mb-2 flex justify-between text-[10px] font-bold uppercase tracking-widest text-fuchsia-500">
+                <div className="mt-4 rounded-xl border border-fuchsia-100/80 bg-fuchsia-50/50 p-3 dark:border-fuchsia-500/10 dark:bg-fuchsia-500/[0.04]" aria-live="polite">
+                  <div className="mb-2 flex items-center justify-between gap-3 text-[9px] font-bold uppercase tracking-[0.12em] text-fuchsia-500 sm:text-[10px] sm:tracking-widest">
                     <span>Optimizing image</span>
                     <span>{Math.round(compressionProgress)}%</span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
                     <div
                       className="h-full rounded-full bg-fuchsia-500 transition-[width] duration-150"
                       style={{ width: `${compressionProgress}%` }}
@@ -1126,7 +1136,7 @@ export default function SocialInput() {
 
             {/* Details */}
 
-            <div className="flex flex-col gap-5">
+            <div className="flex min-w-0 flex-col gap-5">
 
               {/* Handle */}
 
@@ -1136,7 +1146,7 @@ export default function SocialInput() {
                   Social handle
                 </label>
 
-                <div className="flex items-center rounded-2xl border border-zinc-200 bg-white px-4 transition focus-within:border-fuchsia-400 dark:border-white/10 dark:bg-white/[0.025]">
+                <div className="flex min-w-0 items-center rounded-2xl border border-zinc-200 bg-white px-3 transition focus-within:border-fuchsia-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]">
 
                   <span className="text-sm text-zinc-400">
                     @
@@ -1146,12 +1156,12 @@ export default function SocialInput() {
                     value={handle}
                     onChange={(e) => setHandle(e.target.value)}
                     placeholder="yourhandle"
-                    className="w-full bg-transparent px-2 py-4 text-sm outline-none placeholder:text-zinc-400"
+                    className="min-w-0 w-full bg-transparent px-2 py-3.5 text-sm outline-none placeholder:text-zinc-400 sm:py-4"
                   />
 
                 </div>
 
-                <input value={socialUrl} onChange={(event) => setSocialUrl(event.target.value)} type="url" placeholder="https://social.example/yourhandle" className="mt-2 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-400 dark:border-white/10 dark:bg-white/[0.025]" aria-label="Social media profile link" />
+                <input value={socialUrl} onChange={(event) => setSocialUrl(event.target.value)} type="url" placeholder="https://social.example/yourhandle" className="mt-2 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-sm outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]" aria-label="Social media profile link" />
 
               </div>
 
@@ -1177,7 +1187,7 @@ export default function SocialInput() {
                   maxLength={500}
                   rows={4}
                   placeholder="What's on your mind?"
-                  className="w-full resize-none rounded-2xl border border-zinc-200 bg-white p-4 text-sm leading-6 outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-400 dark:border-white/10 dark:bg-white/[0.025]"
+                  className="w-full resize-none rounded-2xl border border-zinc-200 bg-white p-3.5 text-sm leading-6 outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-400 sm:p-4 dark:border-white/10 dark:bg-white/[0.025]"
                 />
 
               </div>
@@ -1194,7 +1204,7 @@ export default function SocialInput() {
                       key={cat}
                       type="button"
                       onClick={() => setUploadCategory(cat)}
-                      className={`rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition ${
+                      className={`min-w-0 rounded-xl border px-2 py-2.5 text-center text-[10px] font-bold leading-tight transition sm:px-3 sm:py-2.5 sm:text-xs ${
                         uploadCategory === cat
                           ? "border-fuchsia-500 bg-fuchsia-50 text-fuchsia-600 shadow-sm dark:bg-fuchsia-500/10 dark:text-fuchsia-300"
                           : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-white/10 dark:bg-white/[0.025] dark:text-zinc-400 dark:hover:text-white"
@@ -1214,7 +1224,7 @@ export default function SocialInput() {
                   Your opening bid
                 </label>
 
-                <div className="flex items-center rounded-2xl border border-zinc-200 bg-white px-4 transition focus-within:border-fuchsia-400 dark:border-white/10 dark:bg-white/[0.025]">
+                <div className="flex min-w-0 items-center rounded-2xl border border-zinc-200 bg-white px-3 transition focus-within:border-fuchsia-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]">
 
                   <span className="text-lg font-bold text-zinc-400">
                     $
@@ -1226,7 +1236,7 @@ export default function SocialInput() {
                     step="0.01"
                     value={bid}
                     onChange={(e) => setBid(e.target.value)}
-                    className="w-full bg-transparent px-3 py-4 text-lg font-black outline-none"
+                    className="min-w-0 w-full bg-transparent px-2 py-3.5 text-lg font-black outline-none sm:px-3 sm:py-4"
                     aria-label="Bid amount"
                   />
 
@@ -1269,7 +1279,7 @@ export default function SocialInput() {
               <button
                 onClick={publish}
                 disabled={publishing || compressionProgress !== null || (contentRating === "nsfw" && !nsfwConfirmed)}
-                className="group mt-auto flex items-center justify-center gap-3 rounded-2xl bg-zinc-950 py-4 text-sm font-bold text-white shadow-xl shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                className="group mt-auto flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 px-4 py-3.5 text-xs font-bold text-white shadow-xl shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-60 sm:gap-3 sm:py-4 sm:text-sm dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
 
                 {publishing ? (
@@ -1318,13 +1328,13 @@ export default function SocialInput() {
       </div>
 
       {showAuthPrompt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/45 px-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title">
-          <div className="w-full max-w-md rounded-[2rem] border border-white/60 bg-white p-7 shadow-2xl dark:border-white/10 dark:bg-zinc-900 sm:p-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-zinc-950/45 p-3 backdrop-blur-sm sm:p-5" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title">
+          <div className="my-auto w-full max-w-md rounded-[1.5rem] border border-white/60 bg-white p-5 shadow-2xl sm:rounded-[2rem] sm:p-8 dark:border-white/10 dark:bg-zinc-900">
             <button type="button" onClick={() => setShowAuthPrompt(false)} className="float-right -mr-1 -mt-1 h-8 w-8 rounded-full text-lg text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-white/10 dark:hover:text-white" aria-label="Close">×</button>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">Almost there</p>
             <h2 id="auth-prompt-title" className="mt-3 text-3xl font-black tracking-[-0.05em]">Sign in to publish</h2>
             <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">Create an account or log in to publish your post. We’ll bring you straight back to this form afterwards.</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-7 sm:grid-cols-2 sm:gap-3">
               <Link href="/signup?next=%2F%23create" className="flex-1 rounded-full bg-zinc-950 px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950">Create account</Link>
               <Link href="/login?next=%2F%23create" className="flex-1 rounded-full border border-zinc-200 px-5 py-3 text-center text-sm font-bold transition hover:border-fuchsia-400 dark:border-white/15">Log in</Link>
             </div>
