@@ -116,7 +116,7 @@ export default function BoostBidModal({
             </span>
             <div>
               <h3 className="text-lg font-black tracking-tight text-zinc-950 dark:text-white">
-                {isOwner ? "Boost Your Post Bid" : `Boost @${handle}'s Post`}
+                {isOwner ? "Boost Your Post Bid" : `Boost ${handle}'s Post`}
               </h3>
               <p className="text-[11px] font-semibold text-zinc-400">
                 Add to the existing bid to climb higher on the Billboard
