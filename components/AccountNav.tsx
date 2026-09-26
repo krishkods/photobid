@@ -21,12 +21,12 @@ export default function AccountNav() {
     return () => { active = false; };
   }, []);
 
-  if (!loaded) return <div className="h-10 w-[156px]" aria-hidden="true" />;
+  if (!loaded) return <div className="h-10 w-[10px]" aria-hidden="true" />;
 
   if (!user) {
     return <>
-      <Link href="/login" className="hidden px-3 text-sm font-semibold sm:block">Log in</Link>
-      <Link href="/signup" className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">Create account</Link>
+      <Link href="/login" className="px-3 text-sm font-semibold sm:block">Log in</Link>
+      {/* <Link href="/signup" className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">Create account</Link> */}
     </>;
   }
 

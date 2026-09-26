@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-allowedDevOrigins: ['47f9-2401-4900-82b7-ba6a-14c9-be34-7635-a719.ngrok-free.app'],
+allowedDevOrigins: ['47f9-2401-4900-82b7-ba6a-14c9-be34-7635-a719.ngrok-free.app', '10.180.155.127'],
 
   images: {
     remotePatterns: [
