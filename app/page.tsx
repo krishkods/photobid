@@ -12,9 +12,13 @@ import DethroneTicker from "@/components/DethroneTicker";
 import MidnightCountdown from "@/components/MidnightCountdown";
 import AttentionCalculator from "@/components/AttentionCalculator";
 import CategoryMonopolyShowcase from "@/components/CategoryMonopolyShowcase";
+import CreatorStudio from "@/components/CreatorStudio";
+import CreatorStudioFloatingButton from "@/components/CreatorStudioFloatingButton";
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
+
+  const [creatorStudioOpen, setCreatorStudioOpen] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -33,6 +37,13 @@ export default function Home() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#fafafa] text-zinc-950 transition-colors duration-500 dark:bg-[#08080a] dark:text-white">
 
+
+       <CreatorStudio
+  open={creatorStudioOpen}
+  onClose={() => setCreatorStudioOpen(false)}
+/>
+
+
       {/* Ambient Background */}
 
       <div className="pointer-events-none absolute -left-40 -top-40 h-[550px] w-[550px] rounded-full bg-fuchsia-300/20 blur-[140px] dark:bg-fuchsia-700/10" />
@@ -48,13 +59,9 @@ export default function Home() {
       {/* Navbar */}
 
       <nav className="relative z-20 mx-auto flex max-w-7xl items-center justify-between border-b border-zinc-200/60 px-6 py-5 dark:border-white/[0.07] lg:px-10">
-
         {/* Logo */}
 
-        <Link
-          href="/"
-          className="text-2xl font-black tracking-[-0.06em]"
-        >
+        <Link href="/" className="text-2xl font-black tracking-[-0.06em]">
           <Image
             src="/photobid.png"
             alt="Logo"
@@ -68,18 +75,11 @@ export default function Home() {
         {/* Desktop Links */}
 
         <div className="hidden items-center gap-8 text-sm font-medium text-zinc-500 dark:text-zinc-400 md:flex">
-
-          <Link
-            href="/"
-            className="text-zinc-950 dark:text-white"
-          >
+          <Link href="/" className="text-zinc-950 dark:text-white">
             Home
           </Link>
 
-          <Link
-            href="#gallery"
-            className="transition hover:text-fuchsia-500"
-          >
+          <Link href="#gallery" className="transition hover:text-fuchsia-500">
             Gallery
           </Link>
 
@@ -89,13 +89,11 @@ export default function Home() {
           >
             How it works
           </Link>
-
         </div>
 
         {/* Actions */}
 
         <div className="flex items-center gap-3">
-
           <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label="Toggle colour theme"
@@ -105,19 +103,15 @@ export default function Home() {
           </button>
 
           <AccountNav />
-
         </div>
-
       </nav>
 
       {/* Hero */}
 
       <section className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-2 pt-12 sm:px-6 sm:pt-16 lg:px-10 lg:pb-4 lg:pt-6">
-
         {/* Compact Hero Content */}
 
         <div className="mx-auto mb-5 max-w-xl text-center sm:mb-7 lg:mb-8">
-
           {/* Status */}
 
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/70 px-3 py-1.5 text-[9px] font-semibold tracking-wide text-zinc-600 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 sm:text-[10px]">
@@ -150,13 +144,15 @@ export default function Home() {
           {/* Buttons */}
 
           <div className="mt-4 flex flex-wrap justify-center gap-2">
+      
 
-            <Link
-              href="#create"
+            <button
+              type="button"
+              onClick={() => setCreatorStudioOpen(true)}
               className="rounded-full bg-zinc-950 px-4 py-2.5 text-[11px] font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 sm:px-5 sm:py-3 sm:text-xs"
             >
               Publish your post ↗
-            </Link>
+            </button>
 
             <Link
               href="#gallery"
@@ -164,13 +160,11 @@ export default function Home() {
             >
               Explore gallery
             </Link>
-
           </div>
 
           {/* Compact Stats */}
 
           <div className="mt-4 flex items-center justify-center gap-6 border-t border-zinc-200/70 pt-3 dark:border-white/10 sm:gap-8">
-
             <div>
               <p className="text-lg font-black tracking-tight">∞</p>
               <p className="text-[9px] text-zinc-500 sm:text-[10px]">
@@ -179,9 +173,7 @@ export default function Home() {
             </div>
 
             <VisitorCount />
-
           </div>
-
         </div>
 
         {/* Midnight Lock Countdown */}
@@ -191,7 +183,6 @@ export default function Home() {
         {/* Full-Width Ranking Showcase */}
 
         <div className="relative w-full">
-
           {/* Background Glow */}
 
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-fuchsia-400/10 via-violet-400/15 to-cyan-300/10 blur-[100px] sm:h-[450px]" />
@@ -199,9 +190,7 @@ export default function Home() {
           <div className="relative w-full">
             <RankingShowcase />
           </div>
-
         </div>
-
       </section>
 
       {/* Category Monopoly Showcase */}
@@ -220,9 +209,7 @@ export default function Home() {
         id="create"
         className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-10 sm:px-6 lg:px-10"
       >
-
         <div className="mx-auto mb-10 w-full max-w-xl text-center sm:mx-0 sm:text-left">
-
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-fuchsia-500">
             Your next move
           </p>
@@ -232,10 +219,9 @@ export default function Home() {
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-            Search the gallery or publish something of your own.
-            Your next post could be the one everyone sees.
+            Search the gallery or publish something of your own. Your next post
+            could be the one everyone sees.
           </p>
-
         </div>
 
         {/* SocialInput centered on mobile, unchanged on desktop */}
@@ -243,7 +229,6 @@ export default function Home() {
         <div className="mx-auto w-full">
           <SocialInput />
         </div>
-
       </section>
 
       {/* How It Works */}
@@ -252,9 +237,7 @@ export default function Home() {
         id="how-it-works"
         className="relative z-10 mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-10"
       >
-
         <div className="mb-12 max-w-2xl">
-
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">
             Simple by design
           </p>
@@ -269,14 +252,12 @@ export default function Home() {
           </h2>
 
           <p className="mt-5 max-w-xl text-sm leading-7 text-zinc-500">
-            Create your post, compete for attention, and let the community decide
-            what deserves the spotlight.
+            Create your post, compete for attention, and let the community
+            decide what deserves the spotlight.
           </p>
-
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-
           {[
             {
               number: "01",
@@ -665,12 +646,7 @@ export default function Home() {
                     strokeLinecap="round"
                   />
 
-                  <circle
-                    cx="242"
-                    cy="174"
-                    r="18"
-                    fill="#18181B"
-                  />
+                  <circle cx="242" cy="174" r="18" fill="#18181B" />
 
                   <rect
                     x="232"
@@ -760,7 +736,6 @@ export default function Home() {
               key={item.number}
               className="group relative overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white/80 p-6 shadow-[0_18px_60px_rgba(24,24,27,0.04)] backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-zinc-300 hover:shadow-2xl hover:shadow-zinc-900/10 sm:p-7"
             >
-
               {/* Background glow */}
 
               <div
@@ -770,7 +745,6 @@ export default function Home() {
               {/* Top row */}
 
               <div className="relative z-10 flex items-center justify-between">
-
                 <span
                   className={`bg-gradient-to-r ${item.accent} bg-clip-text text-sm font-black text-transparent`}
                 >
@@ -780,7 +754,6 @@ export default function Home() {
                 <span className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">
                   Step {item.number}
                 </span>
-
               </div>
 
               {/* SVG illustration */}
@@ -792,7 +765,6 @@ export default function Home() {
               {/* Text */}
 
               <div className="relative z-10 mt-4">
-
                 <h3 className="text-2xl font-black tracking-[-0.04em] text-zinc-950">
                   {item.title}
                 </h3>
@@ -800,7 +772,6 @@ export default function Home() {
                 <p className="mt-3 text-sm leading-7 text-zinc-500">
                   {item.description}
                 </p>
-
               </div>
 
               {/* Bottom accent */}
@@ -808,18 +779,19 @@ export default function Home() {
               <div
                 className={`mt-7 h-1 w-12 rounded-full bg-gradient-to-r ${item.accent} transition-all duration-500 group-hover:w-full`}
               />
-
             </div>
           ))}
-
         </div>
-
       </section>
 
       {/* Missed Traffic & Attention Calculator */}
 
       <AttentionCalculator />
+  
 
+<CreatorStudioFloatingButton
+  onClick={() => setCreatorStudioOpen(true)}
+/>
     </main>
   );
 }

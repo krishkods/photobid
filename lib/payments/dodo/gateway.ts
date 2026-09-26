@@ -1,6 +1,11 @@
 import type DodoPayments from "dodopayments";
 
-import { getAppUrl, getDodoClient, getDodoProductId, PAYMENT_CURRENCY } from "@/lib/payments/dodo/client";
+import {
+  getAppUrl,
+  getDodoClient,
+  getDodoProductId,
+  PAYMENT_CURRENCY,
+} from "@/lib/payments/dodo/client";
 
 type Metadata = Record<string, unknown>;
 
@@ -43,7 +48,9 @@ export class DodoWebhookPayloadError extends Error {
   }
 }
 
-export type DodoPayment = Awaited<ReturnType<DodoPayments["payments"]["retrieve"]>>;
+export type DodoPayment = Awaited<
+  ReturnType<DodoPayments["payments"]["retrieve"]>
+>;
 
 // export async function createDodoCheckout(input: {
 //   paymentId: string;
@@ -87,32 +94,33 @@ export async function createDodoCheckout(input: {
   const name = input.customer.name?.trim();
 
   try {
-    const session =
-      await getDodoClient().checkoutSessions.create({
-        product_cart: [
-          {
-            product_id: getDodoProductId(),
-            quantity: 1,
-            amount: input.amountCents,
-          },
-        ],
-        billing_currency: PAYMENT_CURRENCY,
-        feature_flags: {
-          allow_currency_selection: false,
+    const session = await getDodoClient().checkoutSessions.create({
+      product_cart: [
+        {
+          product_id: getDodoProductId(),
+          quantity: 1,
+          amount: input.amountCents,
         },
-        customer: {
-          email,
-          ...(name ? { name } : {}),
-        },
-        return_url: `${getAppUrl()}/payment/verification?paymentId=${encodeURIComponent(input.paymentId)}`,
-        cancel_url: `${getAppUrl()}/payment/verification?paymentId=${encodeURIComponent(input.paymentId)}&cancelled=true`,
-        metadata: {
-          payment_id: input.paymentId,
-          post_id: input.postId,
-          user_id: input.userId,
-          purpose: "photobid_post_publication",
-        },
-      });
+      ],
+      billing_currency: PAYMENT_CURRENCY,
+      feature_flags: {
+        allow_currency_selection: false,
+        allow_phone_number_collection: false,
+        require_phone_number: false,
+      },
+      customer: {
+        email,
+        ...(name ? { name } : {}),
+      },
+      return_url: `${getAppUrl()}/payment/verification?paymentId=${encodeURIComponent(input.paymentId)}`,
+      cancel_url: `${getAppUrl()}/payment/verification?paymentId=${encodeURIComponent(input.paymentId)}&cancelled=true`,
+      metadata: {
+        payment_id: input.paymentId,
+        post_id: input.postId,
+        user_id: input.userId,
+        purpose: "photobid_post_publication",
+      },
+    });
 
     if (!session.checkout_url || !session.session_id) {
       throw new Error("Dodo did not return a checkout URL.");
@@ -123,11 +131,20 @@ export async function createDodoCheckout(input: {
       checkoutSessionId: session.session_id,
     } satisfies DodoCheckout;
   } catch (error: unknown) {
-    const providerError = error as { name?: unknown; status?: unknown; code?: unknown };
+    const providerError = error as {
+      name?: unknown;
+      status?: unknown;
+      code?: unknown;
+    };
     console.error("Dodo checkout creation request failed.", {
-      name: typeof providerError.name === "string" ? providerError.name : "unknown",
-      status: typeof providerError.status === "number" ? providerError.status : undefined,
-      code: typeof providerError.code === "string" ? providerError.code : undefined,
+      name:
+        typeof providerError.name === "string" ? providerError.name : "unknown",
+      status:
+        typeof providerError.status === "number"
+          ? providerError.status
+          : undefined,
+      code:
+        typeof providerError.code === "string" ? providerError.code : undefined,
     });
     throw error;
   }
@@ -169,13 +186,19 @@ const SUPPORTED_WEBHOOK_TYPES = new Set<NormalizedDodoEvent["type"]>([
 ]);
 
 function normalizeEventType(value: unknown): NormalizedDodoEvent["type"] {
-  if (typeof value === "string" && SUPPORTED_WEBHOOK_TYPES.has(value as NormalizedDodoEvent["type"])) {
+  if (
+    typeof value === "string" &&
+    SUPPORTED_WEBHOOK_TYPES.has(value as NormalizedDodoEvent["type"])
+  ) {
     return value as NormalizedDodoEvent["type"];
   }
   return "unknown";
 }
 
-export function verifyAndNormalizeDodoWebhook(rawBody: string, headers: Headers): NormalizedDodoEvent {
+export function verifyAndNormalizeDodoWebhook(
+  rawBody: string,
+  headers: Headers,
+): NormalizedDodoEvent {
   try {
     JSON.parse(rawBody);
   } catch {
@@ -183,8 +206,10 @@ export function verifyAndNormalizeDodoWebhook(rawBody: string, headers: Headers)
   }
 
   const webhookId = headers.get("webhook-id") ?? headers.get("svix-id") ?? "";
-  const webhookSignature = headers.get("webhook-signature") ?? headers.get("svix-signature") ?? "";
-  const webhookTimestamp = headers.get("webhook-timestamp") ?? headers.get("svix-timestamp") ?? "";
+  const webhookSignature =
+    headers.get("webhook-signature") ?? headers.get("svix-signature") ?? "";
+  const webhookTimestamp =
+    headers.get("webhook-timestamp") ?? headers.get("svix-timestamp") ?? "";
 
   let event: Record<string, unknown>;
 
@@ -200,7 +225,10 @@ export function verifyAndNormalizeDodoWebhook(rawBody: string, headers: Headers)
     throw new DodoWebhookVerificationError();
   }
 
-  const resolvedEventId = webhookId || (typeof event.id === "string" ? event.id : "") || (typeof event.event_id === "string" ? event.event_id : "");
+  const resolvedEventId =
+    webhookId ||
+    (typeof event.id === "string" ? event.id : "") ||
+    (typeof event.event_id === "string" ? event.event_id : "");
 
   return {
     eventId: resolvedEventId,
@@ -224,36 +252,48 @@ export async function createDodoRefund(input: {
 }) {
   return getDodoClient().refunds.create({
     payment_id: input.providerPaymentId,
-    ...(typeof input.amountCents === "number" ? { amount: input.amountCents } : {}),
+    ...(typeof input.amountCents === "number"
+      ? { amount: input.amountCents }
+      : {}),
     ...(input.reason ? { reason: input.reason.slice(0, 500) } : {}),
   });
 }
 
 export function getDodoMetadata(payment: DodoPayment): Metadata {
-  return payment.metadata && typeof payment.metadata === "object" ? payment.metadata as Metadata : {};
+  return payment.metadata && typeof payment.metadata === "object"
+    ? (payment.metadata as Metadata)
+    : {};
 }
 
 export function isDodoPaymentPaid(payment: DodoPayment) {
   return payment.status === "succeeded";
 }
 
-export function isExpectedDodoPayment(payment: DodoPayment, expected: {
-  paymentId: string;
-  postId: string;
-  userId: string;
-  amountCents: number;
-  currency: string;
-  checkoutSessionId?: string | null;
-}) {
+export function isExpectedDodoPayment(
+  payment: DodoPayment,
+  expected: {
+    paymentId: string;
+    postId: string;
+    userId: string;
+    amountCents: number;
+    currency: string;
+    checkoutSessionId?: string | null;
+  },
+) {
   const metadata = getDodoMetadata(payment);
-  const metaPaymentId = getString(metadata, "payment_id") ?? getString(metadata, "paymentId");
-  const metaPostId = getString(metadata, "post_id") ?? getString(metadata, "postId");
-  const metaUserId = getString(metadata, "user_id") ?? getString(metadata, "userId");
+  const metaPaymentId =
+    getString(metadata, "payment_id") ?? getString(metadata, "paymentId");
+  const metaPostId =
+    getString(metadata, "post_id") ?? getString(metadata, "postId");
+  const metaUserId =
+    getString(metadata, "user_id") ?? getString(metadata, "userId");
 
   // Currency validation (case-insensitive and supports settlement currency)
   const expectedCurr = expected.currency.toUpperCase();
   const paymentCurr = payment.currency ? payment.currency.toUpperCase() : null;
-  const settlementCurr = payment.settlement_currency ? payment.settlement_currency.toUpperCase() : null;
+  const settlementCurr = payment.settlement_currency
+    ? payment.settlement_currency.toUpperCase()
+    : null;
 
   const currencyMatch =
     paymentCurr === expectedCurr ||
@@ -270,8 +310,15 @@ export function isExpectedDodoPayment(payment: DodoPayment, expected: {
   }
 
   // Identity validation: match either explicit metadata or the cryptographically unique checkout session ID
-  const hasMatchingMetadata = metaPaymentId === expected.paymentId && metaPostId === expected.postId && metaUserId === expected.userId;
-  const hasMatchingSession = Boolean(expected.checkoutSessionId && payment.checkout_session_id && payment.checkout_session_id === expected.checkoutSessionId);
+  const hasMatchingMetadata =
+    metaPaymentId === expected.paymentId &&
+    metaPostId === expected.postId &&
+    metaUserId === expected.userId;
+  const hasMatchingSession = Boolean(
+    expected.checkoutSessionId &&
+    payment.checkout_session_id &&
+    payment.checkout_session_id === expected.checkoutSessionId,
+  );
 
   if (!hasMatchingMetadata && !hasMatchingSession) {
     console.error("Dodo payment identity mismatch:", {
@@ -291,12 +338,14 @@ export function isExpectedDodoPayment(payment: DodoPayment, expected: {
   const totalAmount = payment.total_amount;
   const tax = typeof payment.tax === "number" ? payment.tax : 0;
   const baseAmount = totalAmount - tax;
-  const hasDiscounts = Array.isArray(payment.discounts) && payment.discounts.length > 0;
+  const hasDiscounts =
+    Array.isArray(payment.discounts) && payment.discounts.length > 0;
 
   const isAmountValid =
     totalAmount === expected.amountCents ||
     baseAmount === expected.amountCents ||
-    (totalAmount >= expected.amountCents && baseAmount === expected.amountCents) ||
+    (totalAmount >= expected.amountCents &&
+      baseAmount === expected.amountCents) ||
     (hasDiscounts && totalAmount <= expected.amountCents); // Discount coupon legitimately lowers total amount
 
   if (!isAmountValid) {
