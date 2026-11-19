@@ -1,101 +1,41 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Report Content & Violations",
-  description:
-    "Report policy violations, copyright infringement, or inappropriate content confidentially to the PhotoBid safety and moderation team.",
-  alternates: {
-    canonical: "/report",
-  },
-  openGraph: {
-    title: "Report Content & Violations | PhotoBid",
-    description:
-      "Report policy violations, copyright infringement, or inappropriate content confidentially to the PhotoBid safety and moderation team.",
-    url: "https://photobid.space/report",
-  },
+  title: "Report an Issue",
+  description: "Report abuse, fraud, or policy violations on RateMyCountry.lol.",
 };
 
 export default function ReportPage() {
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-6 py-16 text-zinc-900">
-      <Link href="/" className="font-black">
-        photobid<span className="text-fuchsia-500">.space</span>
-      </Link>
+    <main className="max-w-3xl mx-auto px-6 py-16 prose prose-invert">
+      <h1>Report an Issue</h1>
 
-      <h1 className="mt-12 text-4xl font-black">Report Content</h1>
+      <p>
+        If you have witnessed abuse, fraud, vote manipulation, inappropriate voter names/titles, or any other
+        violations of our policies on <strong>RateMyCountry.lol</strong>, please let us know.
+      </p>
 
-      <div className="mt-8 space-y-5 text-sm leading-7 text-zinc-600">
-        <p>
-          Use the <strong>Report this post</strong> control beside a post to
-          submit a confidential report for review. Select the reason that best
-          matches the issue and provide only relevant details.
-        </p>
+      <h2>How to Report</h2>
+      <p>
+        Send an email to{" "}
+        <a href="mailto:report@ratemycountry.lol">report@ratemycountry.lol</a> with the following information:
+      </p>
+      <ul>
+        <li>A description of the issue</li>
+        <li>The country or voter name/title involved (if applicable)</li>
+        <li>Any relevant screenshots or evidence</li>
+        <li>Your contact email (optional, but helpful if we need to follow up)</li>
+      </ul>
 
-        <p>
-          You can report illegal content, sexual content involving minors,
-          non-consensual intimate imagery, incorrectly labeled mature or
-          sensitive content, harassment or abuse, copyright infringement, spam,
-          scams, or other violations of Photobid.space policies.
-        </p>
+      <h2>Payment Issues</h2>
+      <p>
+        If you were charged but your vote was not registered, email{" "}
+        <a href="mailto:support@ratemycountry.lol">support@ratemycountry.lol</a> with your payment reference number.
+        We will investigate within 2 business days.
+      </p>
 
-        <p>
-          Reports are reviewed according to available information and
-          applicable policies. A report does not automatically remove a post.
-          Reviewers may dismiss a report or take action such as restricting,
-          hiding, removing, or restoring content.
-        </p>
-
-        <p>
-          To help prevent abuse, reporting features may be rate-limited and
-          duplicate or repetitive reports may be limited. Submitting false,
-          malicious, or abusive reports may result in restrictions on your
-          account.
-        </p>
-
-        <p>
-          Reporter information is treated as confidential and is not disclosed
-          to the reported user except when disclosure is necessary to comply
-          with law, protect rights or safety, or respond to a valid legal
-          request.
-        </p>
-
-        <p>
-          If you believe content presents an immediate risk of serious harm or
-          involves an emergency, contact the appropriate emergency service or
-          law-enforcement authority in your location.
-        </p>
-
-        <p>
-          For privacy, legal, or other concerns that cannot be reported through
-          the post interface, use the official support channel provided by
-          Photobid.space.
-        </p>
-      </div>
-
-      <div className="mt-12 border-t border-zinc-200 pt-6 text-sm text-zinc-500">
-        <p>
-          Please provide accurate information and avoid including unnecessary
-          personal or sensitive data in your report.
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-4">
-          <Link href="/terms" className="underline underline-offset-4">
-            Terms
-          </Link>
-
-          <Link href="/privacy" className="underline underline-offset-4">
-            Privacy
-          </Link>
-
-          <Link
-            href="/community-guidelines"
-            className="underline underline-offset-4"
-          >
-            Community Guidelines
-          </Link>
-        </div>
-      </div>
+      <h2>Response Time</h2>
+      <p>We aim to review all reports within 48 hours. Severe violations (fraud, hate speech) are prioritised.</p>
     </main>
   );
 }
