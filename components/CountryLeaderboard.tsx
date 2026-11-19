@@ -235,19 +235,28 @@ export default function CountryLeaderboard({
           <div className="divide-y divide-zinc-200/60 dark:divide-white/[0.06]">
             {filteredCountries.map((c) => {
               const isSelected = activeCountryCode.toUpperCase() === c.code.toUpperCase();
+              const votePercentage = totalVotes > 0 ? (c.votes / totalVotes) * 100 : 0;
               return (
                 <div
                   key={c.code}
                   onClick={() => handleSelectCountry(c.code)}
-                  className={`group flex cursor-pointer flex-col items-start justify-between gap-4 p-4 transition sm:flex-row sm:items-center sm:p-5 ${
+                  className={`group relative flex cursor-pointer flex-col items-start justify-between gap-4 overflow-hidden p-4 transition sm:flex-row sm:items-center sm:p-5 ${
                     isSelected
                       ? "bg-zinc-100/90 dark:bg-white/[0.06]"
                       : "hover:bg-zinc-50/80 dark:hover:bg-white/[0.02]"
                   }`}
                   title={`Click to select ${c.name} in voting desk`}
                 >
+                  {/* Whitesmoke Vote Percentage Filler Bar */}
+                  {c.votes > 0 && (
+                    <div
+                      className="pointer-events-none absolute inset-y-0 left-0 bg-[#f5f5f5]/80 transition-all duration-700 ease-out dark:bg-white/[0.08]"
+                      style={{ width: `${Math.max(votePercentage, 0.5)}%` }}
+                    />
+                  )}
+
                   {/* Left: Rank, Flag, Name, Region */}
-                  <div className="flex items-center gap-4">
+                  <div className="relative z-10 flex items-center gap-4">
                     {/* Rank Number */}
                     <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl font-black text-sm transition group-hover:scale-105">
                       {c.rank === 1 ? (
@@ -290,14 +299,22 @@ export default function CountryLeaderboard({
                           {c.region}
                         </span>
                       </div>
-                      <p className="text-[11px] font-semibold text-zinc-400">
-                        ISO: <span className="uppercase">{c.code}</span>
-                      </p>
+                      <div className="flex items-center gap-2 text-[11px] font-semibold text-zinc-400">
+                        <span>ISO: <span className="uppercase">{c.code}</span></span>
+                        {c.votes > 0 && (
+                          <>
+                            <span>•</span>
+                            <span className="text-zinc-500 dark:text-zinc-300 font-medium">
+                              {votePercentage.toFixed(1)}% of total votes
+                            </span>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
 
                   {/* Right: Votes Count & Status (NO $1 BUTTON HERE) */}
-                  <div className="flex w-full items-center justify-between gap-5 sm:w-auto sm:justify-end">
+                  <div className="relative z-10 flex w-full items-center justify-between gap-5 sm:w-auto sm:justify-end">
                     <div className="text-left sm:text-right">
                       <div className="flex items-center gap-1.5 sm:justify-end">
                         <span className="text-base font-black text-zinc-950 dark:text-white">

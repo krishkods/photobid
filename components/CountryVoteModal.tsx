@@ -176,9 +176,9 @@ export default function CountryVoteModal({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-lg">{selectedCountry.flagEmoji}</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">
+                {/* <span className="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">
                   {selectedCountry.code}
-                </span>
+                </span> */}
               </div>
               <h3 className="text-xl font-black tracking-tight">
                 {selectedCountry.name}
