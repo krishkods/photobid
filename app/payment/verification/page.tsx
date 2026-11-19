@@ -110,7 +110,7 @@ function PaymentVerificationContent() {
       <section className="w-full max-w-xl rounded-[2.5rem] border border-zinc-200/80 bg-white/90 p-8 shadow-[0_25px_80px_rgba(24,24,27,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] sm:p-10">
         <div className="flex items-center gap-2">
           <span className="text-2xl">{flagEmoji}</span>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b82a50]">
             Vote Verification
           </p>
         </div>
@@ -183,7 +183,7 @@ function PaymentVerificationContent() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/"
-            className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#b82a50] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             View Global Leaderboard ↗
           </Link>
@@ -200,7 +200,7 @@ function PaymentVerificationContent() {
             Questions? Contact billing support at{" "}
             <a
               href={`mailto:${supportEmail}`}
-              className="font-semibold text-fuchsia-500 underline"
+              className="font-semibold text-[#b82a50] underline"
             >
               {supportEmail}
             </a>

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import CountryLeaderboard from "@/components/CountryLeaderboard";
 import CountryVoteModal from "@/components/CountryVoteModal";
 import CountryTicker from "@/components/CountryTicker";
+import Image from "next/image";
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
@@ -50,20 +51,19 @@ export default function Home() {
       <nav className="relative z-20 mx-auto flex max-w-7xl items-center justify-between border-b border-zinc-200/60 px-6 py-5 dark:border-white/[0.07] lg:px-10">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2 text-xl font-black tracking-[-0.05em]">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-fuchsia-500 to-violet-600 text-lg shadow-md">
-            🌍
-          </span>
+        
+          <Image src="/images/ratemycountry.png" alt="RateMyCountry.lol Logo" width={40} height={40} className="hidden sm:block rounded-2xl" />
           <span>
-            RateMyCountry<span className="text-fuchsia-500">.lol</span>
+            RateMyCountry<span className="text-[#b82a50]">.lol</span>
           </span>
         </Link>
 
         {/* Navigation Links */}
         <div className="hidden items-center gap-8 text-sm font-semibold text-zinc-500 dark:text-zinc-400 md:flex">
-          <Link href="#leaderboard" className="transition hover:text-fuchsia-500">
+          <Link href="#leaderboard" className="transition hover:text-[#b82a50]">
             Leaderboard
           </Link>
-          <Link href="#how-it-works" className="transition hover:text-fuchsia-500">
+          <Link href="#how-it-works" className="transition hover:text-[#b82a50]">
             How It Works
           </Link>
         </div>
@@ -91,7 +91,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-10 pt-12 text-center sm:px-6 sm:pt-16 lg:pb-16 lg:pt-16">
         {/* Tag */}
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-700 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+        <div className="mb-4 inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
           <span>🏆</span>
           <span>THE GLOBAL NATION LEADERBOARD</span>
         </div>
@@ -99,7 +99,7 @@ export default function Home() {
         {/* Headline */}
         <h1 className="text-4xl font-black leading-tight tracking-[-0.06em] sm:text-5xl lg:text-6xl">
           Which Country Rules{" "}
-          <span className="bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#b82a50] via-violet-500 to-cyan-400 bg-clip-text text-transparent">
             the World?
           </span>
         </h1>
@@ -151,9 +151,7 @@ export default function Home() {
         className="relative z-10 mx-auto max-w-7xl border-t border-zinc-200/60 px-6 py-24 dark:border-white/10 lg:px-10"
       >
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">
-            Friction-Free Voting
-          </p>
+
           <h2 className="mt-3 text-3xl font-black tracking-[-0.05em] sm:text-4xl">
             How Country Voting Works
           </h2>

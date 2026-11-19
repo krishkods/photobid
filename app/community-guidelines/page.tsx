@@ -59,7 +59,7 @@ export default function CommunityGuidelinesPage() {
       <h2>7. Reporting</h2>
       <p>
         If you witness abuse, fraud, or violations of these guidelines, please report them to{" "}
-        <a href="mailto:report@ratemycountry.lol">report@ratemycountry.lol</a>.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a>.
       </p>
     </main>
   );

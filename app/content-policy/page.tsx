@@ -42,7 +42,7 @@ export default function ContentPolicyPage() {
       <h2>Reporting</h2>
       <p>
         To report a content violation, email{" "}
-        <a href="mailto:report@ratemycountry.lol">report@ratemycountry.lol</a> with a description of the issue.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a> with a description of the issue.
       </p>
     </main>
   );

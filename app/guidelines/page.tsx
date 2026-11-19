@@ -59,13 +59,13 @@ export default function GuidelinesPage() {
       <p>
         Votes are non-refundable once registered on the leaderboard. If a payment was processed but your vote was not
         recorded, contact us at{" "}
-        <a href="mailto:support@ratemycountry.lol">support@ratemycountry.lol</a> within 7 days.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a> within 7 days.
       </p>
 
       <h2>Need Help?</h2>
       <p>
         Email us at{" "}
-        <a href="mailto:support@ratemycountry.lol">support@ratemycountry.lol</a>.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a>.
       </p>
     </main>
   );

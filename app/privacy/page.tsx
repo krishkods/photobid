@@ -85,7 +85,7 @@ export default function PrivacyPage() {
       <p>
         Depending on your jurisdiction, you may have the right to access, correct, or delete personal information we
         hold about you. To exercise these rights, contact us at{" "}
-        <a href="mailto:privacy@ratemycountry.lol">privacy@ratemycountry.lol</a>.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a>.
       </p>
 
       <h2>7. Children&apos;s Privacy</h2>
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
       <h2>9. Contact</h2>
       <p>
         Questions? Email us at{" "}
-        <a href="mailto:privacy@ratemycountry.lol">privacy@ratemycountry.lol</a>.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a>.
       </p>
     </main>
   );

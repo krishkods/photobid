@@ -141,7 +141,7 @@ export default function CountryVoteModal({
         {/* Header */}
         <div className="flex items-center justify-between pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-fuchsia-500/10 text-xl font-bold text-fuchsia-500 dark:bg-fuchsia-500/20">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#b82a50]/10 text-xl font-bold text-[#b82a50] dark:bg-[#b82a50]/20">
               🗳️
             </span>
             <div>
@@ -223,7 +223,7 @@ export default function CountryVoteModal({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   autoFocus
-                  className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-900 outline-none transition focus:border-fuchsia-500 dark:border-white/10 dark:bg-zinc-800 dark:text-white"
+                  className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-900 outline-none transition focus:border-[#b82a50] dark:border-white/10 dark:bg-zinc-800 dark:text-white"
                 />
               </div>
 
@@ -240,7 +240,7 @@ export default function CountryVoteModal({
                       }}
                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
                         selectedCode.toUpperCase() === country.code.toUpperCase()
-                          ? "bg-fuchsia-500/10 font-bold text-fuchsia-600 dark:bg-fuchsia-500/20 dark:text-fuchsia-300"
+                          ? "bg-[#b82a50]/10 font-bold text-fuchsia-600 dark:bg-[#b82a50]/20 dark:text-fuchsia-300"
                           : "hover:bg-zinc-100 dark:hover:bg-white/5"
                       }`}
                     >
@@ -287,7 +287,7 @@ export default function CountryVoteModal({
               placeholder="you@example.com"
               value={voterEmail}
               onChange={(e) => setVoterEmail(e.target.value)}
-              className="mt-1 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-500 dark:border-white/10 dark:bg-zinc-900 dark:text-white"
+              className="mt-1 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-[#b82a50] dark:border-white/10 dark:bg-zinc-900 dark:text-white"
             />
           </div>
 
@@ -301,7 +301,7 @@ export default function CountryVoteModal({
               value={voterName}
               onChange={(e) => setVoterName(e.target.value)}
               maxLength={80}
-              className="mt-1 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-500 dark:border-white/10 dark:bg-zinc-900 dark:text-white"
+              className="mt-1 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-[#b82a50] dark:border-white/10 dark:bg-zinc-900 dark:text-white"
             />
           </div>
         </div>
@@ -319,7 +319,7 @@ export default function CountryVoteModal({
             type="button"
             onClick={handleVote}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-fuchsia-600 disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-fuchsia-500 dark:hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-fuchsia-600 disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-[#b82a50] dark:hover:text-white"
           >
             {loading ? (
               <>

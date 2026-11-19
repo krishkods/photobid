@@ -207,9 +207,7 @@ export default function CountryLeaderboard({
             <p>
               Total Votes Cast: <span className="font-black text-zinc-900 dark:text-white">{totalVotes.toLocaleString()}</span>
             </p>
-            <p>
-              Fixed Bid: <span className="font-bold text-zinc-900 dark:text-white">$1.00</span> / vote
-            </p>
+    
           </div>
         </div>
       </div>
@@ -324,9 +322,7 @@ export default function CountryLeaderboard({
                           {c.votes === 1 ? "vote" : "votes"}
                         </span>
                       </div>
-                      <p className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
-                        ${c.votes.toFixed(2)} score
-                      </p>
+                      
                     </div>
 
                     <div className="flex items-center gap-2">

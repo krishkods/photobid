@@ -6,12 +6,12 @@ allowedDevOrigins: ['47f9-2401-4900-82b7-ba6a-14c9-be34-7635-a719.ngrok-free.app
 
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        // hostname: "pub-62200b22b10f42a7b18a970a4b439f14.r2.dev",
-        hostname: "cdn.photobid.space",
-        pathname: "/**",
-      },
+      // {
+      //   protocol: "https",
+      //   // hostname: "pub-62200b22b10f42a7b18a970a4b439f14.r2.dev",
+      //   hostname: "cdn.photobid.space",
+      //   pathname: "/**",
+      // },
     ],
   },
 };

@@ -147,9 +147,7 @@ export default function OfficialVoteStation({
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
-                VOTING STATION
-                </span>
+                
               </div>
               <h2 className="text-lg font-black tracking-tight text-white sm:text-xl">
                 Global Nation Electoral Registry

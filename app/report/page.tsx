@@ -18,7 +18,7 @@ export default function ReportPage() {
       <h2>How to Report</h2>
       <p>
         Send an email to{" "}
-        <a href="mailto:report@ratemycountry.lol">report@ratemycountry.lol</a> with the following information:
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a> with the following information:
       </p>
       <ul>
         <li>A description of the issue</li>
@@ -30,7 +30,7 @@ export default function ReportPage() {
       <h2>Payment Issues</h2>
       <p>
         If you were charged but your vote was not registered, email{" "}
-        <a href="mailto:support@ratemycountry.lol">support@ratemycountry.lol</a> with your payment reference number.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a> with your payment reference number.
         We will investigate within 2 business days.
       </p>
 

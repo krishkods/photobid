@@ -87,7 +87,7 @@ export default function TermsPage() {
       <h2>11. Contact</h2>
       <p>
         Questions? Email us at{" "}
-        <a href="mailto:legal@ratemycountry.lol">legal@ratemycountry.lol</a>.
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a>.
       </p>
     </main>
   );
