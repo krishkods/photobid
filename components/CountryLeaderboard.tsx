@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getFlagUrl, WORLD_REGIONS, WorldRegion } from "@/lib/countries";
 import OfficialVoteStation from "@/components/OfficialVoteStation";
+import { Search } from "lucide-react";
 
 export type RankedCountry = {
   rank: number;
@@ -101,9 +102,7 @@ export default function CountryLeaderboard({
       {topThree.length >= 3 && (
         <div className="relative mx-auto w-full max-w-5xl">
           <div className="mb-6 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-4 py-1 text-xs font-black uppercase tracking-widest text-zinc-600 shadow-xs backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/60 dark:text-zinc-300">
-              👑 Global Podium
-            </span>
+            
             <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
               Current World Leaders
             </h2>
@@ -158,9 +157,9 @@ export default function CountryLeaderboard({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Search Bar */}
           <div className="relative flex-1">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-zinc-400">
-              🔍
-            </span>
+            
+                  <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" color="#6b7280" size={21} strokeWidth={1.8} />
+
             <input
               type="text"
               placeholder="Search 196+ countries by name or ISO code..."
@@ -245,10 +244,10 @@ export default function CountryLeaderboard({
                   }`}
                   title={`Click to select ${c.name} in voting desk`}
                 >
-                  {/* Whitesmoke Vote Percentage Filler Bar */}
+                  {/* Vote Percentage Filler Bar in #b82a50 */}
                   {c.votes > 0 && (
                     <div
-                      className="pointer-events-none absolute inset-y-0 left-0 bg-[#f5f5f5]/80 transition-all duration-700 ease-out dark:bg-white/[0.08]"
+                      className="pointer-events-none absolute inset-y-0 left-0 bg-[#b82a50]/15 transition-all duration-700 ease-out dark:bg-[#b82a50]/25"
                       style={{ width: `${Math.max(votePercentage, 0.5)}%` }}
                     />
                   )}
@@ -327,7 +326,7 @@ export default function CountryLeaderboard({
 
                     <div className="flex items-center gap-2">
                       <span className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-bold text-zinc-500 group-hover:border-zinc-900 group-hover:text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-400 dark:group-hover:border-white dark:group-hover:text-white transition">
-                        {isSelected ? "Selected 🏛️" : "Select Nation →"}
+                        →
                       </span>
                     </div>
                   </div>
@@ -404,12 +403,6 @@ function PodiumCard({
         <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
           Total Votes
         </p>
-      </div>
-
-      <div className="mt-3 text-center">
-        <span className="text-[10px] font-black uppercase tracking-wider text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition">
-          Click to Select Nation →
-        </span>
       </div>
     </div>
   );

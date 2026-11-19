@@ -65,7 +65,7 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
           <button
             type="button"
             onClick={onOpenVoteModal}
-            className="rounded-full bg-zinc-950 px-3 py-1 text-[11px] font-bold text-white transition hover:bg-fuchsia-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="rounded-full bg-zinc-950 px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#b82a50] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             Vote $1 ↗
           </button>

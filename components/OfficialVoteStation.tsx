@@ -157,7 +157,7 @@ export default function OfficialVoteStation({
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300 backdrop-blur-md">
-              Session 2026 • Verified Ballot
+              Session 2026
             </span>
           </div>
         </div>
@@ -444,7 +444,7 @@ export default function OfficialVoteStation({
               type="button"
               onClick={handleCastBallot}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 py-4 text-xs font-black uppercase tracking-wider text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-fuchsia-600 disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 py-4 text-xs font-black uppercase tracking-wider text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#b82a50] disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
               {loading ? (
                 <>

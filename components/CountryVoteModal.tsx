@@ -176,7 +176,7 @@ export default function CountryVoteModal({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-lg">{selectedCountry.flagEmoji}</span>
-                {/* <span className="text-xs font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">
+                {/* <span className="text-xs font-bold uppercase tracking-wider text-[#b82a50] dark:text-fuchsia-400">
                   {selectedCountry.code}
                 </span> */}
               </div>
@@ -240,7 +240,7 @@ export default function CountryVoteModal({
                       }}
                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
                         selectedCode.toUpperCase() === country.code.toUpperCase()
-                          ? "bg-[#b82a50]/10 font-bold text-fuchsia-600 dark:bg-[#b82a50]/20 dark:text-fuchsia-300"
+                          ? "bg-[#b82a50]/10 font-bold text-[#b82a50] dark:bg-[#b82a50]/20 dark:text-fuchsia-300"
                           : "hover:bg-zinc-100 dark:hover:bg-white/5"
                       }`}
                     >
@@ -267,7 +267,7 @@ export default function CountryVoteModal({
         <div className="mt-5 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 dark:border-white/10 dark:bg-zinc-900/50">
           <div className="flex items-center justify-between text-sm font-bold text-zinc-950 dark:text-white">
             <span>Vote Price</span>
-            <span className="text-base font-black text-fuchsia-600 dark:text-fuchsia-400">
+            <span className="text-base font-black text-[#b82a50] dark:text-fuchsia-400">
               $1.00 USD
             </span>
           </div>
@@ -319,7 +319,7 @@ export default function CountryVoteModal({
             type="button"
             onClick={handleVote}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-fuchsia-600 disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-[#b82a50] dark:hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#b82a50] disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-[#b82a50] dark:hover:text-white"
           >
             {loading ? (
               <>
