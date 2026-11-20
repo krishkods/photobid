@@ -149,7 +149,7 @@ export default function Home() {
         {totalVotes !== null && (
           <div className="mb-6 mt-2 flex-col items-center gap-2.5">
             <span className="text-[17px] font-semibold text-black dark:text-zinc-400">
-              Total Votes Cast:
+              Total Votes Cast
             </span>
               <AnimatedCounter value={totalVotes} />
           </div>
