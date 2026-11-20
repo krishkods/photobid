@@ -48,24 +48,27 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
 
   return (
     <div className="relative z-30 w-full border-b border-zinc-200/80 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
-        <div className="flex items-center gap-2 shrink-0">
-         
-          <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 sm:text-[10px]">
-            LIVE RANKINGS
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6">
+        {/* LIVE badge — hidden on smallest screens to save space */}
+        <div className="hidden items-center gap-2 shrink-0 xs:flex sm:flex">
+          <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 sm:px-2.5 sm:text-[10px]">
+            LIVE
           </span>
         </div>
 
-        <div className="min-w-0 flex-1 overflow-hidden text-center sm:text-left">
-          <p className="truncate text-xs font-bold text-zinc-900 dark:text-zinc-100 sm:text-sm">
+        {/* Scrolling message */}
+        <div className="min-w-0 flex-1 overflow-hidden text-left">
+          <p className="truncate text-[11px] font-bold text-zinc-900 dark:text-zinc-100 sm:text-sm">
             {messages[index]}
           </p>
         </div>
 
+        {/* Total votes pill — always visible, compact on mobile */}
         {totalVotes !== null && (
-          <div className="flex items-center gap-1.5 shrink-0 rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1 text-xs dark:border-white/10 dark:bg-zinc-900">
-            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">Total votes cast:</span>
-            <span className="font-black text-zinc-950 dark:text-white text-xs sm:text-sm tracking-tight">
+          <div className="flex items-center gap-1 shrink-0 rounded-full border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 sm:gap-1.5 sm:px-3 sm:py-1 dark:border-white/10 dark:bg-zinc-900">
+            <span className="hidden text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 sm:inline">Total votes:</span>
+            <span className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 sm:hidden">🗳️</span>
+            <span className="font-black text-zinc-950 dark:text-white text-[11px] sm:text-sm tracking-tight">
               {totalVotes.toLocaleString()}
             </span>
           </div>

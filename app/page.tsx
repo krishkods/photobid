@@ -109,13 +109,13 @@ export default function Home() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <button
+          {/* <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label="Toggle colour theme"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white/60 text-lg transition hover:scale-105 dark:border-white/10 dark:bg-white/5"
           >
             {darkMode ? "☀" : "☾"}
-          </button>
+          </button> */}
 
           <button
             type="button"

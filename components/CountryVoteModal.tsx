@@ -137,22 +137,22 @@ export default function CountryVoteModal({
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 flex max-h-[92vh] w-full max-w-lg flex-col overflow-y-auto rounded-[2.5rem] border border-zinc-200/90 bg-white p-6 shadow-2xl transition-all dark:border-white/10 dark:bg-[#0c0c0e] dark:text-white sm:p-8">
+      <div className="relative z-10 flex max-h-[94vh] w-full max-w-lg flex-col overflow-y-auto rounded-[2rem] border border-zinc-200/90 bg-white p-4 shadow-2xl transition-all dark:border-white/10 dark:bg-[#0c0c0e] dark:text-white sm:rounded-[2.5rem] sm:p-8">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#b82a50]/10 text-xl font-bold text-[#b82a50] dark:bg-[#b82a50]/20">
+        <div className="flex items-start justify-between pb-4 gap-3">
+          <div className="flex items-start gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#b82a50]/10 text-lg font-bold text-[#b82a50] dark:bg-[#b82a50]/20 sm:h-10 sm:w-10 sm:rounded-2xl sm:text-xl">
               🏛️
             </span>
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#b82a50]">
+            <div className="min-w-0">
+              <span className="block text-[9px] font-black uppercase tracking-widest text-[#b82a50] sm:text-[10px]">
                 Global Nation Electoral Registry
               </span>
-              <h2 className="text-xl font-black tracking-tight sm:text-2xl">
+              <h2 className="text-lg font-black tracking-tight sm:text-2xl">
                 Official Ballot Entry
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Cast your vote to boost your country on the leaderboard
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 sm:text-xs">
+                Cast your vote to boost your country
               </p>
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function CountryVoteModal({
           <button
             onClick={onClose}
             aria-label="Close vote modal"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white sm:h-9 sm:w-9"
           >
             ✕
           </button>
