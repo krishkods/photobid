@@ -150,7 +150,7 @@ export default function OfficialVoteStation({
                 
               </div>
               <h2 className="text-lg font-black tracking-tight text-white sm:text-xl">
-                Global Nation Electoral Registry
+                Official Voting Station
               </h2>
             </div>
           </div>

@@ -142,14 +142,17 @@ export default function CountryVoteModal({
         <div className="flex items-center justify-between pb-4">
           <div className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#b82a50]/10 text-xl font-bold text-[#b82a50] dark:bg-[#b82a50]/20">
-              🗳️
+              🏛️
             </span>
             <div>
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#b82a50]">
+                Global Nation Electoral Registry
+              </span>
               <h2 className="text-xl font-black tracking-tight sm:text-2xl">
-                Vote for Your Country
+                Official Ballot Entry
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Push your country to #1 on the global leaderboard
+                Cast your vote to boost your country on the leaderboard
               </p>
             </div>
           </div>
