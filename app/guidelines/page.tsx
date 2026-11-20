@@ -16,6 +16,10 @@ export default function GuidelinesPage() {
         experience.
       </p>
 
+      <div className="my-6 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
+        <strong>⚠️ Entertainment Project Notice:</strong> RateMyCountry.lol is an independent novelty project created for fun and friendly community competition. It is not affiliated with any government, embassy, or official international entity.
+      </div>
+
       <h2>How Voting Works</h2>
       <ol>
         <li>

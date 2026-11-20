@@ -16,10 +16,12 @@ export default function TermsPage() {
         Service. Please read them carefully.
       </p>
 
-      <h2>1. The Service</h2>
+      <h2>1. The Service (Fun Community Project)</h2>
       <p>
-        RateMyCountry.lol is a country ranking and voting platform. Users pay a flat fee of <strong>$1.00</strong>{" "}
-        per vote to cast one vote for any country. Votes are tallied and displayed on a live public leaderboard.
+        RateMyCountry.lol is an independent, community-driven entertainment project. It is <strong>not</strong> an official government agency, United Nations body, diplomatic registry, or sanctioned national ranking service. All terminology such as &quot;Official Ballot&quot;, &quot;Delegate&quot;, or &quot;Ambassador&quot; is used purely for thematic, entertainment, and gamification purposes.
+      </p>
+      <p>
+        Users pay a flat fee of <strong>$1.00</strong> per vote to cast one vote for any country of their choice. Votes are tallied and displayed on a live community leaderboard.
       </p>
 
       <h2>2. Eligibility</h2>
@@ -59,10 +61,9 @@ export default function TermsPage() {
         flag data are in the public domain. You may not copy or reproduce the platform without prior written consent.
       </p>
 
-      <h2>7. Disclaimers</h2>
+      <h2>7. Disclaimers &amp; Non-Official Status</h2>
       <p>
-        The platform is provided &quot;as is&quot; without any warranty. Leaderboard standings are based solely on paid
-        votes and do not constitute any official assessment, ranking, or endorsement of any country.
+        The platform is provided &quot;as is&quot; without any warranty of any kind. <strong>This is a novelty entertainment project and not an official government or diplomatic ranking.</strong> Leaderboard standings are determined solely by user-submitted paid votes and do not reflect any official geopolitical status, socioeconomic metric, diplomatic endorsement, or assessment of any nation.
       </p>
 
       <h2>8. Limitation of Liability</h2>
