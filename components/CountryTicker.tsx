@@ -7,6 +7,7 @@ type CountryTickerProps = {
 };
 
 export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
+  const [totalVotes, setTotalVotes] = useState<number | null>(null);
   const [messages, setMessages] = useState<string[]>([
     "🏆 Global Country Rankings are live — Vote for your country!",
     "⚡ Fixed bid of $1.00 per vote — boost your country to #1",
@@ -16,11 +17,14 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    async function loadLeader() {
+    async function loadStats() {
       try {
         const res = await fetch("/api/countries", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
+          if (typeof data.totalVotes === "number") {
+            setTotalVotes(data.totalVotes);
+          }
           if (data.leader && data.leader.votes > 0) {
             setMessages((prev) => [
               `👑 Current Leader: ${data.leader.name} ${data.leader.flagEmoji} with ${data.leader.votes} vote${data.leader.votes > 1 ? "s" : ""}!`,
@@ -32,7 +36,7 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
         // Ignore
       }
     }
-    void loadLeader();
+    void loadStats();
   }, []);
 
   useEffect(() => {
@@ -61,15 +65,14 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenVoteModal}
-            className="rounded-full bg-zinc-950 px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#b82a50] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-          >
-            Vote $1 ↗
-          </button>
-        </div>
+        {totalVotes !== null && (
+          <div className="flex items-center gap-1.5 shrink-0 rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1 text-xs dark:border-white/10 dark:bg-zinc-900">
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">Total votes cast:</span>
+            <span className="font-black text-zinc-950 dark:text-white text-xs sm:text-sm tracking-tight">
+              {totalVotes.toLocaleString()}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

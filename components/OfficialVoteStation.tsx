@@ -425,7 +425,7 @@ export default function OfficialVoteStation({
                   {activeTitle} {voterName.trim() ? `• ${voterName.trim()}` : ""}
                 </p>
                 <p className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                  +1 Guaranteed Vote towards #{selectedCountry.name}
+                  +1 Vote towards #{selectedCountry.name}
                 </p>
               </div>
             </div>
@@ -454,10 +454,6 @@ export default function OfficialVoteStation({
               ) : (
                 <>
                   <span>Cast Official Ballot for {selectedCountry.name}</span>
-                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-black dark:bg-zinc-900/30">
-                    $1
-                  </span>
-                  <span>↗</span>
                 </>
               )}
             </button>

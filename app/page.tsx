@@ -35,6 +35,24 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [voteModalOpen, setVoteModalOpen] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string | null>(null);
+  const [totalVotes, setTotalVotes] = useState<number | null>(null);
+
+  useEffect(() => {
+    async function fetchStats() {
+      try {
+        const res = await fetch("/api/countries", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.totalVotes === "number") {
+            setTotalVotes(data.totalVotes);
+          }
+        }
+      } catch {
+        // ignore
+      }
+    }
+    void fetchStats();
+  }, []);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -74,7 +92,7 @@ export default function Home() {
         <Link href="/" className="flex items-center gap-2 text-xl font-black tracking-[-0.05em]">
         
           <Image src="/images/ratemycountry.png" alt="RateMyCountry.lol Logo" width={40} height={40} className="hidden sm:block rounded-2xl" />
-          <span>
+          <span className="font-semibold">
             RateMyCountry<span className="text-[#b82a50]">.lol</span>
           </span>
         </Link>
@@ -110,7 +128,19 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-10 pt-12 text-center sm:px-6 sm:pt-16 lg:pb-16 lg:pt-16">
+      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-10 pt-10 text-center sm:px-6 sm:pt-14 lg:pb-16 lg:pt-14">
+        {/* Top Total Votes Cast Counter Badge */}
+        {totalVotes !== null && (
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-zinc-200/90 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/80">
+            <span className="flex h-2 w-2 rounded-full bg-[#b82a50] animate-pulse" />
+            <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+              Total Votes Cast:
+            </span>
+            <span className="text-sm font-black text-zinc-950 dark:text-white tracking-tight">
+              {totalVotes.toLocaleString()}
+            </span>
+          </div>
+        )}
 
         {/* Headline */}
         <h1 className="text-2xl font-black leading-tight tracking-[-0.06em]">
@@ -133,7 +163,7 @@ export default function Home() {
             onClick={() => handleOpenVote()}
             className="rounded-full bg-zinc-950 px-7 py-3.5 text-sm font-black text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#b82a50] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
-            Vote for your Country ($1) ↗
+            Vote for your Country
           </button>
 
           <Link
