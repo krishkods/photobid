@@ -10,9 +10,9 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
   const [totalVotes, setTotalVotes] = useState<number | null>(null);
   const [messages, setMessages] = useState<string[]>([
     "🏆 Global Country Rankings are live — Vote for your country!",
-    "⚡ Fixed bid of $1.00 per vote — boost your country to #1",
+    "Fixed bid of $1.00 per vote — boost your country to #1",
     "🌍 240+ countries competing for the #1 world position",
-    "🚀 Every vote immediately boosts your country on the leaderboard",
+    "Every vote immediately boosts your country on the leaderboard",
   ]);
   const [index, setIndex] = useState(0);
 
@@ -50,10 +50,7 @@ export default function CountryTicker({ onOpenVoteModal }: CountryTickerProps) {
     <div className="relative z-30 w-full border-b border-zinc-200/80 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
         <div className="flex items-center gap-2 shrink-0">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-          </span>
+         
           <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 sm:text-[10px]">
             LIVE RANKINGS
           </span>

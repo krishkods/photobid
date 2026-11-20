@@ -18,9 +18,8 @@ export default function TermsPage() {
 
       <h2>1. The Service</h2>
       <p>
-        RateMyCountry.lol is a country ranking and voting platform. Users pay a fixed fee of <strong>$1.00</strong>{" "}
-        per vote (plus a $0.49 platform fee, totalling $1.49) to cast one vote for any country. Votes are tallied and
-        displayed on a live public leaderboard.
+        RateMyCountry.lol is a country ranking and voting platform. Users pay a flat fee of <strong>$1.00</strong>{" "}
+        per vote to cast one vote for any country. Votes are tallied and displayed on a live public leaderboard.
       </p>
 
       <h2>2. Eligibility</h2>
@@ -31,7 +30,7 @@ export default function TermsPage() {
 
       <h2>3. Payments &amp; Fees</h2>
       <ul>
-        <li>Each vote costs <strong>$1.00</strong> (vote bid) + <strong>$0.49</strong> platform fee = <strong>$1.49 total</strong>.</li>
+        <li>Each vote costs <strong>$1.00 total</strong>. There are no additional platform or hidden fees.</li>
         <li>All payments are processed by Dodo Payments. By paying, you also agree to Dodo Payments&apos; terms.</li>
         <li>Fees are non-refundable once a vote has been registered on the leaderboard.</li>
         <li>We do not store payment card details.</li>

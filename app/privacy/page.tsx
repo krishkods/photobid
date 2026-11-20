@@ -59,7 +59,7 @@ export default function PrivacyPage() {
       <p>We do not sell your personal information. We may share it only:</p>
       <ul>
         <li>
-          <strong>With Dodo Payments</strong> — to process your $1.49 payment (the payment gateway).
+          <strong>With Dodo Payments</strong> — to process your $1.00 payment (the payment gateway).
         </li>
         <li>
           <strong>With Vercel</strong> — our hosting provider, which may log requests in transit.

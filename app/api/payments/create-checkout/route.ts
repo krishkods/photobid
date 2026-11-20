@@ -7,9 +7,9 @@ import Payment from "@/models/Payment";
 
 export const runtime = "nodejs";
 
-const FIXED_VOTE_CENTS = 100; // $1.00 fixed bid
-const PLATFORM_FEE_CENTS = 49; // $0.49 platform fee
-const TOTAL_AMOUNT_CENTS = FIXED_VOTE_CENTS + PLATFORM_FEE_CENTS; // $1.49 total per vote
+const FIXED_VOTE_CENTS = 100; // $1.00 per vote
+const PLATFORM_FEE_CENTS = 0; // No platform fee
+const TOTAL_AMOUNT_CENTS = FIXED_VOTE_CENTS; // $1.00 total per vote
 
 export async function POST(request: NextRequest) {
   try {
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
 
     await connectDb();
 
-    // Create payment record in MongoDB for 149 cents ($1.49)
+    // Create payment record in MongoDB for 100 cents ($1.00)
     const payment = await Payment.create({
       countryCode,
       countryName,
@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
           checkoutUrl: checkout.checkoutUrl,
           countryCode,
           countryName,
-          amount: "1.49",
+          amount: "1.00",
         },
         { status: 201 }
       );

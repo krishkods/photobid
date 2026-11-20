@@ -272,7 +272,7 @@ export default function CountryVoteModal({
             </span>
           </div>
           <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-            * An additional $0.49 platform processing fee will be applied during secure checkout.
+            * Exactly $1.00 per vote via secure checkout. No additional platform fees.
           </p>
         </div>
 

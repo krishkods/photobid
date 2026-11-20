@@ -28,8 +28,7 @@ export default function GuidelinesPage() {
         </li>
         <li>
           <strong>Cast your ballot</strong> — Click &quot;Cast Official Ballot — Pay $1 ↗&quot;. You will be taken to a
-          secure Dodo Payments checkout page. The total charge is <strong>$1.49</strong> ($1.00 vote + $0.49 platform
-          fee).
+          secure Dodo Payments checkout page. The total charge is exactly <strong>$1.00</strong> with no added platform fees.
         </li>
         <li>
           <strong>Confirmation</strong> — After payment, your vote is instantly registered and your country&apos;s rank
@@ -39,7 +38,7 @@ export default function GuidelinesPage() {
 
       <h2>Vote Limits</h2>
       <p>
-        There is no hard limit on how many times you may vote, but each vote requires a separate $1.49 payment.
+        There is no hard limit on how many times you may vote, but each vote requires a separate $1.00 payment.
         Automated or scripted voting is prohibited and will result in vote invalidation without refund.
       </p>
 

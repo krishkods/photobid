@@ -459,7 +459,7 @@ export default function OfficialVoteStation({
             </button>
 
             <p className="mt-2 text-center text-[10px] text-zinc-400">
-              * Secure 256-bit checkout via Dodo Payments • +$0.49 platform processing fee added at checkout
+              * Secure 256-bit checkout via Dodo Payments • No hidden fees
             </p>
           </div>
         </div>

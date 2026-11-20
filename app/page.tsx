@@ -129,18 +129,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-10 pt-10 text-center sm:px-6 sm:pt-14 lg:pb-16 lg:pt-14">
-        {/* Top Total Votes Cast Counter Badge */}
-        {totalVotes !== null && (
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-zinc-200/90 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/80">
-            <span className="flex h-2 w-2 rounded-full bg-[#b82a50] animate-pulse" />
-            <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-              Total Votes Cast:
-            </span>
-            <span className="text-sm font-black text-zinc-950 dark:text-white tracking-tight">
-              {totalVotes.toLocaleString()}
-            </span>
-          </div>
-        )}
+   
 
         {/* Headline */}
         <h1 className="text-2xl font-black leading-tight tracking-[-0.06em]">
@@ -155,6 +144,16 @@ export default function Home() {
           Cast your vote to boost your nation to the top of the global leaderboard.
           Every vote is $1.00 fixed. No signup needed.
         </p>
+
+             {/* Top Total Votes Cast Counter Badge */}
+        {totalVotes !== null && (
+          <div className="mb-6 mt-2 flex-col items-center gap-2.5">
+            <span className="text-[17px] font-semibold text-black dark:text-zinc-400">
+              Total Votes Cast:
+            </span>
+              <AnimatedCounter value={totalVotes} />
+          </div>
+        )}
 
         {/* CTA Buttons */}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -266,4 +265,49 @@ export default function Home() {
       </div>
     </main>
   );
+}
+
+
+function AnimatedCounter({ value }: { value: number }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (value <= 0) {
+      setCount(0);
+      return;
+    }
+
+    let animationFrame: number;
+    const duration = 3000;
+    const startTime = performance.now();
+
+    const animate = (currentTime: number) => {
+      const progress = Math.min(
+        (currentTime - startTime) / duration,
+        1
+      );
+
+      // Ease-out animation
+      const easedProgress = 1 - Math.pow(1 - progress, 4);
+
+      setCount(Math.floor(easedProgress * value));
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        setCount(value);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [value]);
+
+  return (
+
+    <>
+  <p className="text-2xl font-black text-[#b82a50] dark:text-[#b82a50] tracking-tight">{count.toLocaleString("en-US")}</p>
+  </>
+  )
 }
