@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
+<<<<<<< HEAD
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import TopProgressBar from "@/components/TopProgressBar";
 import GlobalStatsBanner from "@/components/GlobalStatsBanner";
+=======
+import { Montserrat } from "next/font/google";
+import "./globals.css";
+import Footer from "@/components/Footer";
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
 import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -27,80 +29,48 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://photobid.space"),
+  metadataBase: new URL("https://ratemycountry.lol"),
 
   title: {
-    default: "PhotoBid — The Internet's Billboard | Discover, Compete & Share",
-    template: "%s | PhotoBid",
+    default: "RateMyCountry — Global Country Rankings & Voting Leaderboard",
+    template: "%s | RateMyCountry",
   },
 
   description:
-    "PhotoBid is the internet's billboard. Creators upload photos, attach their social handles, and compete for the global #1 spotlight through community bidding and boosts.",
+    "Vote for your country and watch it climb the global leaderboard. Ranked by community votes with official flags. Fixed $1.00 bid per vote.",
 
-  applicationName: "PhotoBid",
+  applicationName: "RateMyCountry",
 
   keywords: [
-    "PhotoBid",
-    "internet billboard",
-    "photo bidding",
-    "creator spotlight",
-    "photo sharing",
-    "image gallery",
-    "discover creators",
-    "visual competition",
-    "social ranking",
-    "digital billboard",
-    "creators billboard",
+    "RateMyCountry",
+    "country rankings",
+    "vote for country",
+    "world country leaderboard",
+    "country flags",
+    "rank countries",
   ],
-
-  authors: [
-    {
-      name: "PhotoBid",
-      url: "https://photobid.space",
-    },
-  ],
-
-  creator: "PhotoBid",
-  publisher: "PhotoBid",
-
-  alternates: {
-    canonical: "/",
-  },
 
   icons: {
     icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/logo.png",
   },
 
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://photobid.space",
-    siteName: "PhotoBid",
-    title: "PhotoBid — The Internet's Billboard | Discover, Compete & Share",
+    url: "https://ratemycountry.lol",
+    siteName: "RateMyCountry",
+    title: "RateMyCountry — Global Country Rankings & Voting Leaderboard",
     description:
-      "Publish your visual artwork, attach your handle, and compete for the #1 spotlight on the internet's permanent billboard.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "PhotoBid — The Internet's Billboard",
-        type: "image/png",
-      },
-    ],
+      "Vote for your country and watch it climb the global leaderboard with official flags. Cast your vote for $1.00.",
   },
 
   twitter: {
     card: "summary_large_image",
-    site: "@krishkods",
-    creator: "@krishkods",
-    title: "PhotoBid — The Internet's Billboard | Discover, Compete & Share",
+    title: "RateMyCountry — Global Country Rankings",
     description:
-      "Publish your visual artwork, attach your handle, and compete for the #1 spotlight on the internet's permanent billboard.",
-    images: ["/og-image.png"],
+      "Vote for your country and watch it climb the global leaderboard with official flags.",
   },
+<<<<<<< HEAD
 
   robots: {
     index: true,
@@ -198,6 +168,8 @@ const jsonLd = {
       ],
     },
   ],
+=======
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
 };
 
 export default function RootLayout({
@@ -208,6 +180,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+<<<<<<< HEAD
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -240,6 +213,13 @@ export default function RootLayout({
           {children}
         </div>
         <GlobalStatsBanner />
+=======
+      className={`${montserrat.variable} font-sans h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <Analytics />
+        {children}
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
         <Footer />
       </body>
     </html>

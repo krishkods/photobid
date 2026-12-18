@@ -1,53 +1,52 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Content Policy",
-  description:
-    "PhotoBid's official content policy. Guidelines on acceptable imagery, intellectual property, adult content labeling, and safety requirements.",
-  alternates: {
-    canonical: "/content-policy",
-  },
-  openGraph: {
-    title: "Content Policy | PhotoBid",
-    description:
-      "PhotoBid's official content policy. Guidelines on acceptable imagery, intellectual property, adult content labeling, and safety requirements.",
-    url: "https://photobid.space/content-policy",
-  },
+  description: "Content policy for RateMyCountry.lol.",
 };
 
 export default function ContentPolicyPage() {
   return (
+<<<<<<< HEAD
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-16 text-zinc-900">
       <Link href="/" className="font-black">
         photobid<span className="text-blue-500">.space</span>
       </Link>
+=======
+    <main className="max-w-3xl mx-auto px-6 py-16 prose prose-invert">
+      <h1>Content Policy</h1>
+      <p className="text-sm text-zinc-500">Last updated: November 2026</p>
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
 
-      <h1 className="mt-12 text-4xl font-black">Content Policy</h1>
+      <p>
+        RateMyCountry.lol displays publicly visible information associated with votes: voter names, titles, country
+        selections, and leaderboard rankings. This Content Policy governs what is permitted.
+      </p>
 
-      <div className="mt-8 space-y-5 text-sm leading-7 text-zinc-600">
-        <p>
-          Photobid.space is currently operated by Krish Khare as an
-          independent online service. Users are responsible for their uploads,
-          labels, rights, permissions, consent, and compliance with applicable
-          laws.
-        </p>
+      <h2>Permitted Content</h2>
+      <ul>
+        <li>Your real or preferred name as a voter</li>
+        <li>Official or creative voter titles (Citizen, Ambassador, Delegate, etc.)</li>
+        <li>Your genuine country selection</li>
+      </ul>
 
-        <p>
-          Users may upload mature, violent, disturbing, or sensitive content
-          only when it complies with applicable law and Photobid.space
-          policies. Such content must be accurately marked{" "}
-          <strong>NSFW</strong> where appropriate.
-        </p>
+      <h2>Prohibited Content</h2>
+      <p>The following are strictly prohibited in voter names, titles, or any user-submitted fields:</p>
+      <ul>
+        <li>Hate speech, slurs, or content targeting any ethnic, national, or religious group</li>
+        <li>Profanity or sexually explicit language</li>
+        <li>Impersonation of real individuals, government officials, or organisations</li>
+        <li>Spam, URLs, or promotional content</li>
+        <li>Content that violates any applicable law</li>
+      </ul>
 
-        <p>
-          NSFW labeling does not permit real nudity, pornography, explicit
-          sexual activity, or sexually exploitative material. Photobid.space
-          may remove such content at any time, including content that is
-          incorrectly labeled, misleadingly categorized, or uploaded to evade
-          these restrictions.
-        </p>
+      <h2>Moderation</h2>
+      <p>
+        We reserve the right to remove, edit, or redact any voter name or title that violates this policy. Repeated
+        violations may result in a permanent ban from the platform.
+      </p>
 
+<<<<<<< HEAD
         <p>
           The following content is strictly prohibited:
         </p>
@@ -123,6 +122,13 @@ export default function ContentPolicyPage() {
           .
         </p>
       </div>
+=======
+      <h2>Reporting</h2>
+      <p>
+        To report a content violation, email{" "}
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a> with a description of the issue.
+      </p>
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
     </main>
   );
 }

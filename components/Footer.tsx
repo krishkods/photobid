@@ -1,45 +1,58 @@
+
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-zinc-200/70 bg-white/60 px-6 py-12 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/60 lg:px-10">
+    <footer className="border-t border-zinc-200 bg-white px-6 py-10 dark:border-white/10 dark:bg-zinc-950 lg:px-10">
       <div className="mx-auto max-w-7xl">
-        {/* Footer Top */}
-        <div className="flex flex-col justify-between gap-10 md:flex-row">
+        <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
           {/* Brand */}
-          <div className="max-w-xs">
+          <div className="max-w-sm">
             <Link
               href="/"
-              className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white"
+              className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
             >
+<<<<<<< HEAD
               photobid<span className="text-blue-500">.space</span>
+=======
+                        <Image src="/images/ratemycountry.png" alt="RateMyCountry.lol Logo" width={40} height={40} className="hidden sm:block rounded-2xl" />
+              
+              <span>
+                RateMyCountry
+                <span className="text-[#b82a50]">.lol</span>
+              </span>
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
             </Link>
 
-            <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-              A place to share your world, discover new perspectives, and
-              connect with people who matter.
+            <p className="mt-2 max-w-xs text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+              A global leaderboard where every vote counts.
+              Represent your country and help it climb.
             </p>
           </div>
 
-          {/* Links */}
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16">
-            {/* Product */}
+          {/* Navigation */}
+          <div className="flex gap-16">
             <div>
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
-                Product
+              <h3 className="mb-3 text-xs font-semibold text-zinc-900 dark:text-white">
+                Explore
               </h3>
-
-              <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
+              <ul className="space-y-2 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
+<<<<<<< HEAD
                   <Link
                     href="/gallery"
                     className="transition hover:text-blue-500"
                   >
                     Explore Gallery
+=======
+                  <Link href="/#leaderboard" className="transition hover:text-[#b82a50]">
+                    Leaderboard
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
                   </Link>
                 </li>
-
                 <li>
+<<<<<<< HEAD
                   <Link
                     href="/how-it-works"
                     className="transition hover:text-blue-500"
@@ -54,19 +67,22 @@ export default function Footer() {
                     className="transition hover:text-blue-500"
                   >
                     Community Guidelines
+=======
+                  <Link href="/#how-it-works" className="transition hover:text-[#b82a50]">
+                    How it works
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Company */}
             <div>
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
-                Company
+              <h3 className="mb-3 text-xs font-semibold text-zinc-900 dark:text-white">
+                Legal
               </h3>
-
-              <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
+              <ul className="space-y-2 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
+<<<<<<< HEAD
                   <a
                     href="mailto:space.photobid@gmail.com"
                     className="transition hover:text-blue-500"
@@ -101,10 +117,14 @@ export default function Footer() {
                     className="transition hover:text-blue-500"
                   >
                     Privacy Policy
+=======
+                  <Link href="/privacy" className="transition hover:text-[#b82a50]">
+                    Privacy
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
                   </Link>
                 </li>
-
                 <li>
+<<<<<<< HEAD
                   <Link
                     href="/terms"
                     className="transition hover:text-blue-500"
@@ -137,6 +157,10 @@ export default function Footer() {
                     className="transition hover:text-blue-500"
                   >
                     Report Content
+=======
+                  <Link href="/terms" className="transition hover:text-[#b82a50]">
+                    Terms
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
                   </Link>
                 </li>
               </ul>
@@ -144,9 +168,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="my-10 h-px bg-zinc-200/70 dark:bg-white/10" />
+        {/* Bottom */}
+        <div className="mt-10 flex flex-col gap-3 border-t border-zinc-200 pt-5 text-xs text-zinc-500 dark:border-white/10 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} RateMyCountry. All rights reserved.
+          </p>
 
+<<<<<<< HEAD
         {/* Footer Bottom */}
        {/* Footer Bottom */}
 <div className="flex flex-col items-center justify-between gap-5 text-center text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:text-left">
@@ -191,6 +219,9 @@ export default function Footer() {
     Made with <span className="text-blue-500">♥</span> for the internet
   </p>
 </div>
+=======
+        </div>
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
       </div>
     </footer>
   );

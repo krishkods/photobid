@@ -85,13 +85,15 @@ export type DodoPayment = Awaited<
 // }
 export async function createDodoCheckout(input: {
   paymentId: string;
-  postId: string;
-  userId: string;
+  countryCode?: string;
+  countryName?: string;
+  postId?: string;
+  userId?: string;
   amountCents: number;
-  customer: { email: string; name?: string };
+  customer?: { email?: string; name?: string };
 }) {
-  const email = input.customer.email.trim();
-  const name = input.customer.name?.trim();
+  const email = input.customer?.email?.trim();
+  const name = input.customer?.name?.trim();
 
   try {
     const session = await getDodoClient().checkoutSessions.create({
@@ -108,17 +110,23 @@ export async function createDodoCheckout(input: {
         allow_phone_number_collection: false,
         require_phone_number: false,
       },
-      customer: {
-        email,
-        ...(name ? { name } : {}),
-      },
+      ...(email
+        ? {
+            customer: {
+              email,
+              ...(name ? { name } : {}),
+            },
+          }
+        : {}),
       return_url: `${getAppUrl()}/payment/verification?paymentId=${encodeURIComponent(input.paymentId)}`,
       cancel_url: `${getAppUrl()}/payment/verification?paymentId=${encodeURIComponent(input.paymentId)}&cancelled=true`,
       metadata: {
         payment_id: input.paymentId,
-        post_id: input.postId,
-        user_id: input.userId,
-        purpose: "photobid_post_publication",
+        ...(input.countryCode ? { country_code: input.countryCode } : {}),
+        ...(input.countryName ? { country_name: input.countryName } : {}),
+        ...(input.postId ? { post_id: input.postId } : {}),
+        ...(input.userId ? { user_id: input.userId } : {}),
+        purpose: "country_vote",
       },
     });
 
@@ -273,8 +281,9 @@ export function isExpectedDodoPayment(
   payment: DodoPayment,
   expected: {
     paymentId: string;
-    postId: string;
-    userId: string;
+    postId?: string | null;
+    userId?: string | null;
+    countryCode?: string | null;
     amountCents: number;
     currency: string;
     checkoutSessionId?: string | null;
@@ -309,25 +318,18 @@ export function isExpectedDodoPayment(
     return false;
   }
 
-  // Identity validation: match either explicit metadata or the cryptographically unique checkout session ID
-  const hasMatchingMetadata =
-    metaPaymentId === expected.paymentId &&
-    metaPostId === expected.postId &&
-    metaUserId === expected.userId;
-  const hasMatchingSession = Boolean(
+  // Identity validation: match explicit metadata or the cryptographically unique checkout session ID
+  const matchesPaymentId = metaPaymentId === expected.paymentId;
+  const matchesSession = Boolean(
     expected.checkoutSessionId &&
     payment.checkout_session_id &&
     payment.checkout_session_id === expected.checkoutSessionId,
   );
 
-  if (!hasMatchingMetadata && !hasMatchingSession) {
+  if (!matchesPaymentId && !matchesSession) {
     console.error("Dodo payment identity mismatch:", {
       expectedPaymentId: expected.paymentId,
       metaPaymentId,
-      expectedPostId: expected.postId,
-      metaPostId,
-      expectedUserId: expected.userId,
-      metaUserId,
       expectedSession: expected.checkoutSessionId,
       paymentSession: payment.checkout_session_id,
     });

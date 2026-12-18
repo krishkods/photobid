@@ -13,24 +13,54 @@ const PAYMENT_STATUSES = [
 
 const PaymentSchema = new Schema(
   {
+    countryCode: {
+      type: String,
+      uppercase: true,
+      trim: true,
+      index: true,
+    },
+
+    countryName: {
+      type: String,
+      trim: true,
+    },
+
+    voterEmail: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      default: null,
+    },
+
+    voterName: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+
+    voterTitle: {
+      type: String,
+      trim: true,
+      default: "Citizen",
+    },
+
     userId: {
       type: Schema.Types.ObjectId,
-      required: true,
       ref: "User",
+      default: null,
       index: true,
     },
 
     postId: {
       type: Schema.Types.ObjectId,
-      required: true,
       ref: "Post",
+      default: null,
       index: true,
     },
 
     paymentType: {
       type: String,
-      enum: ["initial", "boost"],
-      default: "initial",
+      default: "country_vote",
       index: true,
     },
 
@@ -41,8 +71,6 @@ const PaymentSchema = new Schema(
       default: "dodo",
     },
 
-    // Do not use unique:true here.
-    // The compound partial index below handles uniqueness.
     providerPaymentId: {
       type: String,
       trim: true,
@@ -59,8 +87,21 @@ const PaymentSchema = new Schema(
     amountCents: {
       type: Number,
       required: true,
-      min: 101,
+      default: 149,
+      min: 100,
       max: 10_000_000,
+    },
+
+    voteAmountCents: {
+      type: Number,
+      required: true,
+      default: 100,
+    },
+
+    feeAmountCents: {
+      type: Number,
+      required: true,
+      default: 49,
     },
 
     currency: {
@@ -177,12 +218,9 @@ const PaymentSchema = new Schema(
   }
 );
 
-PaymentSchema.index({ userId: 1, createdAt: -1 });
+PaymentSchema.index({ countryCode: 1, status: 1 });
+PaymentSchema.index({ createdAt: -1 });
 
-PaymentSchema.index({ postId: 1, status: 1 });
-
-// Only enforce uniqueness when providerPaymentId is an actual string.
-// Null or missing providerPaymentId values are ignored.
 PaymentSchema.index(
   { provider: 1, providerPaymentId: 1 },
   {

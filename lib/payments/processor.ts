@@ -7,6 +7,8 @@ import Payment from "@/models/Payment";
 import PaymentWebhookEvent from "@/models/PaymentWebhookEvent";
 import Post from "@/models/Post";
 import User from "@/models/User";
+import Country from "@/models/Country";
+import { codeToFlagEmoji } from "@/lib/countries";
 
 type DodoEventInput = NormalizedDodoEvent;
 
@@ -16,12 +18,14 @@ const FINAL_PAYMENT_STATUSES = new Set<PaymentStatus>(["refunded", "disputed"]);
 
 type PaymentRecord = {
   _id: { toString(): string };
-  postId: { toString(): string };
-  userId: { toString(): string };
+  countryCode?: string | null;
+  countryName?: string | null;
+  postId?: { toString(): string } | null;
+  userId?: { toString(): string } | null;
   amountCents: number;
   currency: string;
   checkoutSessionId?: string | null;
-  paymentType?: "initial" | "boost" | string;
+  paymentType?: "initial" | "boost" | "country_vote" | string;
 };
 
 function mapProviderIntentStatus(status: DodoPayment["status"]): PaymentStatus | null {
@@ -138,77 +142,104 @@ async function applyPaymentTransition(input: {
     return { paymentId: input.payment._id.toString(), status: "unchanged" as const };
   }
 
+  // Handle successful payment
   if (input.targetStatus === "paid") {
-    if (input.payment.paymentType === "boost") {
-      const addedDollars = input.payment.amountCents / 100;
-      await Post.updateOne(
-        { _id: input.payment.postId },
+    // 1. Country Vote registration
+    if (input.payment.countryCode) {
+      const code = input.payment.countryCode.toUpperCase();
+      await Country.updateOne(
+        { code },
         {
-          $inc: {
-            bidCents: input.payment.amountCents,
-            bid: addedDollars,
-            boostCount: 1,
-            boostAmountCents: input.payment.amountCents,
+          $setOnInsert: {
+            name: input.payment.countryName || code,
+            flagEmoji: codeToFlagEmoji(code),
           },
-          $set: {
-            status: "published",
-            paymentStatus: "paid",
-            visibility: "public",
-            moderationStatus: "active",
-          },
+          $inc: { votes: 1, totalAmountUsd: 1 },
+          $set: { lastVotedAt: new Date() },
         },
-      );
-    } else {
-      await Post.updateOne(
-        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
-        { $set: { status: "published", paymentStatus: "paid", visibility: "public", moderationStatus: "active" } },
+        { upsert: true }
       );
     }
 
-    await createReceiptForPayment({
-      paymentId: input.payment._id.toString(),
-      userId: input.payment.userId.toString(),
-      postId: input.payment.postId.toString(),
-      providerPaymentId: input.providerPayment.payment_id,
-      amountCents: input.payment.amountCents,
-      currency: input.payment.currency,
-      invoiceUrl: input.providerPayment.invoice_url ?? null,
-      invoiceId: input.providerPayment.invoice_id ?? null,
-    });
+    // 2. Legacy Post boost/post handling (if postId exists)
+    if (input.payment.postId) {
+      if (input.payment.paymentType === "boost") {
+        const addedDollars = input.payment.amountCents / 100;
+        await Post.updateOne(
+          { _id: input.payment.postId },
+          {
+            $inc: {
+              bidCents: input.payment.amountCents,
+              bid: addedDollars,
+              boostCount: 1,
+              boostAmountCents: input.payment.amountCents,
+            },
+            $set: {
+              status: "published",
+              paymentStatus: "paid",
+              visibility: "public",
+              moderationStatus: "active",
+            },
+          },
+        );
+      } else if (input.payment.userId) {
+        await Post.updateOne(
+          { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
+          { $set: { status: "published", paymentStatus: "paid", visibility: "public", moderationStatus: "active" } },
+        );
+      }
+    }
+
+    // Optional receipt if user and post exist
+    if (input.payment.userId && input.payment.postId) {
+      await createReceiptForPayment({
+        paymentId: input.payment._id.toString(),
+        userId: input.payment.userId.toString(),
+        postId: input.payment.postId.toString(),
+        providerPaymentId: input.providerPayment.payment_id,
+        amountCents: input.payment.amountCents,
+        currency: input.payment.currency,
+        invoiceUrl: input.providerPayment.invoice_url ?? null,
+        invoiceId: input.providerPayment.invoice_id ?? null,
+      });
+    }
   } else if (input.targetStatus === "failed" || input.targetStatus === "cancelled") {
-    if (input.payment.paymentType !== "boost") {
+    if (input.payment.postId && input.payment.paymentType !== "boost") {
       await Post.updateOne(
         { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id, status: "pending_payment" },
         { $set: { status: input.targetStatus === "failed" ? "payment_failed" : "cancelled", paymentStatus: input.targetStatus, visibility: "hidden" } },
       );
     }
   } else if (input.targetStatus === "refunded" || input.targetStatus === "disputed") {
-    if (input.payment.paymentType === "boost") {
-      const reducedDollars = input.payment.amountCents / 100;
-      await Post.updateOne(
-        { _id: input.payment.postId },
+    if (input.payment.countryCode) {
+      const code = input.payment.countryCode.toUpperCase();
+      await Country.updateOne(
+        { code },
         {
-          $inc: {
-            bidCents: -input.payment.amountCents,
-            bid: -reducedDollars,
-            boostCount: -1,
-            boostAmountCents: -input.payment.amountCents,
-          },
-        },
-      );
-    } else {
-      // Hide refunded or disputed posts so they cannot retain public gallery or spotlight placement
-      await Post.updateOne(
-        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
-        { $set: { paymentStatus: input.targetStatus, visibility: "hidden" } },
+          $inc: { votes: -1, totalAmountUsd: -1 },
+        }
       );
     }
-  } else {
-    if (input.payment.paymentType !== "boost") {
-      await Post.updateOne(
-        { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id, status: "pending_payment" },
-        { $set: { paymentStatus: input.targetStatus } },
-      );
+    if (input.payment.postId) {
+      if (input.payment.paymentType === "boost") {
+        const reducedDollars = input.payment.amountCents / 100;
+        await Post.updateOne(
+          { _id: input.payment.postId },
+          {
+            $inc: {
+              bidCents: -input.payment.amountCents,
+              bid: -reducedDollars,
+              boostCount: -1,
+              boostAmountCents: -input.payment.amountCents,
+            },
+          },
+        );
+      } else {
+        await Post.updateOne(
+          { _id: input.payment.postId, ownerId: input.payment.userId, paymentId: input.payment._id },
+          { $set: { paymentStatus: input.targetStatus, visibility: "hidden" } },
+        );
+      }
     }
   }
 
@@ -235,7 +266,9 @@ export async function syncPaymentFromDodo(paymentId: string) {
         const mapped = mapProviderIntentStatus(session.payment_status);
         if (mapped) {
           await Payment.updateOne({ _id: payment._id }, { $set: { status: mapped, processedAt: new Date() } });
-          await Post.updateOne({ _id: payment.postId }, { $set: { status: mapped === "failed" ? "payment_failed" : "cancelled", paymentStatus: mapped, visibility: "hidden" } });
+          if (payment.postId) {
+            await Post.updateOne({ _id: payment.postId }, { $set: { status: mapped === "failed" ? "payment_failed" : "cancelled", paymentStatus: mapped, visibility: "hidden" } });
+          }
           return Payment.findById(payment._id);
         }
       }
@@ -252,8 +285,9 @@ export async function syncPaymentFromDodo(paymentId: string) {
   const providerPayment = await retrieveDodoPayment(providerPaymentId);
   if (!isExpectedDodoPayment(providerPayment, {
     paymentId: payment._id.toString(),
-    postId: payment.postId.toString(),
-    userId: payment.userId.toString(),
+    postId: payment.postId?.toString() ?? null,
+    userId: payment.userId?.toString() ?? null,
+    countryCode: payment.countryCode ?? null,
     amountCents: payment.amountCents,
     currency: payment.currency,
     checkoutSessionId: payment.checkoutSessionId,
@@ -303,8 +337,6 @@ export async function processDodoWebhook(input: DodoEventInput) {
     const providerPayment = await retrieveDodoPayment(input.providerPaymentId);
     const metadata = getDodoMetadata(providerPayment);
     const metaPaymentId = typeof metadata.payment_id === "string" ? metadata.payment_id : typeof metadata.paymentId === "string" ? metadata.paymentId : null;
-    const metaPostId = typeof metadata.post_id === "string" ? metadata.post_id : typeof metadata.postId === "string" ? metadata.postId : null;
-    const metaUserId = typeof metadata.user_id === "string" ? metadata.user_id : typeof metadata.userId === "string" ? metadata.userId : null;
 
     let payment = null;
     if (metaPaymentId && isValidObjectId(metaPaymentId)) {
@@ -318,13 +350,14 @@ export async function processDodoWebhook(input: DodoEventInput) {
     }
 
     if (!payment) {
-      throw new Error("No matching Photobid payment exists.");
+      throw new Error("No matching RateMyCountry payment exists.");
     }
 
     if (!isExpectedDodoPayment(providerPayment, {
       paymentId: payment._id.toString(),
-      postId: payment.postId.toString(),
-      userId: payment.userId.toString(),
+      postId: payment.postId?.toString() ?? null,
+      userId: payment.userId?.toString() ?? null,
+      countryCode: payment.countryCode ?? null,
       amountCents: payment.amountCents,
       currency: payment.currency,
       checkoutSessionId: payment.checkoutSessionId,
@@ -356,8 +389,6 @@ export async function processDodoWebhook(input: DodoEventInput) {
       return { ignored: true, obsoleteCheckoutSession: true };
     }
 
-    // Webhooks may arrive out of order. The payment fetched directly from Dodo is
-    // authoritative; the event type is retained only for audit/idempotency records.
     const targetStatus = mapProviderRefundStatus(providerPayment) ?? mapProviderIntentStatus(providerPayment.status);
     if (!targetStatus) {
       await PaymentWebhookEvent.updateOne({ _id: event._id }, { $set: { processedAt: new Date() }, $unset: { processingStartedAt: 1, processingError: 1 } });

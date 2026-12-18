@@ -1,453 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description:
-    "Read the Terms of Service for PhotoBid. Learn about platform rules, payment processing, content ownership, and user responsibilities.",
-  alternates: {
-    canonical: "/terms",
-  },
-  openGraph: {
-    title: "Terms of Service | PhotoBid",
-    description:
-      "Read the Terms of Service for PhotoBid. Learn about platform rules, payment processing, content ownership, and user responsibilities.",
-    url: "https://photobid.space/terms",
-  },
+  description: "Terms of Service for RateMyCountry.lol — the global country voting platform.",
 };
-
-const sections = [
-  {
-    title: "1. Welcome to Photobid.space",
-    content: (
-      <>
-        <p>
-          These Terms of Service govern your access to and use of Photobid.space
-          ("Photobid.space," "we," "our," or "us"). Photobid.space is a public
-          image-sharing platform where users can upload images, add captions and
-          social-media handles, and participate in a ranking and bidding
-          experience.
-        </p>
-
-        <p>
-          Photobid.space is currently operated by Krish Khare as an independent
-          online service. The service may later be transferred to or operated
-          by a registered business entity.
-        </p>
-
-        <p>
-          By creating an account or using Photobid.space, you agree to these
-          Terms. If you do not agree, do not use the service.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "2. Eligibility and your account",
-    content: (
-      <>
-        <p>
-          You may use Photobid.space only if you are legally permitted to use
-          the service in your location and can enter into a legally binding
-          agreement.
-        </p>
-
-        <ul>
-          <li>You must provide accurate account information.</li>
-          <li>You must keep your password and login credentials secure.</li>
-          <li>You must not share your account with others.</li>
-          <li>You are responsible for activity performed through your account.</li>
-          <li>You must notify us if you suspect unauthorized account access.</li>
-          <li>You must comply with applicable laws and these Terms.</li>
-        </ul>
-
-        <p>
-          We may restrict, suspend, or terminate accounts that violate these
-          Terms, applicable law, or the safety and integrity of Photobid.space.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "3. Your content and responsibility",
-    content: (
-      <>
-        <p>
-          You retain ownership of content you upload. By posting content on
-          Photobid.space, you grant us a limited, non-exclusive, worldwide,
-          royalty-free license to host, store, compress, process, reproduce,
-          display, transmit, and distribute that content as reasonably
-          necessary to operate, secure, moderate, and improve the service.
-        </p>
-
-        <p>
-          This license does not transfer ownership of your content to
-          Photobid.space. It continues only for as long as reasonably necessary
-          for the purposes described above, including technical backups,
-          security records, legal preservation, and dispute resolution where
-          applicable.
-        </p>
-
-        <p>You are solely responsible for:</p>
-
-        <ul>
-          <li>Your uploaded images, captions, labels, and descriptions.</li>
-          <li>The social-media handles or links you publish.</li>
-          <li>Obtaining permission to share every image and identifiable person’s likeness where required.</li>
-          <li>Ensuring that you own or have authorization to publish the content.</li>
-          <li>Ensuring that your content does not violate another person’s rights.</li>
-          <li>Ensuring that your content complies with applicable laws and these Terms.</li>
-        </ul>
-
-        <p>
-          Do not upload another person’s photograph without their permission or
-          another valid legal basis. Do not upload private, leaked, intimate,
-          or non-consensual images of others.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "4. Prohibited content and behavior",
-    content: (
-      <>
-        <p>You may not use Photobid.space to:</p>
-
-        <ul>
-          <li>Upload illegal, abusive, threatening, or hateful content.</li>
-          <li>Upload another person’s photo without permission or a valid legal basis.</li>
-          <li>Harass, threaten, impersonate, exploit, or target another person.</li>
-          <li>Share private or sensitive personal information without authorization.</li>
-          <li>Upload real nudity, pornography, or sexually explicit material.</li>
-          <li>Upload sexual content involving minors or child sexual abuse material.</li>
-          <li>Distribute non-consensual intimate imagery, revenge pornography, or leaked private photos.</li>
-          <li>Distribute malware, scams, phishing, or deceptive promotions.</li>
-          <li>Infringe copyrights, trademarks, privacy rights, publicity rights, or other rights.</li>
-          <li>Manipulate rankings through bots, fraud, fake engagement, or automated abuse.</li>
-          <li>Attempt to disrupt, reverse engineer, probe, or attack the service.</li>
-          <li>Upload content that promotes exploitation, dangerous illegal activity, or abuse.</li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    title: "5. Mature and NSFW content",
-    content: (
-      <>
-        <p>
-          Mature, violent, disturbing, or sensitive content may be permitted
-          when it complies with applicable law and Photobid.space policies.
-          Content that may not be suitable for everyone must be accurately
-          marked <strong>NSFW</strong>.
-        </p>
-
-        <p>
-          NSFW labeling does not permit real nudity, pornography, explicit
-          sexual activity, sexual exploitation, or other prohibited material.
-          Such content may be removed without notice.
-        </p>
-
-        <p>
-          Users must not use an NSFW label to disguise, bypass, or
-          intentionally misrepresent prohibited content.
-        </p>
-
-        <p>
-          Photobid.space may determine whether content is suitable for the
-          platform and may hide, restrict, reject, or remove content at its
-          discretion, subject to applicable law.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "6. Public content and screenshots",
-    content: (
-      <>
-        <p>
-          Content posted on Photobid.space may be visible to other users and
-          potentially accessible through search engines while it is available.
-          Public content may be copied, screenshotted, recorded, downloaded,
-          or redistributed by others.
-        </p>
-
-        <p>
-          We cannot guarantee that content will not be saved, copied, or shared
-          by someone else after publication.
-        </p>
-
-        <p>
-          Do not post anything that you would not be comfortable becoming
-          publicly accessible.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "7. Image storage and deletion",
-    content: (
-      <>
-        <p>
-          Uploaded photos remain available in the public gallery indefinitely
-          until the post owner deletes them or Photobid.space removes,
-          restricts, or disables access to them.
-        </p>
-
-        <p>
-          We may remove or restrict content for policy violations, legal
-          obligations, security concerns, reports, abuse prevention, or
-          operational reasons.
-        </p>
-
-        <p>
-          Deletion may be affected by technical delays, backups, caching, legal
-          preservation requirements, or copies made by third parties.
-        </p>
-
-        <p>
-          Deleting an image from Photobid.space does not remove screenshots,
-          downloads, reposts, or other copies created by others.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "8. Removal requests and reports",
-    content: (
-      <>
-        <p>
-          If you need an image removed, believe content violates your rights,
-          or have a safety concern, use the available reporting tools or
-          contact the service through the official support channel listed on
-          Photobid.space.
-        </p>
-
-        <p>
-          Include the post link and relevant details. We may request reasonable
-          information to verify ownership, identity, consent, or the legitimacy
-          of a request.
-        </p>
-
-        <p>
-          Submitting a report does not guarantee immediate removal or a
-          particular outcome. We may investigate, restrict, remove, restore, or
-          take other appropriate action.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "9. Payments, bids, and refunds (Strict No-Refund Policy)",
-    content: (
-      <>
-        <p>
-          Certain features on Photobid.space require payment, including
-          initial post bids, community boosts, promotional visibility, rankings,
-          and digital billboard spotlight placements. Before completing a
-          purchase, you will be shown the applicable price, currency, and payment details.
-        </p>
-
-        <p>
-          <strong>All Bids and Boosts are Final and Non-Refundable:</strong> All
-          payments made on Photobid.space represent immediate access to digital
-          placement and real-time algorithmic ranking services. Because these
-          digital visibility services are executed and fulfilled immediately upon
-          successful payment confirmation, <strong>all payments, bids, and boosts
-          are strictly final and non-refundable</strong> to the maximum extent
-          permitted by applicable law.
-        </p>
-
-        <p>
-          <strong>Dynamic Leaderboard and Outbidding Acknowledgment:</strong>{" "}
-          Photobid.space operates an open, dynamic attention marketplace. You
-          explicitly acknowledge and agree that:
-        </p>
-
-        <ul>
-          <li>A bid or boost does not guarantee permanent placement, a fixed duration in any ranking, or a guaranteed number of views, clicks, or followers.</li>
-          <li>Other users may place higher bids or boosts at any time, which will displace your post or rank. Being outbid, pushed down the leaderboard, or knocked off the podium is a core mechanic of the platform and does not constitute a service defect or grounds for a refund.</li>
-          <li>Performance, attention ROI, and audience reach fluctuate based on visitor activity, market competition, and content appeal.</li>
-        </ul>
-
-        <p>
-          <strong>Policy Violations and Moderation Forfeiture:</strong> If a post
-          is hidden, restricted, or permanently removed by our moderation team
-          due to a violation of our Content Policy, Community Guidelines, or these
-          Terms (such as prohibited pornography, non-consensual imagery, copyright
-          infringement, or malicious conduct), <strong>all associated bid and boost
-          payments are forfeited</strong> and will not be refunded.
-        </p>
-
-        <p>
-          <strong>Chargebacks and Payment Disputes:</strong> By completing a
-          transaction, you agree not to file unjustified chargebacks, payment
-          disputes, or claims with your bank or card issuer on grounds of
-          dissatisfaction with ranking outcomes, being outbid, or voluntary
-          deletion of your post. Users who initiate fraudulent or bad-faith
-          disputes may have their accounts, posts, and access permanently revoked.
-        </p>
-
-        <p>
-          <strong>Exceptional Circumstances and Statutory Rights:</strong> We
-          may consider refunds in limited cases where required by applicable law,
-          where an inadvertent duplicate charge was processed, or where a verified
-          technical billing error occurred. Nothing in this section limits mandatory
-          consumer rights that cannot be legally excluded under local law.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "10. Disclaimer and limitation of liability",
-    content: (
-      <>
-        <p>
-          Photobid.space is provided on an "as is" and "as available" basis.
-          To the maximum extent permitted by applicable law, we do not
-          guarantee that the service will always be uninterrupted, secure,
-          accurate, available, or error-free.
-        </p>
-
-        <p>
-          We do not guarantee specific views, rankings, engagement, earnings,
-          audience responses, payment outcomes, or other results from using
-          Photobid.space.
-        </p>
-
-        <p>
-          To the maximum extent permitted by law, Photobid.space is not
-          responsible for user-generated content, third-party actions,
-          screenshots, downloads, redistribution, ranking outcomes, or losses
-          arising from content uploaded or shared by users.
-        </p>
-
-        <p>
-          Nothing in these Terms excludes or limits liability that cannot be
-          excluded or limited under applicable law.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "11. Changes to these Terms",
-    content: (
-      <p>
-        We may update these Terms from time to time as Photobid.space evolves,
-        features change, or legal requirements develop. When changes are made,
-        we will update the date shown on this page. Where required by law, we
-        will provide additional notice. Continued use of Photobid.space after
-        revised Terms become effective means you accept them to the extent
-        permitted by applicable law.
-      </p>
-    ),
-  },
-  {
-    title: "12. Suspension, termination, and service changes",
-    content: (
-      <>
-        <p>
-          We may modify, suspend, restrict, or discontinue any part of
-          Photobid.space at any time, including features, rankings, payment
-          functionality, or content availability.
-        </p>
-
-        <p>
-          We may suspend or terminate access to an account or remove content
-          when we reasonably believe it is necessary to enforce these Terms,
-          protect users, investigate abuse, comply with law, or protect the
-          service.
-        </p>
-
-        <p>
-          You may stop using Photobid.space at any time. Provisions concerning
-          content rights, public copies, payments, disclaimers, liability,
-          disputes, and other provisions that should reasonably survive
-          termination will continue to apply.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "13. Indemnification",
-    content: (
-      <p>
-        To the maximum extent permitted by applicable law, you agree to
-        defend, indemnify, and hold harmless Photobid.space and its operator
-        from claims, losses, liabilities, damages, costs, and expenses arising
-        from your content, your use of the service, your violation of these
-        Terms, your violation of applicable law, or your infringement of
-        another person’s rights.
-      </p>
-    ),
-  },
-  {
-    title: "14. Adult content, review, and enforcement",
-    content: (
-      <>
-        <p>
-          Users are responsible for their uploads, labels, rights, permissions,
-          and consent. Mature, violent, disturbing, or sensitive content may
-          be permitted when accurately labeled NSFW and compliant with
-          applicable law and Photobid.space policies.
-        </p>
-
-        <p>
-          Real nudity, pornography, explicit sexual activity, sexual content
-          involving minors, child sexual abuse material, non-consensual
-          intimate imagery, revenge pornography, sexual exploitation,
-          blackmail, and other prohibited sexual material are not allowed.
-        </p>
-
-        <p>
-          Photobid.space may manually review uploaded content and reports, but
-          does not guarantee that every violation will be detected immediately.
-          Content with a false, misleading, or intentionally evasive label may
-          be removed without notice.
-        </p>
-
-        <p>
-          Violating content may be hidden, rejected, restricted, or permanently
-          removed. Associated listings or transactions may be cancelled, and
-          users may lose refund eligibility where legally permitted and
-          consistent with applicable purchase terms.
-        </p>
-
-        <p>
-          Accounts may be restricted, suspended, or permanently deleted for
-          serious or repeated violations. Photobid.space may cooperate with
-          valid legal requests. These policies do not override mandatory legal
-          protections.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "15. Governing law and disputes",
-    content: (
-      <>
-        <p>
-          These Terms are subject to applicable law. Any governing-law or
-          jurisdiction provisions will apply only to the extent permitted by
-          the laws applicable to you and the service operator.
-        </p>
-
-        <p>
-          Before pursuing a formal dispute, you agree to make a reasonable
-          effort to contact Photobid.space and explain the issue so that the
-          matter may be reviewed and potentially resolved informally.
-        </p>
-
-        <p>
-          This section does not prevent you from exercising mandatory rights or
-          remedies available under applicable law.
-        </p>
-      </>
-    ),
-  },
-];
 
 export default function TermsPage() {
   return (
+<<<<<<< HEAD
     <main className="relative min-h-screen overflow-hidden bg-[#fafafa] text-zinc-900">
       <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue-200/50 blur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-40 h-[520px] w-[520px] rounded-full bg-cyan-100/70 blur-3xl" />
@@ -460,31 +20,48 @@ export default function TermsPage() {
           >
             photobid<span className="text-blue-500">.space</span>
           </Link>
+=======
+    <main className="max-w-3xl mx-auto px-6 py-16 prose prose-invert">
+      <h1>Terms of Service</h1>
+      <p className="text-sm text-zinc-500">Last updated: November 2026</p>
 
-          <nav className="hidden items-center gap-6 text-sm text-zinc-500 sm:flex">
-            <Link className="transition hover:text-zinc-950" href="/">
-              Home
-            </Link>
+      <p>
+        Welcome to <strong>RateMyCountry.lol</strong>. By accessing or using our platform you agree to these Terms of
+        Service. Please read them carefully.
+      </p>
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
 
-            <Link
-              className="font-semibold text-zinc-950"
-              href="/terms"
-            >
-              Terms
-            </Link>
+      <h2>1. The Service (Fun Community Project)</h2>
+      <p>
+        RateMyCountry.lol is an independent, community-driven entertainment project. It is <strong>not</strong> an official government agency, United Nations body, diplomatic registry, or sanctioned national ranking service. All terminology such as &quot;Official Ballot&quot;, &quot;Delegate&quot;, or &quot;Ambassador&quot; is used purely for thematic, entertainment, and gamification purposes.
+      </p>
+      <p>
+        Users pay a flat fee of <strong>$1.00</strong> per vote to cast one vote for any country of their choice. Votes are tallied and displayed on a live community leaderboard.
+      </p>
 
-            <Link className="transition hover:text-zinc-950" href="/privacy">
-              Privacy
-            </Link>
+      <h2>2. Eligibility</h2>
+      <p>
+        You must be at least 18 years old and legally able to enter binding contracts in your jurisdiction. By
+        voting, you represent that you meet these requirements.
+      </p>
 
-            <Link
-              className="transition hover:text-zinc-950"
-              href="/guidelines"
-            >
-              Guidelines
-            </Link>
-          </nav>
+      <h2>3. Payments &amp; Fees</h2>
+      <ul>
+        <li>Each vote costs <strong>$1.00 total</strong>. There are no additional platform or hidden fees.</li>
+        <li>All payments are processed by Dodo Payments. By paying, you also agree to Dodo Payments&apos; terms.</li>
+        <li>Fees are non-refundable once a vote has been registered on the leaderboard.</li>
+        <li>We do not store payment card details.</li>
+      </ul>
 
+      <h2>4. Votes &amp; Leaderboard</h2>
+      <ul>
+        <li>Each successful payment registers exactly one vote for the selected country.</li>
+        <li>The leaderboard is updated in real time as votes are confirmed.</li>
+        <li>We reserve the right to remove fraudulent votes or votes obtained by automated means.</li>
+        <li>Purchasing votes does not grant any ownership, rights, or guarantees regarding leaderboard position.</li>
+      </ul>
+
+<<<<<<< HEAD
           <Link
             href="/"
             className="rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-600"
@@ -507,50 +84,51 @@ export default function TermsPage() {
               you post.
             </span>
           </h1>
+=======
+      <h2>5. Acceptable Use</h2>
+      <p>You agree <strong>not</strong> to:</p>
+      <ul>
+        <li>Use bots, scripts, or automated tools to cast votes</li>
+        <li>Attempt to manipulate, exploit, or reverse-engineer the voting system</li>
+        <li>Use stolen or unauthorised payment methods</li>
+        <li>Violate any applicable laws or regulations</li>
+      </ul>
 
-          <p className="mt-6 text-base leading-8 text-zinc-500">
-            These Terms explain how Photobid.space works, what you can post,
-            what you are responsible for, and how content, payments, and
-            accounts are handled.
-          </p>
+      <h2>6. Intellectual Property</h2>
+      <p>
+        All content, design, code, and branding on RateMyCountry.lol is owned by or licensed to us. Country names and
+        flag data are in the public domain. You may not copy or reproduce the platform without prior written consent.
+      </p>
 
-          <p className="mt-4 text-xs font-medium text-zinc-400">
-            Last updated: September 22, 2026
-          </p>
-        </div>
+      <h2>7. Disclaimers &amp; Non-Official Status</h2>
+      <p>
+        The platform is provided &quot;as is&quot; without any warranty of any kind. <strong>This is a novelty entertainment project and not an official government or diplomatic ranking.</strong> Leaderboard standings are determined solely by user-submitted paid votes and do not reflect any official geopolitical status, socioeconomic metric, diplomatic endorsement, or assessment of any nation.
+      </p>
+>>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
 
-        <article className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-[0_25px_90px_rgba(24,24,27,0.07)] backdrop-blur-2xl sm:p-10">
-          <div className="mb-10 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-900">
-            <strong>Important:</strong> Photobid.space is a public image-sharing
-            platform. Only upload content you have the right to share and that
-            you are comfortable making publicly visible.
-          </div>
+      <h2>8. Limitation of Liability</h2>
+      <p>
+        To the fullest extent permitted by law, RateMyCountry.lol and its operators shall not be liable for any
+        indirect, incidental, or consequential damages arising from your use of the platform.
+      </p>
 
-          <div className="space-y-10 text-sm leading-7 text-zinc-600">
-            {sections.map((section) => (
-              <section key={section.title}>
-                <h2 className="mb-3 text-lg font-bold tracking-tight text-zinc-950">
-                  {section.title}
-                </h2>
+      <h2>9. Changes to These Terms</h2>
+      <p>
+        We may update these Terms at any time. Continued use of the platform after changes constitutes acceptance of
+        the updated Terms.
+      </p>
 
-                <div className="space-y-4 [&_li]:ml-5 [&_li]:list-disc">
-                  {section.content}
-                </div>
-              </section>
-            ))}
-          </div>
+      <h2>10. Governing Law</h2>
+      <p>
+        These Terms are governed by the laws of the jurisdiction in which RateMyCountry.lol is registered, without
+        regard to conflict-of-law provisions.
+      </p>
 
-          <div className="mt-12 border-t border-zinc-100 pt-8">
-              <p className="text-sm leading-6 text-zinc-500">
-              Questions about these Terms? Contact us at <a href="mailto:space.photobid@gmail.com" className="underline">
-                space.photobid@gmail.com
-              </a>
-              through your registered account email or the official X
-              channel provided on Photobid.space.
-            </p>
-          </div>
-        </article>
-      </div>
+      <h2>11. Contact</h2>
+      <p>
+        Questions? Email us at{" "}
+        <a href="mailto:krishkhare91@gmail.com">krishkhare91@gmail.com</a>.
+      </p>
     </main>
   );
 }
