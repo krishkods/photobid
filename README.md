@@ -7,8 +7,6 @@
 
 PhotoBid is a real-time marketplace where creators publish visual work, place bids, and compete for a featured position on the platform.
 
-[Live website](https://photobid.space) · [How it works](https://photobid.space/how-it-works) · [Creator gallery](https://photobid.space/gallery)
-
 ![Next.js](https://img.shields.io/badge/Next.js-16.3.4-black?logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19.2.8-149ECA?logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)
