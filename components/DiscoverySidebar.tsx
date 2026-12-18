@@ -92,8 +92,8 @@ function PostList({
               className={[
                 "group relative flex items-center gap-3 rounded-2xl p-2.5",
                 "border border-transparent transition-all duration-300",
-                "hover:border-fuchsia-200/70 hover:bg-fuchsia-50/60",
-                "dark:hover:border-fuchsia-500/15 dark:hover:bg-fuchsia-500/[0.06]",
+                "hover:border-blue-200/70 hover:bg-blue-50/60",
+                "dark:hover:border-blue-500/15 dark:hover:bg-blue-500/[0.06]",
                 isTopThree
                   ? "bg-zinc-50/80 dark:bg-white/[0.025]"
                   : "",
@@ -127,7 +127,7 @@ function PostList({
                 rel="noreferrer"
                 className="flex min-w-0 flex-1 items-center gap-3"
               >
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-fuchsia-400 to-violet-500 text-[10px] font-black text-white ring-2 ring-white dark:ring-zinc-900">
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-blue-400 to-violet-500 text-[10px] font-black text-white ring-2 ring-white dark:ring-zinc-900">
                   {post.imageUrl ? (
                     <img
                       src={post.imageUrl}
@@ -171,7 +171,7 @@ function PostList({
                   rel="noreferrer"
                   onClick={() => recordClick(post.id)}
                   aria-label={`Visit @${post.handle} social profile`}
-                  className="flex shrink-0 items-center gap-1 rounded-lg px-1.5 py-1 text-[10px] font-bold text-zinc-400 transition hover:bg-fuchsia-100 hover:text-fuchsia-500 dark:hover:bg-fuchsia-500/10"
+                  className="flex shrink-0 items-center gap-1 rounded-lg px-1.5 py-1 text-[10px] font-bold text-zinc-400 transition hover:bg-blue-100 hover:text-blue-500 dark:hover:bg-blue-500/10"
                 >
                   <span>↗</span>
                   <span>{visits > 0 ? visits.toLocaleString() : ""}</span>
@@ -189,7 +189,7 @@ function PostList({
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`View post by ${post.handle}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm text-zinc-300 transition-all group-hover:translate-x-0.5 group-hover:bg-fuchsia-100 group-hover:text-fuchsia-500 dark:group-hover:bg-fuchsia-500/10"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm text-zinc-300 transition-all group-hover:translate-x-0.5 group-hover:bg-blue-100 group-hover:text-blue-500 dark:group-hover:bg-blue-500/10"
               >
                 →
               </Link>
@@ -265,18 +265,18 @@ export default function DiscoverySidebar() {
     <aside className="w-full">
       <section className="relative overflow-hidden rounded-[28px] border border-zinc-200/80 bg-white/80 p-5 shadow-[0_8px_40px_-20px_rgba(0,0,0,0.18)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#111113]/80">
         {/* Ambient decoration */}
-        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-fuchsia-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blue-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-20 h-40 w-40 rounded-full bg-violet-400/10 blur-3xl" />
 
         {/* Header */}
         <div className="relative flex items-start justify-between">
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-violet-500 text-[11px] text-white shadow-sm">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-500 text-[11px] text-white shadow-sm">
                 ♛
               </span>
 
-              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-fuchsia-500">
+              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-blue-500">
                 Discover greatness
               </p>
             </div>
@@ -285,17 +285,10 @@ export default function DiscoverySidebar() {
               Leaderboard
             </h3>
 
-            <p className="mt-1.5 max-w-[220px] text-[11px] leading-relaxed text-zinc-400">
-              See who's turning heads across PhotoBid.
-            </p>
+            
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-full border border-emerald-200/70 bg-emerald-50 px-2.5 py-1.5 dark:border-emerald-500/10 dark:bg-emerald-500/[0.07]">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-            <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
-              Live
-            </span>
-          </div>
+          
         </div>
 
         {/* Tab navigation */}
@@ -318,7 +311,7 @@ export default function DiscoverySidebar() {
                 <span
                   className={[
                     "text-sm transition-transform",
-                    isActive ? "scale-110 text-fuchsia-500" : "",
+                    isActive ? "scale-110 text-blue-500" : "",
                   ].join(" ")}
                 >
                   {tab.icon}
@@ -329,7 +322,7 @@ export default function DiscoverySidebar() {
                 </span>
 
                 {isActive && (
-                  <span className="absolute bottom-0.5 h-0.5 w-4 rounded-full bg-fuchsia-500" />
+                  <span className="absolute bottom-0.5 h-0.5 w-4 rounded-full bg-blue-500" />
                 )}
               </button>
             );
@@ -347,7 +340,7 @@ export default function DiscoverySidebar() {
             </p>
           </div>
 
-          <span className="rounded-full bg-fuchsia-50 px-2 py-1 text-[9px] font-bold text-fuchsia-500 dark:bg-fuchsia-500/10">
+          <span className="rounded-full bg-blue-50 px-2 py-1 text-[9px] font-bold text-blue-500 dark:bg-blue-500/10">
             TOP 10
           </span>
         </div>
@@ -385,7 +378,7 @@ export default function DiscoverySidebar() {
             Rankings refresh with new activity
           </span>
 
-          <span className="text-sm text-fuchsia-400">✦</span>
+          <span className="text-sm text-blue-400">✦</span>
         </div>
       </section>
     </aside>

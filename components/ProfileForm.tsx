@@ -136,12 +136,12 @@ export default function ProfileForm() {
   if (loading) return <main className="flex min-h-screen items-center justify-center bg-[#fafafa] text-sm font-medium text-zinc-500">Loading your profile…</main>;
 
   return <main className="relative min-h-screen overflow-hidden bg-[#fafafa] px-5 py-8 text-zinc-950 dark:bg-[#08080a] dark:text-white sm:px-8">
-    <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-fuchsia-300/20 blur-[120px]" />
+    <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-300/20 blur-[120px]" />
     <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-cyan-300/20 blur-[120px]" />
     <div className="relative mx-auto max-w-2xl">
       <nav className="mb-12 flex items-center justify-between">
-        <Link href="/" className="text-xl font-black tracking-[-0.06em]">photobid<span className="text-fuchsia-500">.space</span></Link>
-        <Link href="/" className="text-sm font-semibold text-zinc-500 transition hover:text-fuchsia-500 dark:text-zinc-400">← Back home</Link>
+        <Link href="/" className="text-xl font-black tracking-[-0.06em]">photobid<span className="text-blue-500">.space</span></Link>
+        <Link href="/" className="text-sm font-semibold text-zinc-500 transition hover:text-blue-500 dark:text-zinc-400">← Back home</Link>
       </nav>
 
       {linkStatusMessage && (
@@ -158,22 +158,22 @@ export default function ProfileForm() {
       )}
 
       <section className="rounded-[2rem] border border-zinc-200/80 bg-white/80 p-6 shadow-[0_25px_80px_rgba(24,24,27,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] sm:p-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">Your account</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-500">Your account</p>
         <h1 className="mt-3 text-4xl font-black tracking-[-0.06em]">Profile settings</h1>
         <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">Choose how you appear in photobid. Your bio and social links are optional.</p>
         
         <form onSubmit={save} className="mt-9 space-y-6">
           <div><label htmlFor="email" className="mb-2 block text-sm font-semibold">Email</label><input id="email" value={profile.email} readOnly className="h-12 w-full cursor-not-allowed rounded-xl border border-zinc-200 bg-zinc-100 px-4 text-sm text-zinc-500 dark:border-white/10 dark:bg-white/5" /></div>
-          <div><label htmlFor="name" className="mb-2 block text-sm font-semibold">Display name</label><input id="name" value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} required maxLength={80} placeholder="How should people know you?" className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/5" /></div>
-          <div><label htmlFor="description" className="mb-2 block text-sm font-semibold">About you <span className="font-normal text-zinc-400">(optional)</span></label><textarea id="description" value={profile.description} onChange={(event) => setProfile({ ...profile, description: event.target.value })} maxLength={500} rows={4} placeholder="A short introduction…" className="w-full resize-y rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/5" /></div>
-          <div className="border-t border-zinc-200 pt-6 dark:border-white/10"><h2 className="text-lg font-black tracking-tight">Social links <span className="text-sm font-normal text-zinc-400">(optional)</span></h2><p className="mt-1 text-xs text-zinc-500">Add full links, such as https://instagram.com/yourname.</p><div className="mt-4 grid gap-4 sm:grid-cols-2">{([['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['x', 'X / Twitter'], ['website', 'Website']] as const).map(([field, label]) => <div key={field}><label htmlFor={field} className="mb-2 block text-sm font-semibold">{label}</label><input id={field} type="url" value={profile.socialMedia[field] || ""} onChange={(event) => updateSocial(field, event.target.value)} placeholder="https://" className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/5" /></div>)}</div></div>
+          <div><label htmlFor="name" className="mb-2 block text-sm font-semibold">Display name</label><input id="name" value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} required maxLength={80} placeholder="How should people know you?" className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-white/5" /></div>
+          <div><label htmlFor="description" className="mb-2 block text-sm font-semibold">About you <span className="font-normal text-zinc-400">(optional)</span></label><textarea id="description" value={profile.description} onChange={(event) => setProfile({ ...profile, description: event.target.value })} maxLength={500} rows={4} placeholder="A short introduction…" className="w-full resize-y rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-white/5" /></div>
+          <div className="border-t border-zinc-200 pt-6 dark:border-white/10"><h2 className="text-lg font-black tracking-tight">Social links <span className="text-sm font-normal text-zinc-400">(optional)</span></h2><p className="mt-1 text-xs text-zinc-500">Add full links, such as https://instagram.com/yourname.</p><div className="mt-4 grid gap-4 sm:grid-cols-2">{([['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['x', 'X / Twitter'], ['website', 'Website']] as const).map(([field, label]) => <div key={field}><label htmlFor={field} className="mb-2 block text-sm font-semibold">{label}</label><input id={field} type="url" value={profile.socialMedia[field] || ""} onChange={(event) => updateSocial(field, event.target.value)} placeholder="https://" className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-white/5" /></div>)}</div></div>
           {message && <p role="status" className={message === "Profile saved." ? "rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300" : "rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"}>{message}</p>}
-          <div className="flex flex-wrap gap-3"><button type="submit" disabled={saving} className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-950">{saving ? "Saving…" : "Save profile"}</button><button type="button" onClick={logout} className="rounded-full border border-zinc-200 px-7 py-3 text-sm font-bold text-zinc-600 transition hover:border-red-300 hover:text-red-600 dark:border-white/15 dark:text-zinc-300">Log out</button></div>
+          <div className="flex flex-wrap gap-3"><button type="submit" disabled={saving} className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-950">{saving ? "Saving…" : "Save profile"}</button><button type="button" onClick={logout} className="rounded-full border border-zinc-200 px-7 py-3 text-sm font-bold text-zinc-600 transition hover:border-red-300 hover:text-red-600 dark:border-white/15 dark:text-zinc-300">Log out</button></div>
         </form>
 
         {/* Security & Password Section */}
         <section className="mt-12 border-t border-zinc-200 pt-8 dark:border-white/10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">Security & Sign-in</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-500">Security & Sign-in</p>
           
           {/* Google Connection Status */}
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 dark:border-white/10 dark:bg-white/5 sm:flex-row sm:items-center sm:justify-between">
@@ -230,7 +230,7 @@ export default function ProfileForm() {
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/5"
+                    className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-white/5"
                   />
                 </div>
               )}
@@ -249,7 +249,7 @@ export default function ProfileForm() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="At least 8 characters"
-                    className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/5"
+                    className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-white/5"
                   />
                 </div>
 
@@ -266,7 +266,7 @@ export default function ProfileForm() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/5"
+                    className="h-12 w-full rounded-xl border border-zinc-200 bg-white px-4 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-white/5"
                   />
                 </div>
               </div>
@@ -287,7 +287,7 @@ export default function ProfileForm() {
               <button
                 type="submit"
                 disabled={passwordBusy}
-                className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-950"
+                className="rounded-full bg-zinc-950 px-7 py-3 text-sm font-bold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-950"
               >
                 {passwordBusy
                   ? "Saving…"

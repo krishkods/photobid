@@ -203,7 +203,7 @@ export default function AdminPostReview() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-fuchsia-200 bg-fuchsia-50 p-4 text-xs font-semibold text-fuchsia-800 dark:border-fuchsia-500/20 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs font-semibold text-blue-800 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
           {message}
         </div>
       )}
@@ -283,7 +283,7 @@ export default function AdminPostReview() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search creator handle or caption…"
-            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-800 placeholder-zinc-400 outline-none transition focus:border-fuchsia-400 focus:bg-white dark:border-white/10 dark:bg-zinc-800/60 dark:text-zinc-200"
+            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-800 placeholder-zinc-400 outline-none transition focus:border-blue-400 focus:bg-white dark:border-white/10 dark:bg-zinc-800/60 dark:text-zinc-200"
           />
           {searchQuery && (
             <button
@@ -372,7 +372,7 @@ export default function AdminPostReview() {
                       href={`/post/${post._id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="truncate font-black tracking-tight text-zinc-950 hover:text-fuchsia-600 dark:text-white"
+                      className="truncate font-black tracking-tight text-zinc-950 hover:text-blue-600 dark:text-white"
                     >
                       @{post.handle}
                     </Link>
@@ -471,7 +471,7 @@ export default function AdminPostReview() {
                     key={preset}
                     type="button"
                     onClick={() => setActionReason(preset)}
-                    className="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-700 transition hover:border-fuchsia-400 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
+                    className="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-700 transition hover:border-blue-400 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
                   >
                     {preset}
                   </button>
@@ -488,7 +488,7 @@ export default function AdminPostReview() {
                 value={actionReason}
                 onChange={(e) => setActionReason(e.target.value)}
                 rows={3}
-                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white p-3 text-xs text-zinc-800 outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-100"
+                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white p-3 text-xs text-zinc-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-100"
                 placeholder="Required: Provide rationale for this administrative action..."
               />
             </div>

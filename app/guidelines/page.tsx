@@ -52,7 +52,7 @@ export default function GuidelinesPage() {
             href="/"
             className="text-2xl font-black tracking-[-0.07em]"
           >
-            photobid<span className="text-fuchsia-500">.space</span>
+            photobid<span className="text-blue-500">.space</span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-500 sm:flex">
@@ -175,7 +175,7 @@ export default function GuidelinesPage() {
         <section className="mt-6 rounded-[2rem] border border-white/80 bg-white/80 p-7 shadow-[0_25px_80px_rgba(24,24,27,0.06)] backdrop-blur-2xl sm:p-10">
           <div className="grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
                 Before you publish
               </p>
 

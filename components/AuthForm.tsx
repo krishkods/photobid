@@ -103,7 +103,7 @@ export default function AuthForm({
   return (
     <main className="relative flex min-h-screen overflow-hidden bg-[#fafafa] text-zinc-900">
       {/* Ambient background gradients */}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-fuchsia-200/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue-200/50 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-48 -right-40 h-[600px] w-[600px] rounded-full bg-amber-200/50 blur-3xl" />
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-cyan-100/60 blur-3xl" />
 
@@ -123,7 +123,7 @@ export default function AuthForm({
           <Link
             href="/"
             className="inline-flex w-fit text-xl font-black tracking-[-0.06em]"
-          >photobid<span className="text-fuchsia-500">.space</span>
+          >photobid<span className="text-blue-500">.space</span>
           </Link>
 
           <div className="max-w-lg">
@@ -135,7 +135,7 @@ export default function AuthForm({
             <h1 className="text-6xl font-semibold leading-[0.98] tracking-[-0.07em] text-zinc-950 xl:text-7xl">
               Your moment.
               <br />
-              <span className="bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">
                 Your spotlight.
               </span>
             </h1>
@@ -148,8 +148,8 @@ export default function AuthForm({
       {/* Decorative SVG gallery cards */}
 <div className="relative mt-12 h-[270px] w-full max-w-[560px]">
   {/* Card 02 */}
-  <div className="group absolute left-0 top-12 w-[190px] -rotate-6 rounded-[1.7rem] border border-white/90 bg-white p-3 shadow-xl shadow-fuchsia-500/10 transition duration-500 hover:z-30 hover:-translate-y-3 hover:rotate-0">
-    <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-fuchsia-100 via-violet-100 to-indigo-100">
+  <div className="group absolute left-0 top-12 w-[190px] -rotate-6 rounded-[1.7rem] border border-white/90 bg-white p-3 shadow-xl shadow-blue-500/10 transition duration-500 hover:z-30 hover:-translate-y-3 hover:rotate-0">
+    <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-blue-100 via-violet-100 to-indigo-100">
       <svg
         viewBox="0 0 220 150"
         className="h-auto w-full transition duration-500 group-hover:scale-105"
@@ -205,7 +205,7 @@ export default function AuthForm({
         <p className="mt-0.5 text-[10px] text-zinc-400">Creative soul</p>
       </div>
 
-      <span className="text-xs font-black text-fuchsia-500">#02</span>
+      <span className="text-xs font-black text-blue-500">#02</span>
     </div>
   </div>
 
@@ -385,7 +385,7 @@ export default function AuthForm({
               <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm text-white shadow-lg">
                 <Image src="/photobid.png" alt="Logo" width={40} height={40} />
               </span>
-              photobid<span className="text-fuchsia-500">.space</span>
+              photobid<span className="text-blue-500">.space</span>
             </Link>
 
             <div className="rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_25px_80px_rgba(24,24,27,0.08)] backdrop-blur-2xl sm:p-9">

@@ -250,47 +250,31 @@ export default function CreatorStudio({
 
     try {
       /*
-       * Get signed upload URL.
+       * Send compressed image to upload API (runs Google SafeSearch moderation -> uploads to R2 on pass).
        */
-      const uploadResponse = await fetch(
-        "/api/uploads",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            contentType: file.type,
-            size: file.size,
-          }),
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const uploadResponse = await fetch("/api/uploads", {
+        method: "POST",
+        body: formData,
+      });
+
+      const upload = (await uploadResponse.json()) as {
+        success?: boolean;
+        uploadToken?: string;
+        code?: string;
+        error?: string;
+      };
+
+      if (!uploadResponse.ok || !upload.uploadToken) {
+        if (upload.code === "EXPLICIT_CONTENT") {
+          throw new Error("This image contains explicit content and cannot be uploaded.");
         }
-      );
-
-      const upload =
-        await uploadResponse.json();
-
-      if (!uploadResponse.ok) {
-        throw new Error(upload.error);
-      }
-
-      /*
-       * Upload compressed image.
-       */
-      const storageResponse = await fetch(
-        upload.uploadUrl,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": file.type,
-          },
-          body: file,
+        if (upload.code === "MODERATION_UNAVAILABLE") {
+          throw new Error("We couldn't verify this image right now. Please try again.");
         }
-      );
-
-      if (!storageResponse.ok) {
-        throw new Error(
-          "Image upload failed. Check the S3 bucket CORS policy."
-        );
+        throw new Error(upload.error || "Could not prepare the image upload.");
       }
 
       /*
@@ -392,12 +376,12 @@ export default function CreatorStudio({
         {isModal && (
           <div className="flex shrink-0 items-center justify-between border-b border-zinc-200/70 px-4 py-4 dark:border-white/10 sm:px-7 sm:py-5">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-fuchsia-500 text-xs text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500 text-xs text-white">
                 ✦
               </span>
 
               <div>
-                <p className="text-[9px] font-black uppercase tracking-[0.22em] text-fuchsia-500">
+                <p className="text-[9px] font-black uppercase tracking-[0.22em] text-blue-500">
                   Creator studio
                 </p>
 
@@ -410,7 +394,7 @@ export default function CreatorStudio({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-lg text-zinc-400 transition hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:hover:bg-fuchsia-500/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-lg text-zinc-400 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-500 dark:border-white/10 dark:hover:bg-blue-500/10"
               aria-label="Close creator studio"
             >
               ×
@@ -427,7 +411,7 @@ export default function CreatorStudio({
           }
         >
           {/* Studio glow */}
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-fuchsia-400/10 blur-[100px]" />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-400/10 blur-[100px]" />
 
           <div
             className={
@@ -441,11 +425,11 @@ export default function CreatorStudio({
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                 <div>
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-fuchsia-500 text-xs text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500 text-xs text-white">
                       ✦
                     </span>
 
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-fuchsia-500">
+                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-blue-500">
                       Creator studio
                     </p>
                   </div>
@@ -493,7 +477,7 @@ export default function CreatorStudio({
 
                 <label
                   htmlFor="creator-studio-image-upload"
-                  className="group relative flex aspect-[4/3] min-h-[210px] w-full min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 transition hover:border-fuchsia-400 active:scale-[0.995] sm:min-h-0 sm:rounded-3xl dark:border-white/15 dark:bg-white/[0.02]"
+                  className="group relative flex aspect-[4/3] min-h-[210px] w-full min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 transition hover:border-blue-400 active:scale-[0.995] sm:min-h-0 sm:rounded-3xl dark:border-white/15 dark:bg-white/[0.02]"
                 >
                   {preview ? (
                     <>
@@ -511,7 +495,7 @@ export default function CreatorStudio({
                     </>
                   ) : (
                     <div className="w-full px-4 text-center sm:px-6">
-                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500/10 to-cyan-500/10 text-xl transition group-hover:scale-110 sm:h-16 sm:w-16 sm:text-2xl">
+                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 text-xl transition group-hover:scale-110 sm:h-16 sm:w-16 sm:text-2xl">
                         ⌁
                       </div>
 
@@ -523,7 +507,7 @@ export default function CreatorStudio({
                         PNG, JPG or WEBP
                       </p>
 
-                      <p className="mt-3 text-[9px] font-medium uppercase tracking-[0.16em] text-fuchsia-500 sm:mt-4 sm:text-[10px] sm:tracking-widest">
+                      <p className="mt-3 text-[9px] font-medium uppercase tracking-[0.16em] text-blue-500 sm:mt-4 sm:text-[10px] sm:tracking-widest">
                         Browse files ↗
                       </p>
                     </div>
@@ -549,28 +533,28 @@ export default function CreatorStudio({
                   By uploading, you agree to our{" "}
                   <Link
                     href="/terms"
-                    className="underline hover:text-fuchsia-500"
+                    className="underline hover:text-blue-500"
                   >
                     Terms
                   </Link>
                   ,{" "}
                   <Link
                     href="/content-policy"
-                    className="underline hover:text-fuchsia-500"
+                    className="underline hover:text-blue-500"
                   >
                     Content Policy
                   </Link>
                   ,{" "}
                   <Link
                     href="/community-guidelines"
-                    className="underline hover:text-fuchsia-500"
+                    className="underline hover:text-blue-500"
                   >
                     Community Guidelines
                   </Link>
                   , and{" "}
                   <Link
                     href="/privacy"
-                    className="underline hover:text-fuchsia-500"
+                    className="underline hover:text-blue-500"
                   >
                     Privacy Policy
                   </Link>
@@ -579,10 +563,10 @@ export default function CreatorStudio({
 
                 {compressionProgress !== null && (
                   <div
-                    className="mt-4 rounded-xl border border-fuchsia-100/80 bg-fuchsia-50/50 p-3 dark:border-fuchsia-500/10 dark:bg-fuchsia-500/[0.04]"
+                    className="mt-4 rounded-xl border border-blue-100/80 bg-blue-50/50 p-3 dark:border-blue-500/10 dark:bg-blue-500/[0.04]"
                     aria-live="polite"
                   >
-                    <div className="mb-2 flex items-center justify-between gap-3 text-[9px] font-bold uppercase tracking-[0.12em] text-fuchsia-500 sm:text-[10px] sm:tracking-widest">
+                    <div className="mb-2 flex items-center justify-between gap-3 text-[9px] font-bold uppercase tracking-[0.12em] text-blue-500 sm:text-[10px] sm:tracking-widest">
                       <span>
                         Optimizing image
                       </span>
@@ -597,7 +581,7 @@ export default function CreatorStudio({
 
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
                       <div
-                        className="h-full rounded-full bg-fuchsia-500 transition-[width] duration-150"
+                        className="h-full rounded-full bg-blue-500 transition-[width] duration-150"
                         style={{
                           width: `${compressionProgress}%`,
                         }}
@@ -615,7 +599,7 @@ export default function CreatorStudio({
                     Social handle
                   </label>
 
-                  <div className="flex min-w-0 items-center rounded-2xl border border-zinc-200 bg-white px-3 transition focus-within:border-fuchsia-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]">
+                  <div className="flex min-w-0 items-center rounded-2xl border border-zinc-200 bg-white px-3 transition focus-within:border-blue-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]">
                     <span className="text-sm text-zinc-400">
                       @
                     </span>
@@ -639,7 +623,7 @@ export default function CreatorStudio({
                     }
                     type="url"
                     placeholder="https://social.example/yourhandle"
-                    className="mt-2 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-sm outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]"
+                    className="mt-2 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-sm outline-none transition placeholder:text-zinc-400 focus:border-blue-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]"
                     aria-label="Social media profile link"
                   />
                 </div>
@@ -667,7 +651,7 @@ export default function CreatorStudio({
                     maxLength={500}
                     rows={4}
                     placeholder="What's on your mind?"
-                    className="w-full resize-none rounded-2xl border border-zinc-200 bg-white p-3.5 text-sm leading-6 outline-none transition placeholder:text-zinc-400 focus:border-fuchsia-400 sm:p-4 dark:border-white/10 dark:bg-white/[0.025]"
+                    className="w-full resize-none rounded-2xl border border-zinc-200 bg-white p-3.5 text-sm leading-6 outline-none transition placeholder:text-zinc-400 focus:border-blue-400 sm:p-4 dark:border-white/10 dark:bg-white/[0.025]"
                   />
                 </div>
 
@@ -687,7 +671,7 @@ export default function CreatorStudio({
                         }
                         className={`min-w-0 rounded-xl border px-2 py-2.5 text-center text-[10px] font-bold leading-tight transition sm:px-3 sm:py-2.5 sm:text-xs ${
                           uploadCategory === cat
-                            ? "border-fuchsia-500 bg-fuchsia-50 text-fuchsia-600 shadow-sm dark:bg-fuchsia-500/10 dark:text-fuchsia-300"
+                            ? "border-blue-500 bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-500/10 dark:text-blue-300"
                             : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-white/10 dark:bg-white/[0.025] dark:text-zinc-400 dark:hover:text-white"
                         }`}
                       >
@@ -703,7 +687,7 @@ export default function CreatorStudio({
                     Your opening bid
                   </label>
 
-                  <div className="flex min-w-0 items-center rounded-2xl border border-zinc-200 bg-white px-3 transition focus-within:border-fuchsia-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]">
+                  <div className="flex min-w-0 items-center rounded-2xl border border-zinc-200 bg-white px-3 transition focus-within:border-blue-400 sm:px-4 dark:border-white/10 dark:bg-white/[0.025]">
                     <span className="text-lg font-bold text-zinc-400">
                       $
                     </span>
@@ -731,7 +715,7 @@ export default function CreatorStudio({
                     gallery.
                   </p>
 
-                  <p className="mt-2 inline-flex rounded-full bg-fuchsia-50 px-3 py-1.5 text-xs font-bold text-fuchsia-600 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+                  <p className="mt-2 inline-flex rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
                     {rankLoading
                       ? "Calculating expected rank…"
                       : expectedRank
@@ -754,7 +738,7 @@ export default function CreatorStudio({
                         key={rating}
                         className={`cursor-pointer rounded-xl border px-3 py-3 text-center text-xs font-bold ${
                           contentRating === rating
-                            ? "border-fuchsia-400 bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-500/10 dark:text-fuchsia-300"
+                            ? "border-blue-400 bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300"
                             : "border-zinc-200 dark:border-white/10"
                         }`}
                       >
@@ -821,7 +805,7 @@ export default function CreatorStudio({
                     (contentRating === "nsfw" &&
                       !nsfwConfirmed)
                   }
-                  className="group mt-auto flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 px-4 py-3.5 text-xs font-bold text-white shadow-xl shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-60 sm:gap-3 sm:py-4 sm:text-sm dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                  className="group mt-auto flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 px-4 py-3.5 text-xs font-bold text-white shadow-xl shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 sm:gap-3 sm:py-4 sm:text-sm dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                 >
                   {publishing ? (
                     <>
@@ -845,7 +829,7 @@ export default function CreatorStudio({
                   <Link
                     href="/terms"
                     target="_blank"
-                    className="font-semibold text-zinc-600 underline hover:text-fuchsia-500 dark:text-zinc-300"
+                    className="font-semibold text-zinc-600 underline hover:text-blue-500 dark:text-zinc-300"
                   >
                     Terms
                   </Link>{" "}
@@ -853,7 +837,7 @@ export default function CreatorStudio({
                   <Link
                     href="/privacy"
                     target="_blank"
-                    className="font-semibold text-zinc-600 underline hover:text-fuchsia-500 dark:text-zinc-300"
+                    className="font-semibold text-zinc-600 underline hover:text-blue-500 dark:text-zinc-300"
                   >
                     Privacy
                   </Link>
@@ -866,7 +850,7 @@ export default function CreatorStudio({
 
             {/* NOTICE */}
             {notice && (
-              <div className="mt-6 rounded-2xl border border-fuchsia-200 bg-fuchsia-50 px-4 py-3 text-sm text-fuchsia-700 dark:border-fuchsia-500/20 dark:bg-fuchsia-500/5 dark:text-fuchsia-300">
+              <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/5 dark:text-blue-300">
                 {notice}
               </div>
             )}

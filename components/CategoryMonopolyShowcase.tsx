@@ -42,7 +42,7 @@ export default function CategoryMonopolyShowcase() {
   }, []);
 
   return (
-    <section className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
+    <section className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
       <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-black uppercase tracking-wider text-violet-700 dark:border-violet-500/30 dark:bg-violet-950/30 dark:text-violet-300">
@@ -50,7 +50,7 @@ export default function CategoryMonopolyShowcase() {
           </div>
           <h2 className="mt-2 text-3xl font-black tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
             Own your niche.{" "}
-            <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-violet-500 via-blue-500 to-amber-500 bg-clip-text text-transparent">
               Rule the category.
             </span>
           </h2>
@@ -59,10 +59,7 @@ export default function CategoryMonopolyShowcase() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-bold text-zinc-500 dark:text-zinc-400">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          Live Monopoly Tracking
-        </div>
+        
       </div>
 
       {loading ? (
@@ -101,7 +98,7 @@ export default function CategoryMonopolyShowcase() {
                   </div>
 
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider ${
+                    className={`rounded-full px-2.5 py-0.5 text-[8px] font-black uppercase tracking-wider ${
                       isUnclaimed
                         ? "bg-amber-400 text-amber-950 animate-pulse shadow-sm"
                         : "bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300"
@@ -149,7 +146,7 @@ export default function CategoryMonopolyShowcase() {
                     className={`flex w-full items-center justify-center gap-1 rounded-2xl py-2 text-xs font-black transition ${
                       isUnclaimed
                         ? "bg-amber-500 text-white shadow-md shadow-amber-500/25 hover:bg-amber-400"
-                        : "bg-zinc-950 text-white hover:bg-fuchsia-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-fuchsia-400"
+                        : "bg-zinc-950 text-white hover:bg-blue-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-blue-400"
                     }`}
                   >
                     {isUnclaimed

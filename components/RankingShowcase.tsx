@@ -278,7 +278,7 @@
 //   isMain
 //     ? [
 //         "z-20",
-//         "border-fuchsia-200/80 shadow-fuchsia-500/30",
+//         "border-blue-200/80 shadow-blue-500/30",
 //         "lg:scale-105",
 //         "lg:hover:-translate-y-3 lg:hover:scale-[1.07]",
 //       ].join(" ")
@@ -306,9 +306,9 @@
 //             className={[
 //               "shrink-0 rounded-full p-[2px]",
 //               isMain
-//                 ? "h-9 w-9 bg-gradient-to-br from-fuchsia-400 via-violet-500 to-cyan-400 sm:h-12 sm:w-12"
+//                 ? "h-9 w-9 bg-gradient-to-br from-blue-400 via-violet-500 to-cyan-400 sm:h-12 sm:w-12"
 //                 : position === "left"
-//                   ? "h-8 w-8 bg-gradient-to-br from-violet-400 to-fuchsia-500 sm:h-10 sm:w-10"
+//                   ? "h-8 w-8 bg-gradient-to-br from-violet-400 to-blue-500 sm:h-10 sm:w-10"
 //                   : "h-8 w-8 bg-gradient-to-br from-cyan-400 to-blue-500 sm:h-10 sm:w-10",
 //             ].join(" ")}
 //           >
@@ -404,7 +404,7 @@
 //                   onClick={() => onOpenFlex?.(post)}
 //                   title="Generate 9:16 Story Flex Card"
 //                   aria-label="Generate story card"
-//                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-black text-fuchsia-600 transition hover:scale-110 hover:bg-fuchsia-100 dark:bg-white/10 dark:text-fuchsia-400"
+//                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-black text-blue-600 transition hover:scale-110 hover:bg-blue-100 dark:bg-white/10 dark:text-blue-400"
 //                 >
 //                   ⚡
 //                 </button>
@@ -586,7 +586,7 @@
 //                           onClick={() => onOpenFlex?.(post)}
 //                           title="Generate 9:16 Story Flex Card"
 //                           aria-label="Generate story card"
-//                           className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-xs font-black text-fuchsia-600 transition hover:scale-110 hover:bg-fuchsia-100 dark:bg-white/10 dark:text-fuchsia-400"
+//                           className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-xs font-black text-blue-600 transition hover:scale-110 hover:bg-blue-100 dark:bg-white/10 dark:text-blue-400"
 //                         >
 //                           ⚡
 //                         </button>
@@ -730,7 +730,7 @@
 //         h-[280px] w-[280px]
 //         -translate-x-1/2 -translate-y-1/2
 //         rounded-full
-//         bg-fuchsia-200/30
+//         bg-blue-200/30
 //         blur-3xl
 //         sm:h-[450px]
 //         sm:w-[450px]
@@ -1146,7 +1146,7 @@ function RankedPostCard({
         isMain
           ? [
               "z-20",
-              "border-fuchsia-200/80 shadow-fuchsia-500/30",
+              "border-blue-200/80 shadow-blue-500/30",
               "lg:scale-105",
               "lg:hover:-translate-y-3 lg:hover:scale-[1.07]",
             ].join(" ")
@@ -1174,9 +1174,9 @@ function RankedPostCard({
             className={[
               "shrink-0 rounded-full p-[2px]",
               isMain
-                ? "h-9 w-9 bg-gradient-to-br from-fuchsia-400 via-violet-500 to-cyan-400 sm:h-12 sm:w-12"
+                ? "h-9 w-9 bg-gradient-to-br from-blue-400 via-violet-500 to-cyan-400 sm:h-12 sm:w-12"
                 : position === "left"
-                  ? "h-8 w-8 bg-gradient-to-br from-violet-400 to-fuchsia-500 sm:h-10 sm:w-10"
+                  ? "h-8 w-8 bg-gradient-to-br from-violet-400 to-blue-500 sm:h-10 sm:w-10"
                   : "h-8 w-8 bg-gradient-to-br from-cyan-400 to-blue-500 sm:h-10 sm:w-10",
             ].join(" ")}
           >
@@ -1555,172 +1555,13 @@ export default function RankingShowcase() {
     };
   }, []);
 
-  const visiblePosts = livePosts.slice(0, 3);
-
-  if (
-    visiblePosts.length === 0 &&
-    todayPosts.length === 0
-  ) {
+  if (todayPosts.length === 0) {
     return null;
   }
 
   return (
-    <>
-      {/* ================================================================== */}
-      {/*                        ALL-TIME TOP 3                              */}
-      {/* ================================================================== */}
-
-      {visiblePosts.length > 0 && (
-        <section
-          aria-label="All-Time Top Ranked Creators Billboard"
-          className="
-            relative w-full
-            overflow-hidden
-            py-6
-            sm:py-10
-            lg:overflow-visible
-            lg:py-14
-          "
-        >
-          <h2 className="sr-only">
-            All-Time Top Ranked Creators Billboard
-          </h2>
-
-          {/* Background Atmosphere */}
-          <div
-            className="
-              pointer-events-none absolute
-              left-1/2 top-1/2
-              h-[280px] w-[280px]
-              -translate-x-1/2 -translate-y-1/2
-              rounded-full
-              bg-fuchsia-200/30
-              blur-3xl
-              sm:h-[450px]
-              sm:w-[450px]
-              lg:h-[600px]
-              lg:w-[600px]
-            "
-          />
-
-          {/* Soft Spotlight Behind Rank 1 */}
-          <div
-            className="
-              pointer-events-none absolute
-              left-1/2
-              top-[30%]
-              h-[180px]
-              w-[180px]
-              -translate-x-1/2
-              -translate-y-1/2
-              rounded-full
-              bg-amber-200/20
-              blur-3xl
-              sm:top-[38%]
-              sm:h-[300px]
-              sm:w-[300px]
-              lg:top-[42%]
-              lg:h-[420px]
-              lg:w-[420px]
-            "
-          />
-
-          <div
-            className="
-              relative mx-auto
-              flex w-full max-w-[1250px]
-
-              flex-col
-              items-center
-              gap-6
-              px-4
-
-              lg:flex-row
-              lg:items-end
-              lg:justify-center
-              lg:gap-5
-              lg:px-4
-
-              xl:gap-8
-            "
-          >
-            {/* ============================================================ */}
-            {/* RANK #2                                                     */}
-            {/* ============================================================ */}
-
-            {visiblePosts[1] && (
-              <div
-                className="
-                  order-2
-                  w-full
-                  max-w-[360px]
-
-                  lg:order-none
-                  lg:w-[27%]
-                  lg:max-w-none
-                "
-              >
-                <RankedPostCard
-                  post={visiblePosts[1]}
-                  position="left"
-                />
-              </div>
-            )}
-
-            {/* ============================================================ */}
-            {/* RANK #1                                                     */}
-            {/* ============================================================ */}
-
-            {visiblePosts[0] && (
-              <div
-                className="
-                  order-1
-                  w-full
-                  max-w-[430px]
-
-                  lg:order-none
-                  lg:w-[46%]
-                  lg:max-w-none
-                "
-              >
-                <RankedPostCard
-                  post={visiblePosts[0]}
-                  position="center"
-                />
-              </div>
-            )}
-
-            {/* ============================================================ */}
-            {/* RANK #3                                                     */}
-            {/* ============================================================ */}
-
-            {visiblePosts[2] && (
-              <div
-                className="
-                  order-3
-                  w-full
-                  max-w-[360px]
-
-                  lg:order-none
-                  lg:w-[27%]
-                  lg:max-w-none
-                "
-              >
-                <RankedPostCard
-                  post={visiblePosts[2]}
-                  position="right"
-                />
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* ================================================================== */}
-      {/*                        TODAY TOP 10                                */}
-      {/* ================================================================== */}
-
+    <div className="relative w-full">
       <TodayRankingsSwiper posts={todayPosts} />
-    </>
+    </div>
   );
 }

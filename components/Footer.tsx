@@ -12,7 +12,7 @@ export default function Footer() {
               href="/"
               className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white"
             >
-              photobid<span className="text-fuchsia-500">.space</span>
+              photobid<span className="text-blue-500">.space</span>
             </Link>
 
             <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
@@ -32,17 +32,17 @@ export default function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
                 <li>
                   <Link
-                    href="/#create"
-                    className="transition hover:text-fuchsia-500"
+                    href="/gallery"
+                    className="transition hover:text-blue-500"
                   >
-                    Publish a Post
+                    Explore Gallery
                   </Link>
                 </li>
 
                 <li>
                   <Link
-                    href="/#how-it-works"
-                    className="transition hover:text-fuchsia-500"
+                    href="/how-it-works"
+                    className="transition hover:text-blue-500"
                   >
                     How It Works
                   </Link>
@@ -51,7 +51,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/guidelines"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Community Guidelines
                   </Link>
@@ -69,7 +69,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="mailto:space.photobid@gmail.com"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Contact Us
                   </a>
@@ -80,7 +80,7 @@ export default function Footer() {
                     href="https://x.com/krishkods"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Follow on X
                   </a>
@@ -98,7 +98,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/privacy"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Privacy Policy
                   </Link>
@@ -107,7 +107,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/terms"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Terms of Service
                   </Link>
@@ -116,7 +116,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/guidelines"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Community Guidelines
                   </Link>
@@ -125,7 +125,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/content-policy"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Content Policy
                   </Link>
@@ -134,7 +134,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/report"
-                    className="transition hover:text-fuchsia-500"
+                    className="transition hover:text-blue-500"
                   >
                     Report Content
                   </Link>
@@ -158,7 +158,7 @@ export default function Footer() {
     Questions or concerns?{" "}
     <a
       href="mailto:space.photobid@gmail.com"
-      className="font-semibold text-zinc-900 transition hover:text-fuchsia-500 dark:text-white"
+      className="font-semibold text-zinc-900 transition hover:text-blue-500 dark:text-white"
     >
       space.photobid@gmail.com
     </a>
@@ -171,7 +171,7 @@ export default function Footer() {
         href="https://x.com/krishkods"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[15px] font-bold text-zinc-900 transition hover:text-fuchsia-500 dark:text-white"
+        className="text-[15px] font-bold text-zinc-900 transition hover:text-blue-500 dark:text-white"
       >
         @krishkods
       </a>
@@ -181,14 +181,14 @@ export default function Footer() {
       href="https://github.com/krishkhare049"
       target="_blank"
       rel="noopener noreferrer"
-      className="font-bold transition hover:text-fuchsia-500"
+      className="font-bold transition hover:text-blue-500"
     >
       GitHub
     </a>
   </div>
 
   <p className="flex items-center gap-1.5">
-    Made with <span className="text-fuchsia-500">♥</span> for the internet
+    Made with <span className="text-blue-500">♥</span> for the internet
   </p>
 </div>
       </div>

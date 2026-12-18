@@ -21,11 +21,11 @@ export default function VisitorCount() {
 
   return (
     <div>
-      <p className="text-2xl font-black tracking-tight">
+      <p className="text-2xl font-black tracking-tight dark:text-white">
         {visitors === null ? "—" : new Intl.NumberFormat().format(visitors.totalVisitors)}
       </p>
-      <p className="mt-1 text-xs text-zinc-500">Total platform visits</p>
-      <p className="mt-2 text-xs font-semibold text-zinc-400">
+      <p className="mt-1 text-xs text-zinc-500 dark:text-white">Total platform visits</p>
+      <p className="mt-2 text-xs font-semibold text-zinc-400 dark:text-white">
         {visitors === null ? "—" : new Intl.NumberFormat().format(visitors.todayVisitors)} today
       </p>
     </div>

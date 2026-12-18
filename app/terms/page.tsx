@@ -449,7 +449,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#fafafa] text-zinc-900">
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-fuchsia-200/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue-200/50 blur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-40 h-[520px] w-[520px] rounded-full bg-cyan-100/70 blur-3xl" />
 
       <header className="relative z-10 border-b border-zinc-200/70 bg-white/70 backdrop-blur-xl">
@@ -458,7 +458,7 @@ export default function TermsPage() {
             href="/"
             className="text-2xl font-black tracking-[-0.07em]"
           >
-            photobid<span className="text-fuchsia-500">.space</span>
+            photobid<span className="text-blue-500">.space</span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-500 sm:flex">
@@ -487,7 +487,7 @@ export default function TermsPage() {
 
           <Link
             href="/"
-            className="rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-fuchsia-600"
+            className="rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-600"
           >
             Back to app
           </Link>
@@ -496,14 +496,14 @@ export default function TermsPage() {
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-20">
         <div className="mb-12 max-w-2xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">
-            <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-500" />
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
             Legal / Terms
           </div>
 
           <h1 className="text-4xl font-black tracking-[-0.06em] text-zinc-950 sm:text-6xl">
             Please read before
-            <span className="block bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">
               you post.
             </span>
           </h1>

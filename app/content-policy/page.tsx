@@ -20,7 +20,7 @@ export default function ContentPolicyPage() {
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-16 text-zinc-900">
       <Link href="/" className="font-black">
-        photobid<span className="text-fuchsia-500">.space</span>
+        photobid<span className="text-blue-500">.space</span>
       </Link>
 
       <h1 className="mt-12 text-4xl font-black">Content Policy</h1>
@@ -116,7 +116,7 @@ export default function ContentPolicyPage() {
           To report potentially prohibited content, please use our{" "}
           <Link
             href="/report"
-            className="font-semibold text-fuchsia-600 hover:underline"
+            className="font-semibold text-blue-600 hover:underline"
           >
             report page
           </Link>

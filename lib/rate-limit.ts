@@ -15,7 +15,7 @@ export async function enforceRateLimit(request: NextRequest, action: string, lim
   const entry = await RateLimit.findOneAndUpdate(
     { key },
     { $inc: { count: 1 }, $setOnInsert: { expiresAt } },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   ).lean();
   return { allowed: entry.count <= limit, retryAfter: windowSeconds };
 }

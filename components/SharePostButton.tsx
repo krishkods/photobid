@@ -120,7 +120,7 @@ export default function SharePostButton({
             buttonSizeClasses,
             copied
               ? "border-emerald-400 bg-emerald-50 text-emerald-600 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
-              : "border-zinc-200 bg-white/80 text-zinc-500 hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:border-fuchsia-400/40 dark:hover:bg-fuchsia-500/10 dark:hover:text-fuchsia-400",
+              : "border-zinc-200 bg-white/80 text-zinc-500 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-400",
             className,
           ].join(" ")}
         >
@@ -165,7 +165,7 @@ export default function SharePostButton({
             pillPaddingClasses,
             copied
               ? "border-emerald-400 bg-emerald-50 text-emerald-600 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
-              : "border-zinc-200 bg-white/90 text-zinc-700 hover:border-fuchsia-400 hover:bg-fuchsia-50 hover:text-fuchsia-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:border-fuchsia-400/40 dark:hover:bg-fuchsia-500/10 dark:hover:text-fuchsia-300",
+              : "border-zinc-200 bg-white/90 text-zinc-700 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-300",
             className,
           ].join(" ")}
         >
@@ -206,7 +206,7 @@ export default function SharePostButton({
           onClick={handleShare}
           aria-label={copied ? "Link copied" : `Share post by @${cleanHandle}`}
           className={[
-            "inline-flex items-center gap-1 text-[11px] font-semibold transition hover:text-fuchsia-500",
+            "inline-flex items-center gap-1 text-[11px] font-semibold transition hover:text-blue-500",
             copied ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-500 dark:text-zinc-400",
             className,
           ].join(" ")}

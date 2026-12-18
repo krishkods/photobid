@@ -20,7 +20,7 @@ export default function ReportPage() {
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-16 text-zinc-900">
       <Link href="/" className="font-black">
-        photobid<span className="text-fuchsia-500">.space</span>
+        photobid<span className="text-blue-500">.space</span>
       </Link>
 
       <h1 className="mt-12 text-4xl font-black">Report Content</h1>

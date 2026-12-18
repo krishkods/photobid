@@ -159,7 +159,7 @@ export default function HallOfFameModal({
             dark:bg-zinc-900
           "
         >
-          <div className="relative bg-gradient-to-r from-amber-500/10 via-fuchsia-500/10 to-violet-500/10 p-6">
+          <div className="relative bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-violet-500/10 p-6">
             <button
               type="button"
               onClick={onClose}
@@ -348,10 +348,10 @@ export default function HallOfFameModal({
                   onClick={onClose}
                   className="
                     mt-2 inline-block rounded-full
-                    bg-fuchsia-600 px-5 py-2
+                    bg-blue-600 px-5 py-2
                     text-xs font-black text-white
-                    shadow-lg shadow-fuchsia-500/20
-                    transition hover:bg-fuchsia-500
+                    shadow-lg shadow-blue-500/20
+                    transition hover:bg-blue-500
                   "
                 >
                   Place Bid to Take #1 Before Midnight ↗

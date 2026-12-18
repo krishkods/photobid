@@ -78,7 +78,7 @@ export default function AgeGatedImage({
         className={`relative flex min-h-[220px] w-full items-center justify-center overflow-hidden rounded-[inherit] bg-gradient-to-br from-zinc-100 via-zinc-200/50 to-zinc-100 p-6 dark:from-zinc-900/90 dark:via-zinc-800/40 dark:to-zinc-950 ${className}`}
         aria-label="Image unavailable"
       >
-        <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-fuchsia-500/10 blur-2xl" />
+        <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-500/10 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-cyan-500/10 blur-2xl" />
 
         <div className="relative z-10 flex flex-col items-center text-center">
@@ -116,7 +116,7 @@ export default function AgeGatedImage({
         className={`relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-[inherit] bg-zinc-900/90 ${className}`}
       >
         <div
-          className="absolute inset-0 bg-gradient-to-tr from-fuchsia-950/40 via-zinc-900 to-violet-950/40 blur-xl"
+          className="absolute inset-0 bg-gradient-to-tr from-blue-950/40 via-zinc-900 to-violet-950/40 blur-xl"
           aria-hidden="true"
         />
 
@@ -169,7 +169,7 @@ export default function AgeGatedImage({
           <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/20 dark:via-white/5 to-transparent" />
           
           {/* Ambient soft glow */}
-          <div className="absolute h-28 w-28 rounded-full bg-fuchsia-500/10 blur-2xl" />
+          <div className="absolute h-28 w-28 rounded-full bg-blue-500/10 blur-2xl" />
 
           {/* Elegant geometric placeholder watermark */}
           <div className="relative flex flex-col items-center gap-1.5 text-zinc-400/80 dark:text-zinc-600">

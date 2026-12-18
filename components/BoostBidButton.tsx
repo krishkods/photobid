@@ -44,7 +44,7 @@ export default function BoostBidButton({
           type="button"
           onClick={handleClick}
           className={[
-            "inline-flex items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-orange-500 font-black text-white shadow-md shadow-fuchsia-500/20 transition hover:brightness-110 active:scale-95",
+            "inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-orange-500 font-black text-white shadow-md shadow-blue-500/20 transition hover:brightness-110 active:scale-95",
             sizeClasses,
             className,
           ].join(" ")}

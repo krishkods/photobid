@@ -26,7 +26,7 @@ export default function ProductTutorial() {
       <div className="mx-auto max-w-4xl">
         {/* Section heading */}
         <div className="mb-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-fuchsia-500">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
             See it in action
           </p>
 
@@ -85,7 +85,7 @@ export default function ProductTutorial() {
         {/* Supporting information */}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-500 dark:text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-500" />
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
             Upload your image
           </span>
 

@@ -186,7 +186,7 @@ export default function AdminPaymentsPage() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-fuchsia-200 bg-fuchsia-50 p-4 text-xs font-semibold text-fuchsia-800 dark:border-fuchsia-500/20 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs font-semibold text-blue-800 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
           {message}
         </div>
       )}
@@ -228,7 +228,7 @@ export default function AdminPaymentsPage() {
               setPage(1);
             }}
             placeholder="Search email, name, or payment ID…"
-            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-800 placeholder-zinc-400 outline-none transition focus:border-fuchsia-400 focus:bg-white dark:border-white/10 dark:bg-zinc-800/60 dark:text-zinc-200"
+            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-800 placeholder-zinc-400 outline-none transition focus:border-blue-400 focus:bg-white dark:border-white/10 dark:bg-zinc-800/60 dark:text-zinc-200"
           />
           {searchQuery && (
             <button
@@ -298,7 +298,7 @@ export default function AdminPaymentsPage() {
                           href={`/post/${p.post.id}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-bold text-fuchsia-600 hover:underline dark:text-fuchsia-400"
+                          className="font-bold text-blue-600 hover:underline dark:text-blue-400"
                         >
                           @{p.post.handle}
                         </Link>

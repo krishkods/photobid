@@ -51,7 +51,7 @@ export default function PaymentHistory() {
 
   return (
     <section className="mt-10 border-t border-zinc-200 pt-8 dark:border-white/10" aria-labelledby="payment-history-title">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">Billing</p>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-500">Billing</p>
       <h2 id="payment-history-title" className="mt-2 text-2xl font-black tracking-tight">Payment history</h2>
       <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
         Your publication payments and receipts. Payments are processed by Dodo Payments; your post is published only after confirmation.
@@ -59,7 +59,7 @@ export default function PaymentHistory() {
       {supportEmail && (
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
           Billing questions or refund requests:{" "}
-          <a href={`mailto:${supportEmail}?subject=${encodeURIComponent("Photobid payment support")}`} className="font-semibold text-fuchsia-600 hover:underline dark:text-fuchsia-300">
+          <a href={`mailto:${supportEmail}?subject=${encodeURIComponent("Photobid payment support")}`} className="font-semibold text-blue-600 hover:underline dark:text-blue-300">
             {supportEmail}
           </a>
         </p>
@@ -99,21 +99,21 @@ export default function PaymentHistory() {
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                 {payment.post ? (
-                  <Link href={`/post/${payment.post.id}`} className="font-semibold text-fuchsia-600 hover:underline dark:text-fuchsia-300">
+                  <Link href={`/post/${payment.post.id}`} className="font-semibold text-blue-600 hover:underline dark:text-blue-300">
                     Related post: @{payment.post.handle}
                   </Link>
                 ) : <span className="text-zinc-500">Related post unavailable</span>}
                 {payment.checkoutUrl && (payment.status === "pending" || payment.status === "processing") && (
-                  <a href={payment.checkoutUrl} className="font-semibold text-fuchsia-600 hover:underline dark:text-fuchsia-300">
+                  <a href={payment.checkoutUrl} className="font-semibold text-blue-600 hover:underline dark:text-blue-300">
                     Complete checkout
                   </a>
                 )}
                 {payment.receipt ? (
                   <>
-                    <Link href={`/api/payments/${payment.id}/receipt`} className="font-semibold text-zinc-700 hover:text-fuchsia-500 dark:text-zinc-200">
+                    <Link href={`/api/payments/${payment.id}/receipt`} className="font-semibold text-zinc-700 hover:text-blue-500 dark:text-zinc-200">
                       View receipt {payment.receipt.receiptNumber}
                     </Link>
-                    <a href={`/api/payments/${payment.id}/receipt/download`} className="font-semibold text-zinc-700 hover:text-fuchsia-500 dark:text-zinc-200">
+                    <a href={`/api/payments/${payment.id}/receipt/download`} className="font-semibold text-zinc-700 hover:text-blue-500 dark:text-zinc-200">
                       Download PDF
                     </a>
                   </>
@@ -121,7 +121,7 @@ export default function PaymentHistory() {
                   <span className="text-zinc-500">Receipt is being generated. Refresh shortly.</span>
                 ) : null}
                 {(payment.status === "failed" || payment.status === "cancelled") && supportEmail && (
-                  <a href={`mailto:${supportEmail}?subject=${encodeURIComponent(`Payment issue ${payment.id}`)}`} className="font-semibold text-zinc-700 hover:text-fuchsia-500 dark:text-zinc-200">
+                  <a href={`mailto:${supportEmail}?subject=${encodeURIComponent(`Payment issue ${payment.id}`)}`} className="font-semibold text-zinc-700 hover:text-blue-500 dark:text-zinc-200">
                     Contact support
                   </a>
                 )}

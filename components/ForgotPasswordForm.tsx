@@ -40,7 +40,7 @@ export default function ForgotPasswordForm() {
   return (
     <main className="relative flex min-h-screen overflow-hidden bg-[#fafafa] text-zinc-900">
       {/* Ambient background gradients */}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-fuchsia-200/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue-200/50 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-48 -right-40 h-[600px] w-[600px] rounded-full bg-amber-200/50 blur-3xl" />
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-cyan-100/60 blur-3xl" />
 
@@ -63,7 +63,7 @@ export default function ForgotPasswordForm() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl text-sm text-white shadow-lg">
             <Image src="/photobid.png" alt="Logo" width={40} height={40} />
           </span>
-          photobid<span className="text-fuchsia-500">.space</span>
+          photobid<span className="text-blue-500">.space</span>
         </Link>
 
         <div className="rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_25px_80px_rgba(24,24,27,0.08)] backdrop-blur-2xl sm:p-9">

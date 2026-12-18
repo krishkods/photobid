@@ -367,7 +367,7 @@ export default function PrivacyPage() {
             href="/"
             className="text-2xl font-black tracking-[-0.07em]"
           >
-            photobid<span className="text-fuchsia-500">.space</span>
+            photobid<span className="text-blue-500">.space</span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-500 sm:flex">
@@ -412,7 +412,7 @@ export default function PrivacyPage() {
 
           <h1 className="text-4xl font-black tracking-[-0.06em] text-zinc-950 sm:text-6xl">
             Your privacy,
-            <span className="block bg-gradient-to-r from-cyan-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-cyan-500 via-violet-500 to-blue-500 bg-clip-text text-transparent">
               clearly explained.
             </span>
           </h1>

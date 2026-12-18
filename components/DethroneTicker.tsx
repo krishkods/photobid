@@ -69,7 +69,7 @@ export default function DethroneTicker() {
       ? "bg-amber-500 text-white shadow-amber-500/30"
       : current.type === "war"
       ? "bg-orange-600 text-white shadow-orange-600/30"
-      : "bg-fuchsia-600 text-white shadow-fuchsia-600/30";
+      : "bg-blue-600 text-white shadow-blue-600/30";
 
   return (
     <div
@@ -124,14 +124,14 @@ export default function DethroneTicker() {
           {current.postId ? (
             <Link
               href={`/post/${current.postId}`}
-              className="rounded-full bg-zinc-900 px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-fuchsia-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-fuchsia-400"
+              className="rounded-full bg-zinc-900 px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-blue-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-blue-400"
             >
               View ↗
             </Link>
           ) : (
             <Link
               href="#create"
-              className="rounded-full bg-zinc-900 px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-fuchsia-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-fuchsia-400"
+              className="rounded-full bg-zinc-900 px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-blue-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-blue-400"
             >
               Outbid ↗
             </Link>

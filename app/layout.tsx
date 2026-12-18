@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import { Analytics } from "@vercel/analytics/next"
+import TopProgressBar from "@/components/TopProgressBar";
+import GlobalStatsBanner from "@/components/GlobalStatsBanner";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -162,21 +165,21 @@ const jsonLd = {
           "position": 1,
           "name": "Explore Gallery",
           "description": "Discover top-ranked creator photos and community visual artworks.",
-          "url": "https://photobid.space/#gallery",
+          "url": "https://photobid.space/gallery",
         },
         {
           "@type": "SiteNavigationElement",
           "position": 2,
           "name": "Publish Post",
           "description": "Upload a photo, attach your handle, and bid for the global billboard.",
-          "url": "https://photobid.space/#create",
+          "url": "https://photobid.space/gallery",
         },
         {
           "@type": "SiteNavigationElement",
           "position": 3,
           "name": "How It Works",
           "description": "Learn how the PhotoBid competitive ranking and bidding system operates.",
-          "url": "https://photobid.space/#how-it-works",
+          "url": "https://photobid.space/how-it-works",
         },
         {
           "@type": "SiteNavigationElement",
@@ -206,16 +209,37 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (_) {}
+            `,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <Analytics/>
-        {children}
+        <Analytics />
+        <Suspense fallback={null}>
+          <TopProgressBar />
+        </Suspense>
+        <div className="flex-1">
+          {children}
+        </div>
+        <GlobalStatsBanner />
         <Footer />
       </body>
     </html>

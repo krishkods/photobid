@@ -70,7 +70,7 @@ function PaymentVerificationContent() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#fafafa] px-5 py-10 text-zinc-950 dark:bg-[#08080a] dark:text-white">
       <section className="w-full max-w-xl rounded-[2rem] border border-zinc-200/80 bg-white/90 p-7 shadow-[0_25px_80px_rgba(24,24,27,0.08)] dark:border-white/10 dark:bg-white/[0.04] sm:p-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-500">Payment verification</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-500">Payment verification</p>
         <h1 className="mt-3 text-3xl font-black tracking-[-0.05em]">Confirming your publication payment</h1>
 
         {isPending && !error && (
@@ -125,7 +125,7 @@ function PaymentVerificationContent() {
         {supportEmail && (status === "failed" || status === "refunded" || status === "disputed" || error) && (
           <p className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">
             Need help with billing? Email{" "}
-            <a href={`mailto:${supportEmail}?subject=${encodeURIComponent(paymentId ? `Payment help ${paymentId}` : "Payment help")}`} className="font-semibold text-fuchsia-600 hover:underline dark:text-fuchsia-300">
+            <a href={`mailto:${supportEmail}?subject=${encodeURIComponent(paymentId ? `Payment help ${paymentId}` : "Payment help")}`} className="font-semibold text-blue-600 hover:underline dark:text-blue-300">
               {supportEmail}
             </a>
             .
@@ -134,15 +134,15 @@ function PaymentVerificationContent() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {isPaid && payment ? (
-            <Link href={`/post/${payment.postId}`} className="rounded-full bg-zinc-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-fuchsia-500 dark:bg-white dark:text-zinc-950">
+            <Link href={`/post/${payment.postId}`} className="rounded-full bg-zinc-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-500 dark:bg-white dark:text-zinc-950">
               View published post
             </Link>
           ) : (
-            <Link href="/" className="rounded-full border border-zinc-200 px-6 py-3 text-sm font-bold transition hover:border-fuchsia-400 dark:border-white/15">
+            <Link href="/" className="rounded-full border border-zinc-200 px-6 py-3 text-sm font-bold transition hover:border-blue-400 dark:border-white/15">
               Back to gallery
             </Link>
           )}
-          <Link href="/profile" className="rounded-full border border-zinc-200 px-6 py-3 text-sm font-bold transition hover:border-fuchsia-400 dark:border-white/15">
+          <Link href="/profile" className="rounded-full border border-zinc-200 px-6 py-3 text-sm font-bold transition hover:border-blue-400 dark:border-white/15">
             Payment history
           </Link>
         </div>

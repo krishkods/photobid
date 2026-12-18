@@ -153,7 +153,7 @@ export default function BoostBidModal({
             <span className="text-xs font-bold text-zinc-900 dark:text-white">
               New Total Bid:
             </span>
-            <span className="text-xl font-black text-fuchsia-600 dark:text-fuchsia-400">
+            <span className="text-xl font-black text-blue-600 dark:text-blue-400">
               {money.format(newTotalBid)}
             </span>
           </div>
@@ -174,7 +174,7 @@ export default function BoostBidModal({
                   "rounded-xl py-2 text-xs font-black transition",
                   boostAmount === String(amt)
                     ? "bg-zinc-950 text-white shadow-sm dark:bg-white dark:text-zinc-950"
-                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-fuchsia-400 hover:bg-fuchsia-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300",
+                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-blue-400 hover:bg-blue-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300",
                 ].join(" ")}
               >
                 +${amt}
@@ -196,18 +196,18 @@ export default function BoostBidModal({
               value={boostAmount}
               onChange={(e) => setBoostAmount(e.target.value)}
               placeholder="Custom amount (min $1.01)"
-              className="h-11 w-full rounded-xl border border-zinc-200 bg-white pl-8 pr-4 text-sm font-bold text-zinc-900 outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-zinc-800 dark:text-white"
+              className="h-11 w-full rounded-xl border border-zinc-200 bg-white pl-8 pr-4 text-sm font-bold text-zinc-900 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-zinc-800 dark:text-white"
             />
           </div>
         </div>
 
         {/* Estimated Rank Pill */}
         {expectedRank !== null && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500/10 via-orange-500/10 to-amber-500/10 p-3 text-xs font-bold text-zinc-800 dark:text-zinc-200">
+          <div className="mt-3 flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500/10 via-orange-500/10 to-amber-500/10 p-3 text-xs font-bold text-zinc-800 dark:text-zinc-200">
             <span className="text-base">🚀</span>
             <span>
               Estimated Billboard Rank:{" "}
-              <span className="text-fuchsia-600 dark:text-fuchsia-400">
+              <span className="text-blue-600 dark:text-blue-400">
                 #{expectedRank}
               </span>
               {rankLoading && <span className="ml-1 opacity-60 font-normal">calculating…</span>}
@@ -226,7 +226,7 @@ export default function BoostBidModal({
           {authenticated === false ? (
             <Link
               href={`/login?redirect=/post/${postId}`}
-              className="flex h-12 w-full items-center justify-center rounded-2xl bg-zinc-950 text-xs font-bold text-white shadow-lg transition hover:bg-fuchsia-600 dark:bg-white dark:text-zinc-950"
+              className="flex h-12 w-full items-center justify-center rounded-2xl bg-zinc-950 text-xs font-bold text-white shadow-lg transition hover:bg-blue-600 dark:bg-white dark:text-zinc-950"
             >
               Log in to Boost
             </Link>
@@ -235,7 +235,7 @@ export default function BoostBidModal({
               type="button"
               onClick={handleProceed}
               disabled={loading || numAmount < 1.01}
-              className="flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-orange-500 text-xs font-black text-white shadow-lg shadow-fuchsia-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+              className="flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-pink-600 to-orange-500 text-xs font-black text-white shadow-lg shadow-blue-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
             >
               {loading
                 ? "Connecting to checkout…"
