@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # PhotoBid
 
 <div align="center">
@@ -548,4 +548,3 @@ Contributions are welcome. Before submitting a change:
 ## License
 
 PhotoBid is not currently distributed under an open-source license. All rights reserved unless explicitly stated otherwise.
->>>>>>> 5d81d0083c73c812c01235d9c41f201224dedde8
